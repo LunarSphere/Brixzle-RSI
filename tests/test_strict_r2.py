@@ -142,6 +142,6 @@ def test_the_gripper_interface_is_reported_not_a_violation(tmp_path, monkeypatch
     monkeypatch.setattr(SG, "run_gate", lambda *a, **k: {"passed": True, "overhang_n": 3, "builds": [], "seconds": 1,
                                                          "run": "r"})
     monkeypatch.setattr(QC, "quarter_screen", lambda fam, p, **k: {"passed": False, "z": 0.1, "dropped": 12})
-    m = VE.measure_radius("x:y", tmp_path / "measured")
+    m = VE.measure_radius("x:y", tmp_path / "measured", until="screen")
     assert m["violations"] == ["screen"]  # not gripper_interface: R10 is deferred
     assert m["check_family"]["gripper"]["violations"] == ["A: no magnet target"]

@@ -49,8 +49,9 @@ def max_failures(n=N_DROPS, need=NEED_SEATED):
     return n - need + 1
 
 
-def tally(rows, n=N_DROPS, need=NEED_SEATED):
-    """Judge drop results in pose order, stopping at the failure that puts ``need`` out of reach.
+def tally(rows, n=N_DROPS, need=NEED_SEATED, early_stop=True):
+    """Judge drop results in pose order, stopping at the failure that puts ``need`` out of reach
+    (with ``early_stop``; without it every one of the ``n`` drops is judged, for a Z to rank by, #221).
 
     ``rows`` is an iterable of drop rows (each with an 'outcome'); it is not read past the stop.
     Returns the counts, the verdict and the rows that were judged."""
@@ -59,10 +60,10 @@ def tally(rows, n=N_DROPS, need=NEED_SEATED):
     for row in rows:
         judged.append(row)
         failed += row["outcome"] != SUCCESS  # a non-finite pose is never classified as seated
-        if failed >= limit or len(judged) == n:
+        if (early_stop and failed >= limit) or len(judged) == n:
             break
     seated = len(judged) - failed
-    if failed < limit and len(judged) < n:
+    if len(judged) < n and (failed < limit or not early_stop):
         raise ValueError(f"only {len(judged)} of {n} drops were run and the check is undecided")
     return {"passed": seated >= need, "seated": seated, "failed": failed, "dropped": len(judged),
             "stopped_early": len(judged) < n, "rows": judged}
@@ -91,10 +92,12 @@ def _quarter_counts(outcomes):
     return {"S": s, "J": j, "N": n, "Z": round((s - j) / n, 4) if n else None}
 
 
-def quarter_screen(family, p, seed=0, n=N_DROPS, need=NEED_SEATED, radius_mm=SCREEN_RADIUS_MM, drop=None):
+def quarter_screen(family, p, seed=0, n=N_DROPS, need=NEED_SEATED, radius_mm=SCREEN_RADIUS_MM, drop=None,
+                   early_stop=True):
     """The quarter screen (#222): ``quarter_poses`` dropped in order in this process, one drop rig
     per placement, judged by ``tally`` (at least ``need`` of ``n`` seated, stopping when that is out
-    of reach). ``drop(index, placement, x_mm, y_mm) -> outcome`` replaces the sim (for tests).
+    of reach, unless ``early_stop`` is False: the round loop ranks by the Z of all ``n``, #221).
+    ``drop(index, placement, x_mm, y_mm) -> outcome`` replaces the sim (for tests).
     Returns the verdict, the counts and Z per quarter and in all, and every judged drop."""
     from brixzle.engine import gridscore as GS
     from brixzle.engine import radius as RA
@@ -123,7 +126,7 @@ def quarter_screen(family, p, seed=0, n=N_DROPS, need=NEED_SEATED, radius_mm=SCR
 
     rows = ({"index": k, "placement": pl, "x_mm": x, "y_mm": y, "outcome": drop(k, pl, x, y)}
             for k, (pl, x, y) in enumerate(poses))
-    res = tally(rows, n, need)
+    res = tally(rows, n, need, early_stop)
     judged = res.pop("rows")
     outcomes = {}
     for d in judged:
@@ -157,6 +160,7 @@ def parser():
     ap.add_argument("--need", type=int, default=NEED_SEATED)
     ap.add_argument("--runs", default="runs")
     ap.add_argument("--quarters", action="store_true", help="accepted for older commands; the screen is always on the quarters")
+    ap.add_argument("--all", action="store_true", help="judge all n drops, with no early stop: the screen verify runs (#221)")
     return ap
 
 
@@ -165,7 +169,7 @@ def main(argv=None):
 
     args = parser().parse_args(argv)
     family = TC.load(args.family)
-    result = quarter_screen(family, family.defaults, seed=args.seed, n=args.n, need=args.need)
+    result = quarter_screen(family, family.defaults, seed=args.seed, n=args.n, need=args.need, early_stop=not args.all)
     out = new_run_dir(args.runs, family.name, "quarters")
     (out / "screen.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     per = ", ".join(f"{pl} Z {v['Z']}" for pl, v in result["quarters"].items())

@@ -266,12 +266,15 @@ def test_each_role_has_its_own_instructions(role, model):
     assert f"name: rsi-{role}" in head and "description:" in head and "tools:" in head
     assert f"model: {model}" in head.splitlines()
     assert "Write" in head.split("tools:")[1]  # each writes its own file; the guard keeps it inside the run
-    assert "rsi-designer" in (ROOT / ".claude" / "commands" / "rsi-loop.md").read_text()
+    from brixzle.director import drive as DR
+    assert DR.role_instructions(ROOT, role)  # the driver reads its instructions from this file (#205)
 
 
-def test_the_loop_never_waits_in_the_background():
+def test_rsi_loop_only_starts_the_driver_and_reports():
+    """#221 (#205: one step sequence): /rsi-loop runs no step or role itself; drive.py, detached, does."""
     text = (ROOT / ".claude" / "commands" / "rsi-loop.md").read_text()
-    assert "run_in_background" in text and "600000" in text
+    assert "nohup uv run python -m brixzle.director.drive" in text and "round-RR/report.md" in text
+    assert "Spawn" not in text and "rsi-designer" not in text
 
 
 def _git_repo(path, files):

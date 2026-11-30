@@ -34,34 +34,39 @@ uv run python -m brixzle.director.library add fable_allround --grid runs/grid-<s
 
 ## Start
 
-The radius goal starts without a baseline by default (#215): the design library is how a run knows past designs, and nothing in it is a parent. `--baseline <spec>` still works, and the older goals default to `ab`.
-
-
-```sh
-uv run python -m brixzle.director.drive --run runs/rsi/radius-scratch-1 \
-  --new "$(cat docs/campaign-206-goal.txt)" --baseline none --iterations 12 --minutes 480
-```
-
-Resume a stopped run with the same command without `--new`:
+The loop runs in rounds (#221). Nothing is a parent at the start: round 1 is five new designs, and `seeds` may put
+a registry family in one of its slots, measured as it is.
 
 ```sh
-uv run python -m brixzle.director.drive --run runs/rsi/radius-scratch-1
+uv run python -m brixzle.director.drive --run runs/rsi/radius-scratch-3 \
+  --new "$(cat docs/campaign-206-goal.txt)" --settings '{"seeds": ["fable_allround"]}'
 ```
 
-From Claude Code instead, `/rsi-loop runs/rsi/radius-scratch-1 --new "..." --baseline none --unattended` runs the
-same steps with Claude subagents (#205 will make it call Codex roles).
+The settings and their defaults (`director/rounds.DEFAULTS`): `candidates` 5, `revisions` 3, `attempts` 5,
+`max_rounds` 6, `max_iterations` 12 (an iteration is a design that passed the screen), `seeds` [],
+`designer_workers` 2. `--checkpoints 2,4` stops before those rounds until
+`python -m brixzle.director approve --run <run> --round N [--note "..."]`; `--minutes M` is a wall-clock safety limit.
+
+Resume a stopped run with the same command without `--new` and `--settings`:
+
+```sh
+uv run python -m brixzle.director.drive --run runs/rsi/radius-scratch-3
+```
+
+From Claude Code, `/rsi-loop runs/rsi/radius-scratch-3 --new "..."` starts the same driver detached and reports each round.
 
 ## What to expect
 
-- Iteration 1 (when there is nothing to refine), every 4th iteration and any iteration after three that added nothing must be a new family (#214; 3rd and two before)
-  (`decide` refuses anything else).
-- Each iteration: a designer call (8 to 15 min in earlier Codex runs), the check, the verifier's measurement
-  (the check, the MVP gate, the quarter screen and the grid score on four placements, #222; noisy builds only when the
-  campaign sets `run_builds`), the audit and the critique
-  in parallel, and the director.
-- Each iteration's maps are in `iter-NN/measured/grid/map-<placement>.png` and its jam analysis in `jams.json`.
-- Watch `runs/rsi/radius-scratch-1/STATE.md`, `archive.json` (the best design per Z band) and `designs.jsonl`.
-  `python -m brixzle.director status --run runs/rsi/radius-scratch-1` prints the next step and the budget.
+- **One round, estimated** from campaign 2's medians (`runs/rsi/radius-scratch-2/timeline.jsonl`: a designer call
+  8.4 min, 24 at worst; verify 3 min; the critic, the verifier and the director about 1.5 min each): about 80 to 95 min.
+  That is the designers in parallel (10 to 25 min), the screens (about 10), the winner's grid (about 5) and three
+  revisions (about 17 each). Six rounds come to 8 to 9.5 h. Every step's wall-clock is in `timeline.jsonl`, and each
+  round's in `round-RR.json`.
+- Each round writes `round-RR/report.md`: every candidate's screen and grid Z, the winner, the revisions, the
+  champion and the runner-up, the 3D overlap (voxel IoU, reported only) and the times. It flags a champion that
+  passes the screen for the first time; the run goes on.
+- Each gridded design's maps are in `iter-NN/measured/grid/map-<placement>.png` and its jam analysis in `jams.json`.
+- `python -m brixzle.director status --run <run>` prints the budget: rounds, iterations and minutes.
 
 ## Known limits
 

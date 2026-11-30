@@ -51,16 +51,12 @@ def repo(tmp_path):
     return tmp_path
 
 
-def test_new_families_are_forced_every_fourth_iteration_and_after_three_stalls(repo):
+def test_forced_exploration_is_gone_and_the_round_settings_are_set(repo):
     run = RN.init_run(repo / "runs" / "rsi" / "r1", goal="g", baseline="none", repo=repo)
     goal = json.loads((run / "goal.json").read_text())
-    assert goal["settings"]["explore_every"] == 4 and goal["settings"]["stall_explore"] == 3
-    RN.write_json(run / "archive.json", {"members": [{"name": "iter-01:a"}],
-                                         "offers": [{"name": "iter-01:a", "kept": True},
-                                                    {"name": "iter-02:b", "kept": False},
-                                                    {"name": "iter-03:c", "kept": False}]})
-    assert DE.explore_due(run, goal, 3) == ""          # two stalls are not enough now
-    assert "every 4th" in DE.explore_due(run, goal, 4)
+    assert not {"explore_every", "stall_explore"} & set(goal["settings"])  # #221
+    assert goal["settings"]["revisions"] == 3 and goal["settings"]["max_rounds"] == 6
+    assert not hasattr(DE, "explore_due")
 
 
 # --- the 3D contact report ---

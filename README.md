@@ -11,32 +11,34 @@ The drone is a Crazyflie 2.1 Brushless with prop guards. It carries a brick with
 From a clean worktree of `main` that shares the `runs/` folder (full steps in [`docs/campaign-206.md`](docs/campaign-206.md)):
 
     uv sync
-    uv run python -m brixzle.director.drive --run runs/rsi/<name> \
-      --new "$(cat docs/campaign-206-goal.txt)" --baseline none --iterations 12 --minutes 480
-    uv run python -m brixzle.director status --run runs/rsi/<name>      # next step, budget, archive
+    uv run python -m brixzle.director.drive --run runs/rsi/<name> --new "$(cat docs/campaign-206-goal.txt)" \
+      [--settings '{"seeds": ["fable_allround"]}']
+    uv run python -m brixzle.director status --run runs/rsi/<name>      # budget: rounds, iterations, minutes
 
-The roles run on Codex (`codex exec`; `codex` must be on PATH and signed in). In Claude Code, `/rsi-loop runs/rsi/<name> --new "<goal>"` runs the same steps with Claude subagents. A stopped run resumes with the same command without `--new`.
+The roles run on Codex (`codex exec`; `codex` must be on PATH and signed in). In Claude Code, `/rsi-loop runs/rsi/<name> --new "<goal>"` starts the same driver detached and reports each round. A stopped run resumes with the same command without `--new`.
 
 Every design measured, in any run, also gets a card in the shared **design library**, `runs/library/` (`INDEX.md` lists them): its code, maps, scores per placement, strengths and weaknesses, and why it failed. The roles read it; nothing in it is ever a parent.
 
-Everything a run produces lands in `runs/rsi/<name>/` (git-ignored): `STATE.md`, `archive.json`, `designs.jsonl`, `timeline.jsonl`, and one `iter-NN/` folder per iteration with the design, its measurement and the maps.
+Everything a run produces lands in `runs/rsi/<name>/` (git-ignored): `STATE.md`, `archive.json`, `designs.jsonl`, `timeline.jsonl`, one `iter-NN/` folder per design with the design, its measurement and the maps, and `round-RR.json` with `round-RR/report.md` per round.
 
 ## How it works
 
-Each iteration has four roles, each with its own instructions in `.claude/agents/rsi-<role>.md`, and deterministic steps in between (`python -m brixzle.director`):
+The loop runs in **rounds** (#221, `director/rounds.py`): round 1 is 5 new designs; every later round is the champion and 4 new designs. The designers work in parallel; each new design is reworked (up to 5 attempts) until it passes the rules and the MVP gate, then screened with all 40 drops. The candidates are ranked (passing the screen first; passers by grid Z, the rest by screen Z), the winner is gridded and reviewed, and it gets 3 one-change revisions, each gridded. The champion, the best of the winner and its revisions, competes in the next round. The run stops at Z = 1, after 12 designs that passed the screen, or after 6 rounds.
 
-1. **Director** reads the run's state and decides the next design: a new family, or one change (1 to 3 units: a parameter, a function or a constant) to a member of the archive. It must try a new family when there is nothing to refine, every fourth iteration, and after three iterations that added nothing.
-2. **Designer** writes the brick family as a Python package, checks it, measures it with the repo's tools and claims only numbers it measured.
+Four roles, each with its own instructions in `.claude/agents/rsi-<role>.md`, and deterministic steps in between (`python -m brixzle.director`):
+
+1. **Director** writes each round's briefs for the new designs, each a different capture mechanism, and each revision's one change (1 to 3 units: a parameter, a function or a constant) from the critic's diagnosis.
+2. **Designer** writes the brick family as a Python package, checks it, screens it with the repo's tools (at most 2 workers; never a full grid) and claims only numbers it measured. A refusal comes back with its reason, and the designer writes down what it deduces from it.
 3. **Check:** the candidate changed only what the brief allowed.
 4. **Verify** measures the candidate itself (`director/verify.measure_radius`), cheapest first:
    - the family contract and the rule margins: the brick at most 40 g, its solid inside its two cells (strict R2) and U/2 and D/2 at least 16 mm (D10, #220). The magnet target is reported only: the gripper (R10) is deferred until a brick works;
    - the MVP gate: a stack of 3 and an overhang of at least 3 with ideal placement and a free drop;
-   - the **screen**: 40 random free drops within 16 mm, 10 on each of the four placements; at least 32 must seat, or the design is not gridded;
-   - the **grid score**: per placement, free drops on an X–Y grid out to 40 mm, refined where the outcome changes, and **Z** from the cells within 16 mm;
+   - the **screen**: all 40 random free drops within 16 mm, 10 on each of the four placements; at least 32 seated passes, and its Z ranks the candidates;
+   - the **grid score**, for a design that passed the screen, the round's winner and every revision: per placement, free drops on an X–Y grid out to 40 mm, refined where the outcome changes, and **Z** from the cells within 16 mm;
    - a **jam analysis** of the failures nearest the aim: reruns at other frictions, bands of repeatable failures, and the contacts at rest reduced and named;
    - for finalists only (`run_builds`), **noisy builds** of a tower and a back-first corbel at 16 mm of error.
-5. **Verifier** audits the designer's note against the measurement; **critic** names the mechanisms behind the failures from the maps, the jam analysis and the contacts.
-6. The design is offered to the **band archive**, which keeps the best design per Z band (below 0, 0–0.5, 0.5–0.8, 0.8–0.95, 0.95+).
+5. **Verifier** audits the winner's and each revision's note against the measurement; **critic** names the mechanisms behind their failures from the maps, the jam analysis and the contacts.
+6. A gridded design is offered to the **band archive**, a record of the best design per Z band (below 0, 0–0.5, 0.5–0.8, 0.8–0.95, 0.95+); since #221 it no longer picks parents.
 
 The bounds are enforced by code, not by the prompts: while a run is active, a hook refuses writes outside the run directory (in Claude Code and in Codex), the tracked tree must not change, and every claimed number is rerun.
 

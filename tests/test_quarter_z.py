@@ -212,11 +212,11 @@ def test_verify_scores_z_on_the_quarters_without_the_noisy_builds(tmp_path, monk
     assert m["green_mm"] == fake["green_mm"]
 
 
-def test_a_design_that_fails_the_screen_skips_the_grid(tmp_path, monkeypatch):
+def test_a_design_measured_to_the_screen_that_fails_it_has_no_grid(tmp_path, monkeypatch):
     from brixzle.director import verify as VE
 
     calls, _ = _fakes(monkeypatch, screen_passes=False)
-    m = VE.measure_radius("x:y", tmp_path / "measured")
+    m = VE.measure_radius("x:y", tmp_path / "measured", until="screen")  # the round loop grids its winners (#221)
     assert calls["grid"] == 0 and "screen" in m["violations"]
     assert m["z"] == 0.5  # the screen's Z stands in, marked by the violation
 
