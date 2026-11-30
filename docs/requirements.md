@@ -37,7 +37,7 @@ A design that breaks one of these is not kept (`python -m brixzle.director verif
 5. **Release twist:** a seated brick must not turn under the yaw that releases it (design rule DR18; not yet simulated).
 6. **Builds the minimum:** a stack of 3 and an overhang of at least 3, with ideal placement and a free drop (R1, R4).
 7. **Guides steeper than friction** (R6).
-8. **Passes the screen:** at least 32 of 40 random drops within 16 mm seat, 10 on each of the four placements the score uses (#222). A design that fails it is not gridded.
+8. **Passes the screen:** at least 32 of 40 random drops within 16 mm seat, 10 on each of the four placements the score uses (#222). A design that fails it has the violation `screen` and is not kept in the archive; the round loop still ranks it by the screen's Z, and grids it if it wins its round or is a revision, so it can be diagnosed (#221).
 
 ## Design target
 
