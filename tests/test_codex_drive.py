@@ -165,7 +165,30 @@ def test_a_refused_design_is_reworked_and_dropped_after_its_attempts(repo):
     assert designs.count("iter-02") == 2 and designs.count("iter-04") == 3
     state = json.loads((d.run_dir / "round-01.json").read_text())
     assert state["dropped"] == [4] and "4" not in state["records"]
-    assert "overhang 1" in (d.run_dir / "iter-02" / "attempt-1" / "refusal.md").read_text()
+    assert "overhang 1" in (d.run_dir / "iter-02" / "refused-1" / "refusal.md").read_text()
+
+
+def test_a_refusal_never_mixes_with_a_designers_own_attempt_folder(repo):
+    """#237: a designer kept drafts in attempt-1/; the refused attempt goes to refused-1/ beside it."""
+    d, _ = _driver(repo)
+    it = d.run_dir / "iter-01"
+    (it / "attempt-1" / "heelabut").mkdir(parents=True)
+    (it / "attempt-1" / "heelabut" / "family.py").write_text("draft\n")
+    (it / "verified.json").write_text("{}\n")
+    d._set_aside(1, 1, "refused")
+    assert sorted(p.name for p in (it / "attempt-1").iterdir()) == ["heelabut"]
+    assert (it / "refused-1" / "verified.json").exists() and (it / "refused-1" / "refusal.md").exists()
+
+
+def test_a_refusal_folder_that_exists_is_never_merged_into(repo):
+    """A resumed run that refuses attempt 1 again keeps the first refusal whole."""
+    d, _ = _driver(repo)
+    it = d.run_dir / "iter-01"
+    (it / "refused-1").mkdir(parents=True)
+    (it / "refused-1" / "refusal.md").write_text("first\n")
+    d._set_aside(1, 1, "second")
+    assert (it / "refused-1" / "refusal.md").read_text() == "first\n"
+    assert (it / "refused-1-2" / "refusal.md").read_text() == "second\n"
 
 
 def test_the_champion_competes_in_the_next_round_with_four_new_designs(repo):
