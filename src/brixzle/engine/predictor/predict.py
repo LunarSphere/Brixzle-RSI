@@ -328,7 +328,6 @@ class PosePool:
     def __init__(self, workers=4):
         from concurrent.futures import ProcessPoolExecutor
         import multiprocessing
-        import os
 
         if not isinstance(workers, int) or workers < 1:
             raise ValueError("workers must be an integer >= 1")

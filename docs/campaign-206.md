@@ -23,7 +23,7 @@ tracked file changes, so keep this worktree clean while it runs.
 
 ## The design library
 
-Every measured design gets a card in `runs/library/` (#215). `decide` adds each iteration on its own. To add a registry family, score it with the grid (Z on the four quarters, #222; add `--builds` for a finalist's noisy builds), then file it:
+Every measured design gets a card in `runs/library/` (#215). `decide` adds each iteration on its own. To add a registry family, score it with the grid (Z on the four quarters, #222), then file it:
 
 ```sh
 uv run python -m brixzle.engine.gridscore fable_allround --out runs/grid-<stamp>-fable_allround

@@ -21,7 +21,6 @@ def _grid(greens=GREENS):
 
 def _entry(**kw):
     args = dict(name="allround", spec="fable_allround", origin="registry", grid=_grid(),
-                builds={"overhang_steps": 0.0, "stack_courses": 2.0, "radius_mm": 16.0},
                 idea="A twin hook with wide wings.", diagnosis=None, violations=["gripper_interface"])
     return LB.entry_from(**{**args, **kw})
 
@@ -36,7 +35,6 @@ def test_a_card_names_the_strengths_and_weaknesses_with_numbers():
     assert "plus_bare: 24.04 mm" in strengths and "full: 23.78 mm" in strengths
     assert "corbel_reach: 3.75 mm" in weaknesses and "touches A (brick0)" in weaknesses
     assert "gripper_interface" in card
-    assert "overhang 0" in card and "stack 2" in card
 
 
 def test_the_index_has_one_line_per_design_weakest_placement_first(tmp_path):
@@ -69,7 +67,7 @@ def test_a_recorded_iteration_is_added_from_its_run_files(tmp_path):
     (grid_dir / "map-full.png").write_bytes(b"png")
     (grid_dir / "jams.json").write_text("{}")
     measured = {"spec": f"{d}:wellkey", "grid": _grid({"corbel_reach": 3.75, "full": 8.75}),
-                "builds": {"overhang_steps": 4.0, "stack_courses": 6.0, "radius_mm": 16.0}, "violations": []}
+                "violations": []}
     RN.write_json(d / "verified.json", {"measured": measured, "offer": {"kept": True, "reason": "best in band below 16"}})
     (d / "design_note.md").write_text("# Wellkey\n\nA keyed well that catches the reach.\n\nMore detail.\n")
     (d / "diagnosis.md").write_text("# Diagnosis\n\nMechanism: the reach tips past the socket rim\n")
@@ -111,17 +109,16 @@ def test_recording_an_iteration_adds_it_to_the_shared_library(tmp_path, monkeypa
 
 
 @pytest.mark.slow
-def test_a_registry_family_is_filed_from_its_grid_run_with_builds_code_and_renders(tmp_path):
+def test_a_registry_family_is_filed_from_its_grid_run_with_its_code_and_renders(tmp_path):
     from brixzle.engine import gridscore as GS
 
     s = GS.GridSettings(placements=("full",))
     res = GS.search(lambda pts: ["seated" if abs(x) < 10 else "jammed" for _, x, _ in pts], s)
     grid_dir = tmp_path / "grid-ab"
     GS.write_grid({**res, "drops_rows": []}, grid_dir, "ab")
-    (grid_dir / "builds.json").write_text(json.dumps({"overhang_steps": 2.0, "stack_courses": 3.0, "radius_mm": 16.0}))
     out = LB.add_design("ab", grid_dir, tmp_path / "lib")
     card = (out / "card.md").read_text()
-    assert "overhang 2" in card and "stack 3" in card and "full:" in card
+    assert "full:" in card
     assert (out / "family.py").exists() and (out / "module.png").exists() and list(out.glob("*.stl"))
     assert "A/B" in card or "ab" in card
 

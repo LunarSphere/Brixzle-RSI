@@ -82,7 +82,6 @@ def design_line(run, n):
             "brief": (brief.get("brief") or "")[:300], "z": m.get("z"), "z_quarters": m.get("z_quarters"),
             "green_mm": m.get("green_mm"), "weakest": g.get("weakest"),
             "z_rings": m.get("z_rings"),
-            "overhang_steps": m.get("overhang_steps"), "stack_courses": m.get("stack_courses"),
             "violations": m.get("violations"), "kept": (v.get("offer") or {}).get("kept"),
             "reason": (v.get("offer") or {}).get("reason"), "mechanism": mechanism, "rules": RULES_VERSION}
 

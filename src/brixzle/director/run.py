@@ -40,11 +40,10 @@ def read_json(path, default=None):
 
 
 # The error-radius goal's settings (#206), with the round loop's (#221: rounds.DEFAULTS; forced
-# exploration, explore_every and stall_explore, went with it). run_builds: the noisy builds are off by
-# default and for finalists only (#222).
+# exploration, explore_every and stall_explore, went with it). The noisy builds' settings went in #235.
 from brixzle.director.rounds import DEFAULTS as ROUND_DEFAULTS
 
-RADIUS_DEFAULTS = {"stage": "radius", "grid": {}, "builds": {}, "run_builds": False, **ROUND_DEFAULTS}
+RADIUS_DEFAULTS = {"stage": "radius", "grid": {}, **ROUND_DEFAULTS}
 NO_BASELINE = ("", "none", None)
 
 

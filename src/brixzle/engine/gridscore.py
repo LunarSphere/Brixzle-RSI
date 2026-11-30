@@ -314,8 +314,6 @@ def grid_search(family, p, s: GridSettings = GridSettings(), workers=None, noise
     in the form ``tools contacts`` reads, and the rounds carry their wall-clock. With ``noise``,
     the failures nearest the aim are rerun until one repeats (``search``'s noise_check); with ``jams``, the failures that bound each
     placement's green zone are analysed (``analyse_jams``)."""
-    import os
-
     from brixzle.engine import box_search as BS
     from brixzle.engine import jam_analysis as JA
     from brixzle.engine import zscore as ZS
@@ -576,7 +574,7 @@ def write_maps(result, out_dir, family_name=None):
 
 
 def main(argv=None):
-    """python -m brixzle.engine.gridscore <family> [--placements full,corbel_reach] [--out DIR] [--builds] [--no-jams]
+    """python -m brixzle.engine.gridscore <family> [--placements full,corbel_reach] [--out DIR] [--no-jams]
 
     The grid score of one design (a registry name or <root>:<module>): Z on the four quarters by
     default (#222), or on the placements named. Prints a short JSON summary
@@ -594,7 +592,6 @@ def main(argv=None):
     ap.add_argument("--workers", type=int)
     ap.add_argument("--no-early-stop", action="store_true")
     ap.add_argument("--no-jams", action="store_true", help="skip the jam analysis (a quicker probe)")
-    ap.add_argument("--builds", action="store_true", help="also build the noisy tower and corbel (at 16 mm, #210)")
     a = ap.parse_args(argv)
     TC.cache_on()
     kw = {}
@@ -615,15 +612,6 @@ def main(argv=None):
                              for pl, v in res.get("placements", {}).items()}
     if res.get("jams_summary") or res.get("jams"):
         summary["jams"] = res.get("jams_summary") or jams_summary(res["jams"])
-    if a.builds:
-        b = RA.noisy_builds(fam, fam.defaults, None, workers=a.workers)
-        if a.out:  # beside grid.json, for the design library (#215)
-            (Path(a.out) / "builds.json").write_text(json.dumps(b, indent=1, default=str) + "\n")
-        summary["builds"] = {k: b[k] for k in ("radius_mm", "overhang_steps", "stack_courses", "overhang_failed_at",
-                                               "seconds")}
-        summary["builds"]["corbel_failures"] = [
-            {k: f.get(k) for k in ("build", "brick", "kind", "outcome", "release_mm", "layout", "replay_outcome",
-                                   "mechanism")} for f in b["corbel_failures"]]
     summary["label"] = LABEL
     print(json.dumps(summary, indent=1, default=str))
     return 0

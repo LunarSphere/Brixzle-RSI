@@ -35,8 +35,7 @@ Four roles, each with its own instructions in `.claude/agents/rsi-<role>.md`, an
    - the MVP gate: a stack of 3 and an overhang of at least 3 with ideal placement and a free drop;
    - the **screen**: all 40 random free drops within 16 mm, 10 on each of the four placements; at least 32 seated passes, and its Z ranks the candidates;
    - the **grid score**, for a design that passed the screen, the round's winner and every revision: per placement, free drops on an X–Y grid out to 40 mm, refined where the outcome changes, and **Z** from the cells within 16 mm;
-   - a **jam analysis** of the failures nearest the aim: reruns at other frictions, bands of repeatable failures, and the contacts at rest reduced and named;
-   - for finalists only (`run_builds`), **noisy builds** of a tower and a back-first corbel at 16 mm of error.
+   - a **jam analysis** of the failures nearest the aim: reruns at other frictions, bands of repeatable failures, and the contacts at rest reduced and named.
 5. **Verifier** audits the winner's and each revision's note against the measurement; **critic** names the mechanisms behind their failures from the maps, the jam analysis and the contacts.
 6. A gridded design is offered to the **band archive**, a record of the best design per Z band (below 0, 0–0.5, 0.5–0.8, 0.8–0.95, 0.95+); since #221 it no longer picks parents.
 
@@ -70,7 +69,7 @@ The package lives in `src/brixzle/`. [`REPO_MAP.md`](REPO_MAP.md) is the full ma
 | Path | What it holds |
 |---|---|
 | `src/brixzle/director/` | The loop's deterministic steps and its Codex driver (`drive.py`): run files, the one-change check, verify, the band archive, decisions and the write guard |
-| `src/brixzle/engine/` | The measurement: the screen, grid score and Z, jam analysis, structure gate, noisy builds, the drop cache and the analytic predictor |
+| `src/brixzle/engine/` | The measurement: the screen, grid score and Z, jam analysis, structure gate, the drop cache and the analytic predictor |
 | `src/brixzle/engine/sim/` | The MuJoCo core: drop rigs (course, edge and corbel layouts), structure and ring builds |
 | `src/brixzle/tools/` | Deterministic tools the roles call: `python -m brixzle.tools` contacts, redrop, gate and more, and `tools/check_family.py` |
 | `src/brixzle/families/<name>/` | One brick family each: parameters and bounds, section, CAD solid, seats and rules |
