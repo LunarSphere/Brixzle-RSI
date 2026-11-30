@@ -107,12 +107,13 @@ What to know before adding a Y feature (sim results are simulated, uncalibrated 
 | Key | Margin |
 |---|---|
 | `R6.guide_slides` | The shallowest guide face's angle minus (atan μ_max + 8°), with μ_max = 0.4 |
-| `R9.mass_min`, `R9.mass_max` | Mass − 1 g, and 25 g − mass |
+| `R9.mass_min`, `R9.mass_max` | Mass − 1 g, and 40 g − mass (25 g until 2026-11-29) |
+| `R11.capture_x`, `R11.capture_y` | U/2 − 16 mm and D/2 − 16 mm (#220, design rule DR25): a release farther off than U/2 lands in the next seat, and one farther than D/2 falls, so a smaller cell cannot catch the 16 mm floor |
 | `R10.grippable` | Number of grip features − 1 |
 | `R10.two_openings` | Number of carrying openings − 2. A carrying opening is a through-Y grip feature a 5 mm circle fits in: a bore at least 5 mm across, or an opening whose outline's largest inscribed circle is at least 5 mm across (issue #87) |
 | `R10.hangs_below` | Over the two outermost carrying openings in X, the lower of their top points (an outline's highest z, or a bore's centre + d/2), − centre-of-mass height − 1 mm. −1 with fewer than two carrying openings |
 | `R10.straddles_com` | How far the centre of mass lies inside those two openings' centres in X, − 1 mm. −1 with fewer than two carrying openings |
-| `R10.within_payload` | 35 g − (mass + 5 g for the gripper). The 35 g payload carries the brick and the gripper together. The gripper isn't designed yet (issue #24), so 5 g is an allowance, not a measured mass. |
+| `R10.within_payload` | Reported, not enforced: R10 is deferred (2026-11-29), so `check_family` never counts an R10 margin as broken. 35 g − (mass + 10.5 g for the gripper and insert). The 35 g payload carries the brick and the gripper together. The gripper isn't designed yet (issue #24), so 5 g is an allowance, not a measured mass. |
 | `R13.bore_wall` | Thinnest material round any bore, to the outline or a lightening hole, measured in the section, − 1.2 mm. Only if the part has a bore. |
 
 The R9 formulas and the constants come from aerial-assembly `rules.py` @ a649663. A family's `extra_rules` may add margins but not redefine these.
@@ -142,13 +143,14 @@ These formulas come from the same `rules.py`. aerial-assembly used the first bor
    - quaternions have unit norm and insertion axes are unit vectors;
    - a seated brick doesn't overlap its neighbour in the course or the base, and a course-1 brick laid across the joint between two course-0 bricks (running bond, issue #82) doesn't overlap either of them. This is checked at key points, a quarter of the way from each collision corner to its piece's centre; contact closer than 0.5 mm counts as touching;
    - `part_for` returns a listed part.
-6. **rules:** every margin is finite and its key names a requirement that exists.
-7. **pickup (R10 grippable):** there's at least one grip feature, and each has a kind, a finite position and a size above zero. None breaks out of the brick:
+6. **footprint (R2, strict, #220):** every collision and soft piece of a seated brick, course 0 and course 1, both directions, stays inside its `span_voxels` cells along x (`[i0·U, (i0 + span)·U]`) and inside |y| ≤ D/2, within 0.5 mm. In z it may reach into the course below. Wings and anything else that reaches across count in D: declare D to cover them (allround's D is its body plus both wings, 56 mm).
+7. **rules:** every margin is finite and its key names a requirement that exists.
+8. **pickup (R10 grippable):** while R10 is active there's at least one grip feature (R10 is deferred since 2026-11-29, so none is needed). Each feature has a kind, a finite position and a size above zero. None breaks out of the brick:
    - a bore lies inside the section's outline and doesn't break into a hole. The wall thickness round it is the `R13.bore_wall` margin, not a pass/fail check;
    - a feature with an outline lies inside the section's outline;
    - a feature with only a position and a size lies inside the brick's extent in X and Z.
 
-   Nothing here checks a gripper. The magnet target's size and position are checked against `engine/gripper_spec.py` (R10).
+   Nothing here checks a gripper. The magnet target's size and position are reported against `engine/gripper_spec.py` (R10, deferred).
 
 Each violation says which check failed, where (for example `defaults, part A`) and what to fix.
 
