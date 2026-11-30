@@ -245,7 +245,7 @@ class Driver:
 
     def _design(self, n, attempts, workers):
         """The designer reworks iteration ``n`` until the rules and the MVP gate pass: True, or False
-        after ``attempts`` refusals. Each refused attempt's files move to ``attempt-K/``."""
+        after ``attempts`` refusals. Each refused attempt's files move to ``refused-K/`` (#237)."""
         refusal = None
         for k in range(1, attempts + 1):
             self._role_step("designer", f"iter-{n:02d}", refusal, workers=workers)
@@ -267,8 +267,13 @@ class Driver:
 
     def _set_aside(self, n, k, refusal):
         d = self.run_dir / f"iter-{n:02d}"
-        a = d / f"attempt-{k}"
-        a.mkdir(exist_ok=True)
+        # refused-K/ is the driver's own name (#237): designers may keep drafts in attempt-*/, and an
+        # existing refused-K/ (a resumed run) is never merged into
+        a, j = d / f"refused-{k}", 1
+        while a.exists():
+            j += 1
+            a = d / f"refused-{k}-{j}"
+        a.mkdir()
         for name in ("measured", "verified.json", "change.json"):
             if (d / name).exists():
                 shutil.move(str(d / name), str(a / name))

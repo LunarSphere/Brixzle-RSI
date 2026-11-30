@@ -51,4 +51,4 @@ Run them with Bash from the repository root. `F` is `<run>/iter-NN:<module>`. Re
 
 Diagnose before you change anything: read the jam analysis and the maps of the failures you are fixing (a revision's parent has them). Keep tool runs few: check, the gate, the screen. Stop when your claim is measured.
 
-**When a refusal comes back** (the rules or the MVP gate failed; you get up to 5 attempts), write in `design_note.md` what you deduce from it, which mechanism failed and why, and what you change because of it, then fix it. The refused attempt's files are in `attempt-K/`.
+**When a refusal comes back** (the rules or the MVP gate failed; you get up to 5 attempts), write in `design_note.md` what you deduce from it, which mechanism failed and why, and what you change because of it, then fix it. The refused attempt's files are in `refused-K/`, which only the loop writes: never create a `refused-*` folder. Keep any drafts of your own in `draft-K/`.
