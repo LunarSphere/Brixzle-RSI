@@ -1,6 +1,6 @@
 # Design rules
 
-The critic agent (#19) reads this file. Each rule states a mechanism, says what to do about it in a brick design, and cites its source by key from [`citations.md`](citations.md). The rules explain the mechanics; none of them describes a design to copy. Use papers for mechanics and principles, never for brick, joint or structure designs (CLAUDE.md).
+The designer, the critic and the director read this file. Each rule states a mechanism, says what to do about it in a brick design, and cites its source by key from [`citations.md`](citations.md). The rules explain the mechanics; none of them describes a design to copy. Use papers for mechanics and principles, never for brick, joint or structure designs (CLAUDE.md).
 
 **How to cite a rule in a brief.** Name its id, for example `DR3`. A brief that proposes a change must say which rule it rests on.
 
@@ -17,7 +17,9 @@ except a **simulation** rule, which the maintainer accepted from several results
 
 <!-- Each rule starts with "## DR<n>." and has "Cites:" and "Evidence:" lines; tests/test_rules_corpus.py checks them. -->
 
-Rules DR12, DR15, DR16 and DR17 were found on the twinhook line only and are in [`twinhook_notes.md`](twinhook_notes.md) (#206); their ids are not reused.
+Rules DR12, DR15, DR16 and DR17 were found on the twinhook line only and are in [`twinhook_notes.md`](twinhook_notes.md) (#206). DR20 (bias the aim) was retired when the drone came to aim at the drop zone's centre (#239) and is in [`retired_rules.md`](retired_rules.md). Their ids are not reused.
+
+**The drop zone (#239).** The drone aims at the centre of a drop zone and drops the brick freely. The release may be off by up to 40 mm in x and y, between 5 and 40 mm above the seat, tilted up to 5° and yawed up to 5°; the score counts releases within 16 mm in x and y over two maps, the nominal release and the worst corner (`docs/requirements.md`). "The drop-zone error" below means all of this.
 
 ## DR1. A guide face must be steeper than its friction cone
 
@@ -57,28 +59,28 @@ Rules DR12, DR15, DR16 and DR17 were found on the twinhook line only and are in 
 ## DR6. Seat robustness is the room around gravity inside the stable wrench cone
 
 - **Mechanism.** The set of external wrenches under which a part stays in a contact mode is a cone. A biasing wrench inside the strongly stable cone resists disturbances up to "the radius of the largest ball that would fit in the cone, centered on the biasing wrench" (Balkcom & Trinkle 2002, §8). For many shapes no constant wrench guarantees seating; the shape has to change (§10).
-- **In a design.** Gravity is the biasing wrench. Contacts that are wide apart, and faces whose normals spread around the vertical, put gravity deeper inside the cone and make the seat tolerate more. If no seat holds across the target box, change the shape, not the parameters.
+- **In a design.** Gravity is the biasing wrench. Contacts that are wide apart, and faces whose normals spread around the vertical, put gravity deeper inside the cone and make the seat tolerate more. If no seat holds across the drop-zone error, change the shape, not the parameters.
 - **Cites:** balkcom-trinkle-2002, balkcom-gottlieb-trinkle-2002
 - **Evidence:** paper
 
 ## DR7. Capture is the set of starts that end in the seat
 
 - **Mechanism.** A compliant motion (here, sliding under gravity) succeeds from a region of starting poses, its preimage. A strategy is good when that region covers the whole uncertainty. Planning fine motion means growing the preimage until it contains the error.
-- **In a design.** The target box is the uncertainty. Widen the region that slides into the seat until it covers the box in X, release height and pitch: lengthen guide faces, widen the mouth, and bias the aim toward the side with the longer guide (R5). A capture limit inside the target box in the jam analysis is this rule.
+- **In a design.** The drop-zone error is the uncertainty. Widen the region that slides into the seat until it covers that error in x and y, release height, tilt and yaw: lengthen guide faces and widen the mouth on every side, since the drone aims at the centre and the error has no preferred side. A capture limit inside the 16 mm disc in the jam analysis is this rule.
 - **Cites:** lozano-perez-mason-taylor-1984, erdmann-mason-1988
 - **Evidence:** principle
 
 ## DR8. Shape alone can sort a part into one resting orientation
 
 - **Mechanism.** Without sensing, a sequence of actions can bring any polygonal part to one orientation up to symmetry, because the part's shape fixes a finite set of stable rests and how each action maps them (Goldberg 1993). Tilting a tray does the same with gravity (Erdmann & Mason 1988).
-- **In a design.** Count the stable rests the brick has on what it lands on, inside the target box. Each one other than the seat is a wrong valley to remove (DR5). Fewer rests, with the seat's basin the widest, means more of the box seats.
+- **In a design.** Count the stable rests the brick has on what it lands on, inside the drop-zone error. Each one other than the seat is a wrong valley to remove (DR5). Fewer rests, with the seat's basin the widest, means more of the box seats.
 - **Cites:** goldberg-1993, erdmann-mason-1988
 - **Evidence:** principle
 
 ## DR9. Every contact transition from first touch should lead to the seat
 
 - **Mechanism.** The contact states between two parts and the transitions between them form a graph. A task is reliable when every path the motion can take through that graph ends in the goal state.
-- **In a design.** For the first contacts the map shows inside the target box (corner on face, face on face), follow what the brick does next. A transition into a two-contact state with no exit is a jam (DR2) or a wrong valley (DR5); change the face it starts on.
+- **In a design.** For the first contacts the maps show inside the 16 mm disc (corner on face, face on face), follow what the brick does next. A transition into a two-contact state with no exit is a jam (DR2) or a wrong valley (DR5); change the face it starts on.
 - **Cites:** xiao-ji-2001, brost-1991
 - **Evidence:** principle
 
@@ -98,23 +100,23 @@ Rules DR12, DR15, DR16 and DR17 were found on the twinhook line only and are in 
 
 ## DR13. Keep the centre of mass over the supported side of a half-supported seat
 
-- **Mechanism.** A brick that sits partly over its supporter's edge pivots about that edge. The more of its mass lies over the supporter, the larger the moment that holds it level while it engages. In the twinhook campaigns (#184), adding material on the supported side widened the error at which a noisy corbel still built, with the full seat unchanged (simulated, uncalibrated contact).
-- **In a design.** Bias mass toward the end of the brick that sits on its supporter in an overhang step (thicker walls or ribs there, lightening at the reaching end) before adding guide features. Check both bare edges, since the reaching direction differs between them.
+- **Mechanism.** A brick that sits partly over its supporter's edge pivots about that edge. The more of its mass lies over the supporter, the larger the moment that holds it level while it engages. In the twinhook campaigns (#184), adding material on the supported side widened the error at which a corbel still built, with the full seat unchanged (simulated, uncalibrated contact).
+- **In a design.** Bias mass toward the end of the brick that sits on its supporter in an overhang step (thicker walls or ribs there, lightening at the reaching end) before adding guide features. Check it on every reaching placement the score uses (overhangs 1, 2 and 3), at the nominal release and at the tilted corner.
 - **Cites:** balkcom-trinkle-2002
 - **Evidence:** simulation
 - **Runs:** runs/rsi/all-placement-codex-20261122/iter-01/verified.json, runs/rsi/all-placement-codex-20261122/archive.json, runs/rsi/all-placement-20261122/iter-03/verified.json
 
 ## DR14. Stop a reaching brick's pitch before its first load-bearing contact
 
-- **Mechanism.** A half-supported brick that has started to pitch outward keeps pitching through whatever it meets next. In the twinhook campaigns (#184), guides added downstream of the first contact took load only after the pitch had begun, and the brick still jammed short (simulated, uncalibrated contact, free drop). A held release (#206) holds the attitude until the brick stops, so this matters most for the moment after release.
-- **In a design.** Give a reaching brick a reaction against outward pitch at or before its first contact with the supporter, not a guide downstream of it. Follow the load from first touch to seating (DR9) and check the net pitching moment at release.
+- **Mechanism.** A half-supported brick that has started to pitch outward keeps pitching through whatever it meets next. In the twinhook campaigns (#184), guides added downstream of the first contact took load only after the pitch had begun, and the brick still jammed short (simulated, uncalibrated contact, free drop). In a free drop nothing holds the attitude at any point, and a release tilted toward the reach (the corner map, #239) starts the pitch before the first contact.
+- **In a design.** Give a reaching brick a reaction against outward pitch at or before its first contact with the supporter, not a guide downstream of it. Follow the load from first touch to seating (DR9) and check the net pitching moment at release, level and tilted.
 - **Cites:** xiao-ji-2001, balkcom-trinkle-2002
 - **Evidence:** simulation
 - **Runs:** runs/rsi/all-placement-codex-20261122/iter-02/verified.json, runs/rsi/all-placement-codex-20261122/iter-04/diagnosis.md, runs/rsi/all-placement-codex2-20261122/iter-03/diagnosis.md
 
 ## DR18. A seat must hold the brick against the release twist
 
-- **Mechanism.** The drone releases a seated brick by yawing about 30 deg, so the passive magnet shears off its steel target (#206). The shear needs a torque about the vertical axis, and only the seat can supply it: contacts whose normals have a component around that axis, at some distance from it. A seat that holds against gravity and sideways pushes but not against twist lets the brick turn with the drone.
+- **Mechanism.** Applies once the gripper is chosen (R10; a magnet released by yawing is the plan, #206). The drone releases a seated brick by yawing about 30 deg, so the passive magnet shears off its steel target (#206). The shear needs a torque about the vertical axis, and only the seat can supply it: contacts whose normals have a component around that axis, at some distance from it. A seat that holds against gravity and sideways pushes but not against twist lets the brick turn with the drone.
 - **In a design.** Give every seat, including a half-supported one, faces that resist rotation about Z (walls or keys across the brick, not only a round or symmetric nest). Check it on the seat a reaching brick has, where engagement is shortest.
 - **Cites:** balkcom-trinkle-2002
 - **Evidence:** principle
@@ -125,13 +127,6 @@ Rules DR12, DR15, DR16 and DR17 were found on the twinhook line only and are in 
 - **In a design.** Keep every gap a brick seats into at about 0.2 mm or more, and buy back any lost hold with geometry (deeper engagement, DR10) rather than tighter fits.
 - **Cites:** whitney-1982
 - **Evidence:** user observation
-
-## DR20. Bias the error onto one long guide (was requirement R5)
-
-- **Mechanism.** A capture region need not be symmetric. Aiming off-centre, so that most of the error lands on one long, steep guide, uses a single sliding motion to correct it, and that guide can be made longer than two short ones could.
-- **In a design.** A suggestion, not a requirement: consider one long guide on the side the aim is biased toward, steeper than friction (DR1), and check the opposite side for wrong valleys (DR5).
-- **Cites:** lozano-perez-mason-taylor-1984
-- **Evidence:** principle
 
 ## DR21. Hold a half-supported brick down between its pivot and its far contact, in both directions
 

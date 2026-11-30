@@ -28,7 +28,7 @@ wrong valleys. Costs: contacts must be stiff and printable (DR4, DR6).
 
 ## CP4. A deep single valley per brick
 
-Instead of a sawtooth of many small teeth, one long, deep V per brick catches the whole error box
+Instead of a sawtooth of many small teeth, one long, deep V per brick catches the whole drop-zone error
 and leaves no small faces to stick on. Targets: two-point jams between teeth. Costs: height and
 mass; the hook (R4) must come from the valley's shape or a separate keel (DR1, DR2, DR10).
 

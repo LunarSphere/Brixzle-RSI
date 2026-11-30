@@ -66,9 +66,11 @@ def measure_radius(spec, out_dir, grid_settings=None, workers=None, until="grid"
        the 16 mm disc on the stack and overhangs 1-3, with no early stop (#221); fewer than 32
        seated is the violation ``screen``. ``screen_z`` is its Z;
     4. ``grid``: the grid score (``engine/gridscore.grid_search``) on the four quarters, run whether
-       or not the screen passed (the round loop grids its winners, #221): ``z``, the mean of each
-       quarter's Z in the 16 mm disc, ``z_quarters``, ``z_rings`` (Z16, Z28, Z40), ``green_mm`` as a
-       diagnostic, the jam analysis (``grid/jams.json``) and one map per placement.
+       or not the screen passed (the round loop grids its winners, #221), on two maps (#239): the
+       nominal release and the drop zone's worst corner. ``z`` is their mean of each quarter's Z in the
+       16 mm disc (``z_nominal``, ``z_corner``: each map's), ``z_quarters``, ``z_rings`` (Z16, Z28,
+       Z40), ``green_mm`` as a diagnostic, the jam analysis (``grid/jams.json``; the
+       corner's ``grid/jams-corner.json`` only with ``GridSettings.corner_jams``) and one map per placement and release.
 
     ``z`` is the grid's Z once gridded, else the screen's. A brick that fails the check or the gate
     stops there. Each part is saved as it finishes (``check.json``, ``gate.json``, ``screen.json``,
@@ -159,6 +161,8 @@ def measure_radius(spec, out_dir, grid_settings=None, workers=None, until="grid"
     z = g.get("z") if g else sc.get("z")  # the grid's Z once gridded, else the screen's
     measured.update(z=z, screen_z=sc.get("z"), screen_passed=bool(sc.get("passed")),
                     z_quarters=g.get("z_quarters") or {}, z_rings=g.get("z_rings") or {},
+                    z_nominal=g.get("z_nominal"), z_corner=g.get("z_corner"),
+                    jams_corner=(g.get("corner") or {}).get("jams_file"),
                     green_mm=g.get("green_mm", 0.0), floor_passed=bool(g.get("floor_passed")),
                     weakest=g.get("weakest"), green_by_placement=greens,
                     second_mm=order[1] if len(order) > 1 else (order[0] if order else 0.0),

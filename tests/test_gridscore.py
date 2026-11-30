@@ -165,12 +165,12 @@ def test_touching_failures_that_repeat_still_end_the_green_zone():
 @pytest.mark.parametrize("case", ["plus_bare", "plus_anchored"])
 def test_jam_analysis_reduces_and_names_contacts_on_the_edge_layouts(case):
     from brixzle.engine import jam_analysis as JA
-    from brixzle.engine import radius as RA
     from brixzle.engine import zscore as ZS
+    from brixzle.engine.sim import trials as T
     from brixzle.families import registry
 
     fam = registry.get("ab")
-    cfg = RA._ideal_cfg(True)
+    cfg = T.TrialConfig(error=T.ErrorModel(ideal=True), held=True)  # the held A/B drop it was written for (#239: not the score's)
     out = JA.analyse_pose(fam, fam.defaults, case, ZS._sample(cfg, {"x": 0.0, "y": 0.0, "z": 3.0, "t": 0.0}), cfg)
     assert out["sites"], out["mechanism"]
     labels = [s["on_support"]["label"] for s in out["sites"]]

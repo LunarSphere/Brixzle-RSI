@@ -23,8 +23,8 @@ What lives where. Update this file in the same PR that adds or moves a top-level
 
 | Path | What it holds |
 |---|---|
-| `engine/gridscore.py` | The grid score (#208, #222): per placement (default the four quarters: stack and overhangs 1–3), free drops on an X–Y grid to 40 mm (7.5 mm cells split to 2.5 mm at outcome changes), the score `z` (the mean of each quarter's Z within 16 mm), Z per ring, the green zone `green_mm` as a diagnostic, solver-noise tolerance, the jam analysis of the failures that bound each zone (`jams.json`) and the maps (`map-<placement>.png`); `python -m brixzle.engine.gridscore <family>` |
-| `engine/radius.py` | The placement types (`PLACEMENTS`: full, both bare edges, corbel reach, corbel back brick, second and third reach) and the four the score uses (`QUARTERS`, #222) |
+| `engine/gridscore.py` | The grid score (#208, #222, #239): per placement (default the four quarters: stack and overhangs 1–3) and per release (`maps`: the nominal one and the drop zone's worst corner, averaged), free drops on an X–Y grid to 40 mm (7.5 mm cells split to 2.5 mm at outcome changes), the score `z` (the mean of each quarter's Z within 16 mm), Z per ring, the green zone `green_mm` as a diagnostic, solver-noise tolerance, the jam analysis of the failures that bound each zone (`jams.json`) and the maps (`map-<placement>.png`); `python -m brixzle.engine.gridscore <family>` |
+| `engine/radius.py` | The placement types (`PLACEMENTS`: full, both bare edges, corbel reach, corbel back brick, second and third reach), the four the score uses (`QUARTERS`, #222), and the drop zone's bounds and the grid's two releases (`release`, #239) |
 | `src/brixzle/workers.py` | `cpu_limit`: the CPU count, or `BRIXZLE_WORKERS`, which caps every pool in the engine (#221) |
 | `engine/jam_analysis.py` | Jam analysis (#49): reruns at friction 0.2–0.5 with seeded shifts, bands of repeatable failures, contacts at rest reduced to named sites, a 3D check and the smallest holding set; works on course and edge layouts (#208) |
 | `engine/gripper_spec.py` | The magnet-target interface every brick designs against (#206); values are guesses until the bench tests (#24) |
@@ -45,14 +45,14 @@ What lives where. Update this file in the same PR that adds or moves a top-level
 | `src/brixzle/families/ab/` | The A/B baseline ported from aerial-assembly |
 | `src/brixzle/families/twinhook/`, `fable_*/` | The twinhook line (#160, #162): the shared joint and the Fable reference designs (`fable_twinhook4`, `fable_gentle`, `fable_allround`), each a thin subclass; the other branches were removed in #227 |
 | `tests/fixtures/wedge/`, `pyramid/`, `stackv/`, `yfunnel/` | Dummy families for the tests (wedge Prismatic, pyramid Solid3D; moved out of the registry in #227) |
-| `src/brixzle/rules/` | Design rules (`design_rules.md`), each citing its sources, and the citation list (`citations.md`); `__init__.py` parses both. No PDFs: the repo is public |
+| `src/brixzle/rules/` | Design rules (`design_rules.md`), each citing its sources, the citation list (`citations.md`), and the rules moved out (`twinhook_notes.md`, `retired_rules.md`, #239); `__init__.py` parses both. No PDFs: the repo is public |
 | `src/brixzle/data/` | Drone error files (`error-exp3-r4.json`, `hover-exp3-r2.json`) |
 
 ## More of the measurement
 
 | Path | What it holds |
 |---|---|
-| `engine/quick_check.py` | The quarter screen the director runs before the grid (`quarter_screen`, #222: 40 random free drops within 16 mm, 10 per quarter, at least 32 seated; `python -m brixzle.engine.quick_check --quarters --family <spec>`) and the pre-#206 quick check |
+| `engine/quick_check.py` | The quarter screen the director runs before the grid (`quarter_screen`, #222: 40 random free drops over the drop zone, #239, 10 per quarter, at least 32 seated; `python -m brixzle.engine.quick_check --quarters --family <spec>`) and the pre-#206 quick check |
 | `engine/zscore.py`, `ring_cells.py` | Z = (S − J) / N and the pose helpers the grid and the tools share; the ring cells. The fitted sim map, box Z, predictor validation and pickup check were removed in #227 |
 
 ## Everything else

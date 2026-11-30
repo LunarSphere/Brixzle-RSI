@@ -570,3 +570,14 @@ Campaign 2 tried six new families and refined none: forced exploration counted e
 ## The noisy builds and the r90 search removed (issue #235)
 
 The maintainer, 2026-11-30: only the stack and the overhangs matter for now, and Z measures both (#222). The noisy builds (a tower and a back-first corbel built at 16 mm of error, with each failure replayed; #210) had been off since #222 and ran only for finalists. They were removed before the round loop's smoke run, together with `engine/objective.py`, the noisy corbel they used. Also removed: the r90 radius search (#206), out of verify since #208. `engine/radius.py` keeps the placements (`PLACEMENTS`, `QUARTERS`), `LABEL` and `_ideal_cfg`. The MVP gate (an ideal stack of 3 and overhang of 3) is not a noisy build, and stays. An old run's noisy-build settings are ignored when it is read.
+
+## The drop zone: aim at the centre, free drop, x, y and height to 40 mm, 5° of tilt and yaw (issue #239)
+
+The maintainer, 2026-11-30: "the goal is to drop". The drone flies toward a drop zone, aims at its centre and lets go; it may be off by up to 4 cm in x, y or z, or tilted, and the brick has to correct it.
+
+- **No aim bias, no held release.** The score and the MVP gate aim at the centre (`radius._ideal_cfg`, `GateSettings.aim_bias` 0). `ErrorModel.aim_bias` keeps A/B's 3 mm default: A/B was designed for that biased aim (the old R5), so its regression, gate and structure tests pin it. `GridSettings.held` is gone. R5 is retired, and DR20 moved to `src/brixzle/rules/retired_rules.md`.
+- **The drop zone.** x and y up to 40 mm (the score counts 16 mm), 5 to 40 mm above the seat, a tilt of up to 5° in pitch and roll together, and a yaw of up to 5°. The tilt and yaw bounds are guesses, about 3 times the measured hover worst (0.35° and 1.7°, `src/brixzle/data/hover-exp3-r2.json`), for the kick of a release.
+- **The screen** samples all six dimensions (one Latin hypercube). **The grid** maps two releases, the nominal one (11.2 mm, level) and the worst corner as a key point (40 mm, pitched 5° so the reaching end drops, DR14, and yawed 5°). `z` is their mean; `z_nominal` and `z_corner` are kept. A full grid over height and tilt would multiply the sim time; one corner keeps a design near the 30-minute target.
+- **Rules text fixed, no rule changed in substance:** "target box" became the drop-zone error (DR6–DR9), DR7 lost the bias, DR14 is written for a free drop, DR13 for overhangs 1–3, DR18 waits for the gripper, and the intro names all three readers.
+- **Considered and dropped** (probes in this session): an R6 check on every sloped face in 3D refused none of the new designs and all four references; a general R13 wall check found every current design at 1.2 mm or more.
+- Every Z changes with this score: the references and the best campaign designs are re-gridded before the next campaign.

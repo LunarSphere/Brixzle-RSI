@@ -106,7 +106,8 @@ def test_a_record_comes_from_verify_output():
            "screen": {"seated": 14, "outcomes": {"jammed": 9, "fell": 17, "seated": 14}}, "spec": "r/iter-03:x"}
     r = RD.record(3, out)
     assert r == {"iteration": 3, "spec": "r/iter-03:x", "screen_passed": False, "screen_z": -0.1, "seated": 14,
-                 "jammed": 9, "gridded": True, "z": 0.2, "z_rings": {"16": 0.2}, "violations": []}
+                 "jammed": 9, "gridded": True, "z": 0.2, "z_rings": {"16": 0.2}, "z_nominal": None, "z_corner": None,
+                 "violations": []}
 
 
 # --- the 3D overlap, reported in the round report ---

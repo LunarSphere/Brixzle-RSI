@@ -53,8 +53,9 @@ class GridSettings:
     rings_mm: tuple = (16.0, 28.0, 40.0)   # Z rings: floor, p95 and worst (#206's error range)
     placements: tuple = RA.QUARTERS   # stack and overhangs 1-3 (#222)
     z_ring_mm: float = 16.0           # the disc the score Z is counted over (#222): the floor
-    z_frac: float = 1.0         # release height, as a share of the mean box's height span: its top (#218), 11.2 mm
-    held: bool = False          # hover and drop (#218): a free drop; True: the held release (#206)
+    z_frac: float = 1.0         # the nominal release height, as a share of the mean box's height span: its top (#218), 11.2 mm
+    maps: tuple = RA.RELEASES   # the releases mapped (#239): the nominal one and the drop zone's worst corner
+    corner_jams: bool = False   # the jam analysis on the corner map too: about 80 s more on allround (#239)
     early_stop: bool = True
 
     def __post_init__(self):
@@ -67,6 +68,8 @@ class GridSettings:
             raise ValueError(f"placements must be some of {tuple(RA.PLACEMENTS)}, got {self.placements!r}")
         if not 0.0 <= self.z_frac <= 1.0:
             raise ValueError(f"z_frac must be in [0, 1], got {self.z_frac!r}")
+        if not self.maps or set(self.maps) - set(RA.RELEASES) or self.maps[0] != "nominal":
+            raise ValueError(f"maps must start with 'nominal' and be some of {RA.RELEASES}, got {self.maps!r}")
         if not self.rings_mm or any(not (math.isfinite(r) and r > 0) for r in self.rings_mm):
             raise ValueError(f"rings_mm must be finite and > 0, got {self.rings_mm!r}")
         if self.z_ring_mm not in self.rings_mm:
@@ -78,9 +81,15 @@ class GridSettings:
 
 
 def release_z_mm(s: GridSettings):
-    """The release height above the minimum clearance: ``z_frac`` of the mean box's height span (#218)."""
+    """The nominal release height above the minimum clearance: ``z_frac`` of the mean box's height span (#218)."""
     from brixzle.engine import boxes as BX
     return s.z_frac * 2 * BX.default_boxes()["placement"]["mean"].half_widths["z_mm"]
+
+
+def release_pose(s: GridSettings, name):
+    """The release of map ``name`` (``radius.release``), the nominal one at ``z_frac``'s height."""
+    r = RA.release(name)
+    return {**r, "z": release_z_mm(s)} if name == "nominal" else r
 
 
 def ring_key(r):
@@ -309,7 +318,39 @@ def quarter_z(per, s: GridSettings):
 
 
 def grid_search(family, p, s: GridSettings = GridSettings(), workers=None, noise=True, jams=True):
-    """``search`` in the sim: held drops in one DropPool (all cores unless ``workers``), the drop
+    """The grid score over the drop zone (#239): one map per release in ``s.maps`` (``_grid_one``), the
+    nominal release and the worst corner by default, combined by ``combine_maps``: ``z`` is the mean of
+    the maps' Z. The result keeps the nominal map's placements, green zones and jams at the top, and the
+    corner's under ``corner``."""
+    nominal = _grid_one(family, p, s, "nominal", workers, noise, jams)
+    if len(s.maps) == 1 or nominal.get("error"):
+        return {**nominal, "z_nominal": nominal.get("z")}
+    return combine_maps(nominal, _grid_one(family, p, s, s.maps[1], workers, noise, jams and s.corner_jams))
+
+
+def combine_maps(nominal, corner):
+    """The score over two maps (#239): ``z``, ``z_rings`` and ``z_quarters`` are the means of the
+    nominal and corner maps'; ``z_nominal`` and ``z_corner`` are each map's own Z. The rest is the
+    nominal map's, and the corner map's result (without its drop rows) is kept under ``corner``."""
+    if corner.get("error") or corner.get("z") is None:
+        return {**nominal, "z_nominal": nominal.get("z"), "corner": {k: v for k, v in corner.items() if k != "drops_rows"}}
+
+    def mean(a, b):
+        return round((a + b) / 2, 4)
+
+    out = dict(nominal)
+    out.update(z=mean(nominal["z"], corner["z"]), z_nominal=nominal["z"], z_corner=corner["z"],
+               z_rings={k: mean(v, corner["z_rings"][k]) for k, v in nominal["z_rings"].items()},
+               z_quarters={k: mean(v, corner["z_quarters"][k]) for k, v in nominal["z_quarters"].items()},
+               corner={k: v for k, v in corner.items() if k != "drops_rows"},
+               corner_drops_rows=corner.get("drops_rows", []),
+               drops=nominal.get("drops", 0) + corner.get("drops", 0),
+               seconds=round(nominal.get("seconds", 0.0) + corner.get("seconds", 0.0), 1))
+    return out
+
+
+def _grid_one(family, p, s, release, workers=None, noise=True, jams=True):
+    """``search`` in the sim for one release (``release_pose``): free drops in one DropPool (all cores unless ``workers``), the drop
     cache on if the caller turned it on (tools.core.cache_on). Every drop is kept in ``drops_rows``
     in the form ``tools contacts`` reads, and the rounds carry their wall-clock. With ``noise``,
     the failures nearest the aim are rerun until one repeats (``search``'s noise_check); with ``jams``, the failures that bound each
@@ -324,13 +365,14 @@ def grid_search(family, p, s: GridSettings = GridSettings(), workers=None, noise
         return {"label": LABEL, "error": f"the placements are laid out for a two-voxel brick; span_voxels = {span}",
                 "z": None, "z_rings": {}, "z_quarters": {}, "green_mm": 0.0, "floor_passed": False, "placements": {}, "settings": asdict(s), "drops_rows": [],
                 "seconds": round(time.time() - t0, 1)}
-    cfg = RA._ideal_cfg(s.held)
+    cfg = RA._ideal_cfg()
     jcfg = JA.JamConfig()
-    z = release_z_mm(s)
+    pose = release_pose(s, release)
+    z = pose["z"]
     rows = []
 
     def sample(x, y):
-        return ZS._sample(cfg, {"x": x, "y": y, "z": z, "t": 0.0})
+        return ZS._sample(cfg, {**pose, "x": x, "y": y})
 
     def rerun_jobs(pl, cells):
         """Each cell at every friction and seed, shifted by up to ``jitter`` of a fine cell."""
@@ -350,7 +392,8 @@ def grid_search(family, p, s: GridSettings = GridSettings(), workers=None, noise
             for (pl, x, y), (job, smp, _), r in zip(points, jobs, pool.imap(jobs)):
                 rows.append({"slice": pl, "edge_case": job, "course": 1, "x_mm": x, "y_mm": y,
                              "dx_mm": round(smp["dx"] - smp["aim"], 3), "dy_mm": round(smp["dy"], 3),
-                             "clear_mm": smp["clear"], "pitch_deg": smp["pitch"], "sample": smp,
+                             "clear_mm": smp["clear"], "pitch_deg": smp["pitch"], "roll_deg": smp["roll"],
+                             "yaw_deg": smp["yaw"], "release": release, "sample": smp,
                              "outcome": r["outcome"], "err_mm": [round(float(v), 3) for v in r.get("err_mm", [])],
                              "angle_deg": round(float(r.get("angle_deg", 0.0)), 2)})
                 out.append(r["outcome"])
@@ -371,7 +414,8 @@ def grid_search(family, p, s: GridSettings = GridSettings(), workers=None, noise
                                   "seconds": round(time.time() - t, 2)})
         res["cache"] = dict(getattr(pool, "cache_stats", {}) or {})
         res["workers"] = pool.workers
-    res.update(drops_rows=rows, family=family.name, release_z_mm=z, seconds=round(time.time() - t0, 1))
+    res.update(drops_rows=rows, family=family.name, release=release, release_pose=pose, release_z_mm=z,
+               seconds=round(time.time() - t0, 1))
     return res
 
 
@@ -461,12 +505,25 @@ def write_grid(result, out_dir, family_name=None):
     with gzip.open(out_dir / "drops.json.gz", "wt") as stream:
         json.dump(result.get("drops_rows", []), stream)
     t = time.time()
-    maps = write_maps(result, out_dir, family_name or result.get("family"))
-    rec = {k: v for k, v in result.items() if k not in ("drops_rows", "jams")}
+    name = family_name or result.get("family")
+    maps = write_maps(result, out_dir, name)
+    rec = {k: v for k, v in result.items() if k not in ("drops_rows", "jams", "corner_drops_rows")}
     if result.get("jams") is not None:
         (out_dir / "jams.json").write_text(json.dumps(result["jams"], indent=1, default=str, allow_nan=False) + "\n")
         rec["jams_file"] = str(out_dir / "jams.json")
         rec["jams_summary"] = jams_summary(result["jams"])
+    corner = result.get("corner")
+    if corner and corner.get("placements"):  # the drop zone's worst corner (#239): its own drops, maps and jams
+        with gzip.open(out_dir / "drops-corner.json.gz", "wt") as stream:
+            json.dump(result.get("corner_drops_rows", []), stream)
+        maps += write_maps(corner, out_dir, name, suffix="-corner")
+        rec["corner"] = {k: v for k, v in corner.items() if k != "jams"}
+        if corner.get("jams") is not None:
+            (out_dir / "jams-corner.json").write_text(
+                json.dumps(corner["jams"], indent=1, default=str, allow_nan=False) + "\n")
+            rec["corner"]["jams_file"] = str(out_dir / "jams-corner.json")
+            rec["corner"]["jams_summary"] = jams_summary(corner["jams"])
+        rec["corner"]["drops_file"] = str(out_dir / "drops-corner.json.gz")
     rec["maps"] = [str(m) for m in maps]
     rec["map_seconds"] = round(time.time() - t, 2)
     rec["drops_file"] = str(out_dir / "drops.json.gz")
@@ -506,9 +563,10 @@ STYLE = {SEATED: ("#0aac23", ""), "jammed": ("#dc3c3d", "////"), "wrong_valley":
 NAMES = {SEATED: "seated", "jammed": "jammed", "wrong_valley": "wrong valley", "fell": "fell", "other": "other"}
 
 
-def write_maps(result, out_dir, family_name=None):
-    """One PNG per placement (``map-<placement>.png``): the outcome of every cell, the 16, 28 and 40 mm
-    rings, and the green zone's radius (dashed)."""
+def write_maps(result, out_dir, family_name=None, suffix=""):
+    """One PNG per placement (``map-<placement><suffix>.png``; the worst corner's maps take
+    ``-corner``, #239): the outcome of every cell, the 16, 28 and 40 mm rings, and the green zone's
+    radius (dashed)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -553,7 +611,10 @@ def write_maps(result, out_dir, family_name=None):
             ax.spines[side].set_visible(False)
         rz = r["rings"]
         zline = "   ".join(f"Z{k} {v['Z']:+.2f}" for k, v in rz.items())
-        ax.set_title(f"{family_name or ''} {pl}: Z{ring_key(s.get('z_ring_mm', 16.0))} "
+        rel = result.get("release_pose") or {}
+        what = (f" (corner: {rel.get('z', 0) + 5:g} mm, pitch {rel.get('t', 0):g}°, yaw {rel.get('yaw', 0):g}°)"
+                if result.get("release") == "corner" else "")
+        ax.set_title(f"{family_name or ''} {pl}{what}: Z{ring_key(s.get('z_ring_mm', 16.0))} "
                      f"{rz[ring_key(s.get('z_ring_mm', 16.0))]['Z']:+.2f}, green zone {g:.1f} mm\n{zline}   ({r['drops']} drops"
                      f"{', stopped early' if r['early_stop'] else ''})", fontsize=10, loc="left")
         handles = [Patch(facecolor=STYLE[o][0], hatch=STYLE[o][1], edgecolor="white", label=NAMES[o])
@@ -566,7 +627,7 @@ def write_maps(result, out_dir, family_name=None):
         ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3, frameon=False, fontsize=8)
         fig.text(0.99, 0.01, LABEL, ha="right", va="bottom", fontsize=7, color="#5b5b5b")
         fig.tight_layout()
-        path = out_dir / f"map-{pl}.png"
+        path = out_dir / f"map-{pl}{suffix}.png"
         fig.savefig(path)
         plt.close(fig)
         paths.append(path)
@@ -592,6 +653,8 @@ def main(argv=None):
     ap.add_argument("--workers", type=int)
     ap.add_argument("--no-early-stop", action="store_true")
     ap.add_argument("--no-jams", action="store_true", help="skip the jam analysis (a quicker probe)")
+    ap.add_argument("--maps", help=f"comma-separated releases, from {RA.RELEASES} (default both, #239; "
+                                   "'nominal' alone is a quicker probe)")
     a = ap.parse_args(argv)
     TC.cache_on()
     kw = {}
@@ -599,13 +662,15 @@ def main(argv=None):
         kw["placements"] = tuple(a.placements.split(","))
     if a.no_early_stop:
         kw["early_stop"] = False
+    if a.maps:
+        kw["maps"] = tuple(a.maps.split(","))
     fam = TC.load(a.family)
     res = grid_search(fam, fam.defaults, GridSettings(**kw), workers=a.workers, jams=not a.no_jams)
     if a.out:
         if Path(a.out).exists():
             raise SystemExit(f"{a.out} exists; every run writes a new directory")
         res = write_grid(res, a.out, fam.name)
-    summary = {k: res.get(k) for k in ("z", "z_quarters", "z_rings", "green_mm", "weakest", "order", "floor_passed", "rounds", "cache", "workers",
+    summary = {k: res.get(k) for k in ("z", "z_nominal", "z_corner", "z_quarters", "z_rings", "green_mm", "weakest", "order", "floor_passed", "rounds", "cache", "workers",
                                        "seconds", "map_seconds", "error")}
     summary["drops"] = res["drops"] if isinstance(res.get("drops"), int) else len(res.get("drops_rows", []))
     summary["placements"] = {pl: {k: v[k] for k in ("green_mm", "early_stop", "drops", "rings", "counts")}

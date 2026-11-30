@@ -2,10 +2,13 @@
 
 The director runs it in verify, after the MVP gate and before the grid (``director/verify.measure_radius``):
 40 drops on the score's four placements (``radius.QUARTERS``: the stack and overhangs 1, 2 and 3),
-10 each, interleaved, at seeded random positions spread evenly over the 16 mm disc (one Latin
-hypercube over radius squared and angle), released in the grid's free drop (#218).
+10 each, interleaved, at seeded random releases spread evenly over the drop zone (#239): x and y over
+the 16 mm disc, the release height from 5 to 40 mm above the seat, a tilt of up to 5 deg in a random
+direction and a yaw of up to 5 deg (one Latin hypercube over the six), in a free drop (#218) aimed at
+the centre.
 
-- **Pass rule (issue #47's):** at least 32 of 40 seated. The check stops at the 9th failure, because
+- **Pass rule (issue #47's):** at least 32 of 40 seated. With ``early_stop`` (the default here; the
+  loop's verify turns it off and judges all 40, #221) the check stops at the 9th failure, because
   32 is then out of reach. Poses are judged in order, so the result does not depend on timing. A
   design that cannot seat one of the four placements fails: 10 failures are more than the 8 allowed.
 - **Why 40 and 32** (binomial, worked on issue #47): a design that truly seats 60% of drops passes
@@ -70,20 +73,28 @@ def tally(rows, n=N_DROPS, need=NEED_SEATED, early_stop=True):
 
 
 def quarter_poses(n=N_DROPS, radius_mm=SCREEN_RADIUS_MM, seed=0, placements=None):
-    """``n`` seeded (placement, x_mm, y_mm) inside the ``radius_mm`` disc, the placements taken in
-    turn (so each gets n / 4 and a check stopped early has judged every one) and (x, y) from one
-    Latin hypercube over radius squared and angle, so the positions are even over the disc's area."""
+    """``n`` seeded drops over the drop zone (#239), each ``{placement, x, y, z, t, roll, yaw}``: the
+    placements taken in turn (so each gets n / 4), and one Latin hypercube over six dimensions, so
+    each is spread evenly: (x, y) over the ``radius_mm`` disc's area (radius squared and angle), z the
+    release height above ``radius.CLEAR_MIN_MM`` up to ``radius.HEIGHT_MAX_MM``, a tilt of up to
+    ``radius.TILT_MAX_DEG`` in a random direction (t pitch, roll), and yaw within
+    ``radius.YAW_MAX_DEG``."""
     from brixzle.engine import radius as RA
 
     placements = tuple(placements or RA.QUARTERS)
     max_failures(n, 0)
     if not (math.isfinite(radius_mm) and radius_mm > 0):
         raise ValueError(f"radius_mm must be finite and > 0, got {radius_mm!r}")
-    u = qmc.LatinHypercube(d=2, seed=seed).random(n)
+    u = qmc.LatinHypercube(d=6, seed=seed).random(n)
     out = []
-    for k, (a, b) in enumerate(u):
+    for k, (a, b, c, d, e, f) in enumerate(u):
         r, phi = radius_mm * math.sqrt(a), 2.0 * math.pi * b
-        out.append((placements[k % len(placements)], round(r * math.cos(phi), 4), round(r * math.sin(phi), 4)))
+        tilt, tdir = RA.TILT_MAX_DEG * d, 2.0 * math.pi * e
+        out.append({"placement": placements[k % len(placements)],
+                    "x": round(r * math.cos(phi), 4), "y": round(r * math.sin(phi), 4),
+                    "z": round((RA.HEIGHT_MAX_MM - RA.CLEAR_MIN_MM) * c, 4),
+                    "t": round(tilt * math.cos(tdir), 4), "roll": round(tilt * math.sin(tdir), 4),
+                    "yaw": round(RA.YAW_MAX_DEG * (2.0 * f - 1.0), 4)})
     return out
 
 
@@ -97,9 +108,8 @@ def quarter_screen(family, p, seed=0, n=N_DROPS, need=NEED_SEATED, radius_mm=SCR
     """The quarter screen (#222): ``quarter_poses`` dropped in order in this process, one drop rig
     per placement, judged by ``tally`` (at least ``need`` of ``n`` seated, stopping when that is out
     of reach, unless ``early_stop`` is False: the round loop ranks by the Z of all ``n``, #221).
-    ``drop(index, placement, x_mm, y_mm) -> outcome`` replaces the sim (for tests).
+    ``drop(index, pose) -> outcome`` replaces the sim (for tests); a pose is one of ``quarter_poses``.
     Returns the verdict, the counts and Z per quarter and in all, and every judged drop."""
-    from brixzle.engine import gridscore as GS
     from brixzle.engine import radius as RA
     from brixzle.engine import zscore as ZS
 
@@ -113,26 +123,27 @@ def quarter_screen(family, p, seed=0, n=N_DROPS, need=NEED_SEATED, radius_mm=SCR
                     "dropped": 0, "stopped_early": False, "outcomes": {}, "z": None, "quarters": {}, "drops": [],
                     "error": f"the placements are laid out for a two-voxel brick; span_voxels = {span}",
                     "seconds": round(time.time() - t0, 2)}
-        cfg = RA._ideal_cfg(False)  # the free drop (#218)
-        z = GS.release_z_mm(GS.GridSettings())
+        cfg = RA._ideal_cfg()  # the free drop (#218), aimed at the centre (#239)
         rigs = {}
 
-        def drop(k, pl, x, y):
+        def drop(k, pose):
+            pl = pose["placement"]
             if pl not in rigs:
                 rigs[pl] = T.DropRig(family, p, cfg, course=RA.PLACEMENTS[pl])
-            row = rigs[pl].drop(ZS._sample(cfg, {"x": x, "y": y, "z": z, "t": 0.0}), trace=False)
+            row = rigs[pl].drop(ZS._sample(cfg, pose), trace=False)
             stable = all(math.isfinite(float(v)) for v in [*row.get("err_mm", []), row.get("angle_deg", 0.0)])
             return row["outcome"] if stable else UNSTABLE
 
-    rows = ({"index": k, "placement": pl, "x_mm": x, "y_mm": y, "outcome": drop(k, pl, x, y)}
-            for k, (pl, x, y) in enumerate(poses))
+    rows = ({"index": k, "placement": q["placement"], "x_mm": q["x"], "y_mm": q["y"],
+             **{key: q[key] for key in ("z", "t", "roll", "yaw")}, "outcome": drop(k, q)}
+            for k, q in enumerate(poses))
     res = tally(rows, n, need, early_stop)
     judged = res.pop("rows")
     outcomes = {}
     for d in judged:
         outcomes[d["outcome"]] = outcomes.get(d["outcome"], 0) + 1
     quarters = {pl: _quarter_counts([d["outcome"] for d in judged if d["placement"] == pl])
-                for pl in dict.fromkeys(pl for pl, _, _ in poses)}
+                for pl in dict.fromkeys(q["placement"] for q in poses)}
     every = _quarter_counts([d["outcome"] for d in judged])
     return {"label": LABEL, "kind": "quarter_screen", "family": getattr(family, "name", None), "seed": seed,
             "n": n, "need": need, "radius_mm": radius_mm, **res, "outcomes": dict(sorted(outcomes.items())),

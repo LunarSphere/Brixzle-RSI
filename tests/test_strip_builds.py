@@ -25,7 +25,7 @@ def test_the_engine_names_the_grid_and_screen_use_stay():
     from brixzle.engine import radius as RA
 
     assert RA.QUARTERS == ("full", "corbel_reach", "corbel_reach2", "corbel_reach3")
-    assert {"full", "corbel_reach3", "plus_bare"} <= set(RA.PLACEMENTS) and RA.LABEL and RA._ideal_cfg(False)
+    assert {"full", "corbel_reach3", "plus_bare"} <= set(RA.PLACEMENTS) and RA.LABEL and RA._ideal_cfg()
 
 
 def test_an_old_goal_with_build_settings_is_still_measured(tmp_path, monkeypatch):

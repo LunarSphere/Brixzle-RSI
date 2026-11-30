@@ -38,7 +38,7 @@ The loop runs in rounds (#221). Nothing is a parent at the start: round 1 is fiv
 a registry family in one of its slots, measured as it is.
 
 ```sh
-uv run python -m brixzle.director.drive --run runs/rsi/radius-scratch-3 \
+uv run python -m brixzle.director.drive --run runs/rsi/radius-scratch-4 \
   --new "$(cat docs/campaign-206-goal.txt)" --settings '{"seeds": ["fable_allround"]}'
 ```
 
@@ -50,27 +50,28 @@ The settings and their defaults (`director/rounds.DEFAULTS`): `candidates` 5, `r
 Resume a stopped run with the same command without `--new` and `--settings`:
 
 ```sh
-uv run python -m brixzle.director.drive --run runs/rsi/radius-scratch-3
+uv run python -m brixzle.director.drive --run runs/rsi/radius-scratch-4
 ```
 
-From Claude Code, `/rsi-loop runs/rsi/radius-scratch-3 --new "..."` starts the same driver detached and reports each round.
+From Claude Code, `/rsi-loop runs/rsi/radius-scratch-4 --new "..."` starts the same driver detached and reports each round.
 
 ## What to expect
 
-- **One round, estimated** from campaign 2's medians (`runs/rsi/radius-scratch-2/timeline.jsonl`: a designer call
-  8.4 min, 24 at worst; verify 3 min; the critic, the verifier and the director about 1.5 min each): about 80 to 95 min.
-  That is the designers in parallel (10 to 25 min), the screens (about 10), the winner's grid (about 5) and three
-  revisions (about 17 each). Six rounds come to 8 to 9.5 h. Every step's wall-clock is in `timeline.jsonl`, and each
+- **One round, estimated.** The smoke run of 2 candidates and 1 revision took 33.6 min
+  (`runs/rsi/smoke221-20261130-083755`: designers in parallel 15.6 min, screens 35 s each, the winner's grid and
+  review 4 min, the revision 10 min), and campaign 3's round-1 designers took 14.4 min for five. Since #239 a grid maps
+  two releases, about twice the time (allround about 9 min uncached). So a round of 5 candidates and 3 revisions is
+  about 75 to 95 min, and six rounds 7.5 to 9.5 h. Every step's wall-clock is in `timeline.jsonl`, and each
   round's in `round-RR.json`.
 - Each round writes `round-RR/report.md`: every candidate's screen and grid Z, the winner, the revisions, the
   champion and the runner-up, the 3D overlap (voxel IoU, reported only) and the times. It flags a champion that
   passes the screen for the first time; the run goes on.
-- Each gridded design's maps are in `iter-NN/measured/grid/map-<placement>.png` and its jam analysis in `jams.json`.
+- Each gridded design's maps are in `iter-NN/measured/grid/map-<placement>.png` (the worst corner's in `map-<placement>-corner.png`) and its jam analysis, on the nominal map, in `jams.json`. The round report shows each grid Z with its nominal and corner parts.
 - `python -m brixzle.director status --run <run>` prints the budget: rounds, iterations and minutes.
 
 ## Known limits
 
 - The gripper values (`src/brixzle/engine/gripper_spec.py`) are guesses until the bench tests.
-- The yaw that releases the magnet is not simulated; design rule DR18 asks for seats that resist it.
-- The release is a free drop from 11.2 mm (#218). A real release (a yaw shear) may give the brick a little spin, which is not simulated.
+- The yaw that releases the magnet is not simulated; design rule DR18 asks for seats that resist it once the gripper is chosen (R10).
+- The release is a free drop over the drop zone (#239): up to 40 mm off in x and y, 5 to 40 mm above the seat, up to 5° of tilt and 5° of yaw, the last two guesses. The screen samples it at random; the grid maps the nominal release and the worst corner.
 - Joint gaps of at least 0.2 mm are a design rule (DR19), not a check.

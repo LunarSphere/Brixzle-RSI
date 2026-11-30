@@ -32,7 +32,8 @@ def record(n, out):
     return {"iteration": int(n), "spec": out.get("spec"), "screen_passed": bool(out.get("screen_passed")),
             "screen_z": out.get("screen_z"), "seated": int(sc.get("seated") or 0),
             "jammed": int(outcomes.get("jammed") or 0), "gridded": bool(out.get("gridded")),
-            "z": out.get("z"), "z_rings": out.get("z_rings") or {}, "violations": list(out.get("violations") or [])}
+            "z": out.get("z"), "z_rings": out.get("z_rings") or {}, "z_nominal": out.get("z_nominal"),
+            "z_corner": out.get("z_corner"), "violations": list(out.get("violations") or [])}
 
 
 def _num(v, default=-2.0):
@@ -123,12 +124,14 @@ def report_md(state, records, overlap=None):
         if r is None:
             return f"| iter-{n:02d} | {what} | dropped (did not pass the rules and the gate) | – | – | – |"
         z = f"{r['z']:.3f}" if r["gridded"] and r.get("z") is not None else "–"
+        if r["gridded"] and r.get("z_corner") is not None:  # the two maps (#239)
+            z += f" ({r['z_nominal']:.3f} / {r['z_corner']:.3f})"
         sz = "–" if r.get("screen_z") is None else f"{r['screen_z']:.3f}"
         return (f"| iter-{n:02d} | {what} | {'passed' if r['screen_passed'] else 'failed'} ({r['seated']}/40) | {sz} | "
                 f"{z} | {', '.join(r['violations']) or '–'} |")
 
     lines = [f"# Round {state['round']}", "", "All numbers are simulated, uncalibrated contact.", "",
-             "| design | role | screen | screen Z | grid Z | violations |", "|---|---|---|---|---|---|"]
+             "| design | role | screen | screen Z | grid Z (nominal / corner) | violations |", "|---|---|---|---|---|---|"]
     lines += [row(n, "champion" if n == state.get("carried") else "candidate") for n in state.get("candidates", [])]
     lines += [row(n, f"revision {k + 1}") for k, n in enumerate(state.get("revisions", []))]
     ranking = state.get("ranking", [])
