@@ -22,8 +22,8 @@ requirements:
 
   - id: R2
     name: Voxelizable
-    text: "Bricks must sit on a voxel lattice so that structures can later be planned algorithmically; for now a brick spans two voxels."
-    checks: [design]
+    text: "Bricks must sit on a voxel lattice so that structures can later be planned algorithmically; for now a brick spans two voxels, and its solid stays inside those two cells in x and y."
+    checks: [rule, design]
 
   - id: R3
     name: Rigidity
@@ -60,13 +60,14 @@ requirements:
 
   - id: R9
     name: Mass
-    text: "A brick, with its steel insert, must weigh between 1 g and 25 g in PLA; lighter is preferred."
+    text: "A brick must weigh between 1 g and 40 g in PLA; lighter is preferred."
     checks: [rule]
 
   - id: R10
     name: Grippable
     text: "Each brick carries a magnet target on its top face, near its centre of mass, for a passive magnet gripper that the drone releases by yawing. The combined mass of the brick and the gripper must not be more than 35 g, the drone's payload limit."
     checks: [rule]
+    status: deferred
 
   - id: R11
     name: Coarse placement

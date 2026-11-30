@@ -28,7 +28,7 @@ class RuleSettings:
     mu_max: float = 0.4          # PLA-on-PLA upper estimate the design must still slide on
     slide_margin_deg: float = 8  # "steeper than friction suggests" (R6)
     mass_min: float = 1.         # g (R9)
-    mass_max: float = 25.        # g (R9)
+    mass_max: float = 40.        # g (R9; 25 g until the maintainer raised it, 2026-11-29)
     payload_max: float = 35.     # g, the drone's payload limit: brick plus gripper (R10; issue #9)
     # g counted for the gripper and the brick's steel insert: engine/gripper_spec.py's magnet
     # gripper (10 g) and insert (0.5 g), guesses until the bench tests (#206).
@@ -36,6 +36,7 @@ class RuleSettings:
     min_feature: float = 1.2     # printable wall (3 perimeters @ 0.4 mm)
     hang_margin: float = 1.0     # the carrying points must sit this far above the COM (mm)
     carry_opening_min: float = 5.0  # mm: a carrying opening fits a circle this wide (issue #87)
+    capture_floor_mm: float = 16.0  # mm: the least error a brick must catch (gridscore.GridSettings.floor_mm, #206)
 
 
 def shared_margins(family: Family, p, part, bodies: SimBodies, s: RuleSettings = RuleSettings()):
@@ -48,10 +49,17 @@ def shared_margins(family: Family, p, part, bodies: SimBodies, s: RuleSettings =
     # R9: mass window in PLA.
     out["R9.mass_min"] = bodies.mass_g - s.mass_min
     out["R9.mass_max"] = s.mass_max - bodies.mass_g
+    # R11, D10 (#220): a release more than U/2 off along x is nearer the next seat (a wrong valley),
+    # and one more than D/2 off across y lands beside the brick below (a fall), so a cell smaller than
+    # twice the floor cannot catch every release within it.
+    lat = family.lattice(p)
+    out["R11.capture_x"] = lat.U_mm / 2 - s.capture_floor_mm
+    out["R11.capture_y"] = lat.D_mm / 2 - s.capture_floor_mm
     features = family.pickup(p, part)
     # R10 grippable: at least one feature a passive gripper could hold (how many beyond the one
     # needed), and the brick and the gripper together within the drone's payload. No gripper is
-    # assumed (issue #50), so its mass is an allowance.
+    # assumed (issue #50), so its mass is an allowance. R10 is deferred (2026-11-29): these are
+    # reported, and check_family does not count them as broken.
     out["R10.grippable"] = float(len(features) - 1)
     out["R10.within_payload"] = s.payload_max - (bodies.mass_g + s.gripper_allowance)
     # The fork's two carrying openings (issue #87) are no longer required: the gripper is a magnet

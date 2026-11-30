@@ -786,6 +786,9 @@ class TwinHook:
             "R13.end_wall": min(p.valley_u - reach, p.U - p.valley_u - p.ramp_run - reach) - 1.2,
         }
 
+    def lattice(self, p):
+        return lattice(p)
+
     # --- the family ---
 
     def family(self) -> Family:
@@ -797,7 +800,7 @@ class TwinHook:
             bounds=self.bounds,
             parts=("A",),
             geometry=Solid3D(solid=self.brick_solid, collision=self.cap.collision, section=self.cap.section),
-            lattice=lattice,
+            lattice=self.lattice,
             part_for=part_for,
             seat_pose=seat_pose,
             insertion_axis=insertion_axis,
@@ -970,6 +973,11 @@ class WingedTwinHook(WebbedTwinHook):
 
     def wing_wall(self, p):
         raise NotImplementedError
+
+    def lattice(self, p):
+        """The cell depth covers the wings (R2 strict, #220): each reaches ``wing`` past the body's side."""
+        lat = lattice(p)
+        return Lattice(U_mm=lat.U_mm, D_mm=p.D + 2 * p.wing, H0_mm=lat.H0_mm, span_voxels=lat.span_voxels)
 
     def wing_clearance(self, p):
         return _rise(p) + self.wing_rise(p) if p.wing > 0 else 0.0

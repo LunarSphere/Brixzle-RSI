@@ -29,7 +29,7 @@ Each iteration has four roles, each with its own instructions in `.claude/agents
 2. **Designer** writes the brick family as a Python package, checks it, measures it with the repo's tools and claims only numbers it measured.
 3. **Check:** the candidate changed only what the brief allowed.
 4. **Verify** measures the candidate itself (`director/verify.measure_radius`), cheapest first:
-   - the family contract, the rule margins and the magnet-target interface;
+   - the family contract and the rule margins: the brick at most 40 g, its solid inside its two cells (strict R2) and U/2 and D/2 at least 16 mm (D10, #220). The magnet target is reported only: the gripper (R10) is deferred until a brick works;
    - the MVP gate: a stack of 3 and an overhang of at least 3 with ideal placement and a free drop;
    - the **screen**: 40 random free drops within 16 mm, 10 on each of the four placements; at least 32 must seat, or the design is not gridded;
    - the **grid score**: per placement, free drops on an X–Y grid out to 40 mm, refined where the outcome changes, and **Z** from the cells within 16 mm;

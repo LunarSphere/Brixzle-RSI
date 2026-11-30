@@ -123,8 +123,9 @@ def md_deferred_ids():
 
 def test_the_strategies_and_pickup_are_deferred_and_every_other_requirement_is_active():
     status = {r.id: r.status for r in load_requirements()}
-    assert {k for k, v in status.items() if v == "deferred"} == {"R5", "R7", "R8", "R12"}  # #206
-    assert {v for k, v in status.items() if k not in {"R5", "R7", "R8", "R12"}} == {"active"}
+    deferred = {"R5", "R7", "R8", "R10", "R12"}  # #206; R10, the gripper, since 2026-11-29 (#220)
+    assert {k for k, v in status.items() if v == "deferred"} == deferred
+    assert {v for k, v in status.items() if k not in deferred} == {"active"}
 
 
 def test_markdown_lists_the_same_deferred_requirements():

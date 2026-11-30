@@ -4,6 +4,9 @@ The gripper is designed and bench-tested by hand, outside the loop: a passive ma
 drone, released by yawing the drone about 30 deg once the brick is seated, so the magnet shears off
 a steel insert in the brick. Pickup error is absorbed by a landing pad, not by the brick.
 
+R10 is deferred (2026-11-29): the loop reports ``target_check`` but does not enforce it, until a brick
+works and the gripper is designed for it.
+
 **Every value here is a guess until the bench tests** (magnet pull and shear through a printed
 spacer, the Crazyflie's yaw torque). Change them here, in a reviewed PR, when the tests are done.
 
@@ -23,7 +26,7 @@ class GripperSpec:
     min_target_mm: float = 8.0       # the target's width along X, so the magnet lands on it (guess)
     max_com_offset_mm: float = 5.0   # target centre to the brick's centre of mass, along X (guess)
     payload_max_g: float = 35.0      # brick, insert and gripper together (R10)
-    brick_max_g: float = 25.0        # brick with its insert (R9)
+    brick_max_g: float = 40.0        # brick with its insert (R9, 40 g since 2026-11-29)
 
 
 SPEC = GripperSpec()

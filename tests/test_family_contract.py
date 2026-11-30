@@ -57,7 +57,10 @@ def _violations(family):
     return [v for v in C.check_family(family, samples=0) if v.check == "pickup"]
 
 
-def test_a_brick_with_no_grip_feature_fails_r10():
+def test_a_brick_with_no_grip_feature_fails_r10_when_it_is_active(monkeypatch):
+    import brixzle.requirements as RQ
+
+    monkeypatch.setattr(RQ, "deferred_ids", lambda *a: frozenset())  # R10 deferred since 2026-11-29 (#220)
     (v,) = _violations(replace(WEDGE, pickup=lambda p, part: ()))
     assert "R10" in v.message and "grip feature" in v.message
 

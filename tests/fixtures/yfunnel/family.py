@@ -113,7 +113,8 @@ def pickup(p: YFunnelParams, part):
 
 
 def lattice(p: YFunnelParams):
-    return Lattice(U_mm=p.U, D_mm=p.D, H0_mm=p.H0, span_voxels=2)
+    # The cell depth covers the wings (R2 strict, #220).
+    return Lattice(U_mm=p.U, D_mm=p.D + 2 * p.wing_w, H0_mm=p.H0, span_voxels=2)
 
 
 def part_for(course, direction):

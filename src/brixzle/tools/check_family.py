@@ -82,7 +82,7 @@ def check(root, module, samples=2, reference=None, share=None):
             for part in fam.parts:
                 bodies = B.sim_bodies(fam, p, part)
                 margins = {k: _num(v) for k, v in R.margins(fam, p, part, bodies).items()}
-                info = {"margins": margins, "broken": sorted(k for k, v in margins.items() if v is None or v < 0),
+                info = {"margins": margins, "broken": broken_margins(margins),
                         "mass_g": _num(bodies.mass_g)}
                 if isinstance(fam.geometry, Prismatic):
                     sec = fam.geometry.section(p, part)
@@ -120,6 +120,15 @@ def check(root, module, samples=2, reference=None, share=None):
                  and not (out.get("novelty") or {}).get("near_copy"))
     out["seconds"] = round(time.time() - t0, 2)
     return out
+
+
+def broken_margins(margins):
+    """The negative (or missing) margins of active requirements, sorted. A deferred requirement's
+    margins (R10 since 2026-11-29) are reported but not broken."""
+    from brixzle.requirements import deferred_ids
+
+    off = deferred_ids()
+    return sorted(k for k, v in margins.items() if (v is None or v < 0) and k.split(".", 1)[0] not in off)
 
 
 def ring_report(fam):

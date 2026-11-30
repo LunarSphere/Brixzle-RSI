@@ -24,7 +24,8 @@ from brixzle.requirements import load_requirements
 
 TOUCH_MM = 0.5         # half the 1 mm seat tolerance: closer than this counts as touching, not overlap
 VOLUME_REL = 0.01      # Prismatic straight extrusion: solid volume vs section area x depth
-CHECKS = ("params", "section", "solid", "sim_bodies", "lattice", "rules", "pickup")
+CHECKS = ("params", "section", "solid", "sim_bodies", "lattice", "footprint", "rules", "pickup")
+FOOTPRINT_TOL_MM = 0.5  # R2 strict (#220): mesh and chamfer rounding allowed past the brick's cells
 
 SEAT_I0 = 1      # the start voxel of the course-0 brick in the drop trial (trials.DropRig)
 
@@ -111,6 +112,7 @@ def _check_point(family, p, where, sampled):
                                ("sim_bodies", _check_sim_bodies), ("rules", _check_rules),
                                ("pickup", _check_pickup))]
     steps.append(("lattice", None, _check_lattice))
+    steps.append(("footprint", None, _check_footprint))
     for check, part, fn in steps:
         here = where if part is None else f"{where}, part {part}"
         try:
@@ -272,6 +274,30 @@ def _check_lattice(family, p, part=None):
         _require(n == 0, f"a course-0 brick at {pl} overlaps the base ({n} key points inside it)")
 
 
+def _check_footprint(family, p, part=None):
+    """R2, strict (#220): a seated brick's solid, every collision and soft piece, stays inside its
+    span_voxels cells of pitch U along x and inside the cell depth D across y (centred on y = 0),
+    within FOOTPRINT_TOL_MM. In z it may reach into the course below as far as its nesting needs."""
+    lat = family.lattice(p)
+    tol = FOOTPRINT_TOL_MM
+    for course in (0, 1):
+        for direction in (1, -1):
+            pl = Placement(course, 0, direction)
+            pts = np.vstack(_placed(family, p, pl))
+            x0, x1 = pl.i0 * lat.U_mm, (pl.i0 + lat.span_voxels) * lat.U_mm
+            over_x = max(x0 - float(pts[:, 0].min()), float(pts[:, 0].max()) - x1)
+            over_y = float(np.abs(pts[:, 1]).max()) - lat.D_mm / 2
+            name = family.part_for(course, direction)
+            _require(over_x <= tol,
+                     f"R2: part {name} at {pl} reaches {over_x:.2f} mm past its {lat.span_voxels} cells along x "
+                     f"(x {float(pts[:, 0].min()):.2f} to {float(pts[:, 0].max()):.2f} mm against {x0:.2f} to "
+                     f"{x1:.2f}; U = {lat.U_mm:.2f} mm). Keep the solid inside its cells, or make U larger")
+            _require(over_y <= tol,
+                     f"R2: part {name} at {pl} reaches {over_y:.2f} mm past its cell depth across y "
+                     f"(|y| up to {float(np.abs(pts[:, 1]).max()):.2f} mm against D/2 = {lat.D_mm / 2:.2f}). "
+                     "Everything that reaches across, wings included, must fit inside D; declare D to cover it")
+
+
 _RULE_KEY = re.compile(r"^(R\d+)\.[a-z0-9_]+$")
 
 
@@ -290,7 +316,9 @@ def _check_pickup(family, p, part):
     assumed, so nothing here checks a fork; see rules.fork_margins and the pickup predictor."""
     feats = family.pickup(p, part)
     _require(isinstance(feats, (tuple, list)), "pickup must return a tuple of GripFeature")
-    _require(len(feats) >= 1, "R10: the brick needs at least one grip feature a passive gripper could hold "
+    from brixzle.requirements import deferred_ids
+
+    _require(len(feats) >= 1 or "R10" in deferred_ids(), "R10: the brick needs at least one grip feature a passive gripper could hold "
                               "(a bore, slot, lip or opening); pickup returned none")
     s = B.section(family, p, part)
     x0, z0, x1, z1 = s.outer.bounds

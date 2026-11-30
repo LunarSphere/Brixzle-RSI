@@ -46,7 +46,8 @@ def test_identical_to_the_verified_module(name):
     if not (FABLE / name / "family.py").exists():
         pytest.skip("the source module is only available locally under runs/fable")
     a, b = _fingerprint("runs", name), _fingerprint("repo", name)
-    assert FP.differences(a, b) == []
+    # allround's cell depth now covers its wings (R2 strict, #220); its geometry is unchanged.
+    assert FP.differences(a, b) == (["lattice"] if name == "fable_allround" else [])
 
 
 def test_fingerprint_sees_a_one_parameter_change():

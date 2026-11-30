@@ -13,14 +13,14 @@ Each requirement is checked one of three ways:
 | ID | Requirement | Checked by |
 |---|---|---|
 | R1 | **Generality.** Bricks must build the structures the demo needs, a stack and a back-first overhang; walls, bridges and rings are reported for finalists. | Sim: the MVP gate builds a stack of 3 and a back-first overhang of at least 3 with ideal placement released by a free drop (#206, #218); the running-bond wall, the bridge and the ring are reported, not required |
-| R2 | **Voxelizable.** Bricks must sit on a voxel lattice so that structures can later be planned algorithmically; for now a brick spans two voxels. | Design: lattice placements, span_voxels = 2; the cell size is the designer's choice |
+| R2 | **Voxelizable.** Bricks must sit on a voxel lattice so that structures can later be planned algorithmically; for now a brick spans two voxels, and its solid stays inside those two cells in x and y. | Rule: the contract's footprint check (#220): every collision piece of a seated brick inside 2U × D in x and y, within 0.5 mm; in z it may reach into the course below · Design: lattice placements, span_voxels = 2; the cell size is the designer's choice |
 | R3 | **Rigidity.** Assemblies must be rigid and physically stable. | Sim: collapse and sag in the MVP gate's builds, and in the noisy builds run for finalists (#206, #222) |
 | R4 | **Overhang.** An overhang must accept at least 3 reaching bricks without falling over; more is better. | Sim: the MVP gate (at least 3), and three of the score's four quarters: each of the first three reaching bricks dropped with error onto an ideally built corbel (#222) |
 | R5 | **Biased error.** The drone will make placement errors; a design may bias the error onto one side and use that slope as the guide, as a suggestion (design rule DR20), not a requirement. | Design: a suggestion, design rule DR20 |
 | R6 | **Steep guides.** A guide ramp must be steeper than its friction coefficient requires (tan θ > μ, with margin). | Rule: friction-cone check on every guide face |
 | R7 | **Alternating angles.** Alternating the lean between courses may improve stability. | Design: alternating parts by course |
 | R8 | **Stiffness.** I-beam-like sections may be used to stop the brick from flexing. The first course sits on a stable base. | Design: rib frame, anchored base |
-| R9 | **Mass.** A brick, with its steel insert, must weigh between 1 g and 25 g in PLA; lighter is preferred. | Rule: mass window, with the insert (engine/gripper_spec.py) |
+| R9 | **Mass.** A brick must weigh between 1 g and 40 g in PLA; lighter is preferred. | Rule: mass window (`R9.mass_min`, `R9.mass_max`; 25 g until 2026-11-29) |
 | R10 | **Grippable.** Each brick carries a magnet target on its top face, near its centre of mass, for a passive magnet gripper that the drone releases by yawing. The combined mass of the brick and the gripper must not be more than 35 g, the drone's payload limit. | Rule: the magnet target's size and position, and the payload (engine/gripper_spec.py; its values are guesses until the bench tests) |
 | R11 | **Coarse placement.** The drone places bricks with 16 to 40 mm of error, and a brick must seat by its own geometry; the score is Z = (S − J) / N within 16 mm, averaged over the stack and overhangs 1, 2 and 3. | Sim: the grid score, Z (#206, #208, #222) |
 | R12 | **Coarse pickup.** The drone picks bricks up from a landing pad that absorbs its error; the brick only has to offer the magnet target (R10). | Design: the landing pad, outside the loop |
@@ -30,10 +30,10 @@ Each requirement is checked one of three ways:
 
 A design that breaks one of these is not kept (`python -m brixzle.director verify`):
 
-1. **Mass:** brick with its insert at most 25 g; brick and gripper at most 35 g (R9, R10).
+1. **Mass:** a brick weighs at most 40 g (R9). The 35 g payload of R10 is deferred with the gripper.
 2. **Printable:** one PLA body plus a steel insert, walls at least 1.2 mm (R13). Joint gaps of about 0.2 mm or more are design rule DR19.
-3. **Lattice:** a two-voxel brick on the lattice; the cell size is free (R2).
-4. **Gripper interface:** a magnet target on the top face, at least 8 mm wide, within 5 mm of the centre of mass along X (R10; guesses until the bench tests).
+3. **Lattice:** a two-voxel brick on the lattice whose solid stays inside its two cells, 2U × D in x and y, within 0.5 mm; in z it may reach into the course below. The cell size is free, and anything that reaches across, wings included, counts in D (R2, #220).
+4. **Capture bounds:** U/2 and D/2 each at least the 16 mm floor (`R11.capture_x`, `R11.capture_y`; design rule DR25, #220). A release farther off than U/2 lands in the next seat, and one farther than D/2 falls, so a smaller cell cannot reach Z = 1.
 5. **Release twist:** a seated brick must not turn under the yaw that releases it (design rule DR18; not yet simulated).
 6. **Builds the minimum:** a stack of 3 and an overhang of at least 3, with ideal placement and a free drop (R1, R4).
 7. **Guides steeper than friction** (R6).
@@ -69,6 +69,7 @@ A deferred requirement stays in the list, but the loop does not score it, and th
 | R5 | not planned | A design strategy, not a requirement: design rule DR20 (#206). |
 | R7 | not planned | A design strategy, not a requirement (#206). |
 | R8 | not planned | A design strategy, not a requirement (#206). |
+| R10 | a brick that works | The loop designs the brick first; the gripper is designed for a brick that seats (maintainer, 2026-11-29, #220). `check_family` and verify still report the magnet target (`engine/gripper_spec.target_check`) and the payload margin, but neither is a hard constraint. |
 | R12 | not planned | Pickup error is absorbed by a landing pad, outside the loop (#206); the pickup trial was removed in #227. |
 
 ## Target boxes
