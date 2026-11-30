@@ -28,6 +28,11 @@ class Requirement:
     status: str = "active"
 
 
+def deferred_ids(path: Path | str = DEFAULT_PATH) -> frozenset[str]:
+    """Ids of the deferred requirements: their margins are reported, never counted as broken."""
+    return frozenset(r.id for r in load_requirements(path) if r.status == "deferred")
+
+
 def load_requirements(path: Path | str = DEFAULT_PATH) -> list[Requirement]:
     """Read a requirements file and return its entries in file order.
 

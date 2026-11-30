@@ -57,8 +57,12 @@ FORK_KEYS = {"R10.hangs_stable", "R10.tines_straddle_com"}
 PARTS = ("A", "B")
 
 
-def _margins(part):
-    return R.margins(AB, V0, part, B.sim_bodies(AB, V0, part))
+# aerial-assembly's reference was made at a 25 g cap (R9 has been 40 g since 2026-11-29).
+AERIAL_SETTINGS = R.RuleSettings(mass_max=25.0)
+
+
+def _margins(part, s=R.RuleSettings()):
+    return R.margins(AB, V0, part, B.sim_bodies(AB, V0, part), s)
 
 
 def _fork_margins(part):
@@ -76,13 +80,14 @@ def test_every_aerial_margin_has_a_key_and_nothing_else_is_reported(part):
     # The loop's rule set: every aerial margin except the two fork checks, plus the shared
     # R6.guide_slides (shallowest guide face), R13.bore_wall and the R10 grippable rules (#50).
     assert set(_margins(part)) == (set(AERIAL_TO_KEY.values()) - FORK_KEYS) | {
-        "R6.guide_slides", "R13.bore_wall", "R10.grippable", "R10.within_payload"}  # carrying openings: not a loop rule since #206
+        "R6.guide_slides", "R13.bore_wall", "R10.grippable", "R10.within_payload",  # carrying openings: not a loop rule since #206
+        "R11.capture_x", "R11.capture_y"}  # D10, #220
     assert set(_fork_margins(part)) == FORK_KEYS
 
 
 @pytest.mark.parametrize("part", PARTS)
 def test_rule_margins_match_aerial_assembly(part):
-    ours, ref = {**_margins(part), **_fork_margins(part)}, REFERENCE["parts"][part]["margins"]
+    ours, ref = {**_margins(part, AERIAL_SETTINGS), **_fork_margins(part)}, REFERENCE["parts"][part]["margins"]
     for aerial, key in AERIAL_TO_KEY.items():
         tol = 0.05 if aerial in MESH_DEPENDENT else 1e-9
         assert ours[key] == pytest.approx(ref[aerial], abs=tol), (aerial, key)
@@ -91,7 +96,7 @@ def test_rule_margins_match_aerial_assembly(part):
 @pytest.mark.skipif(not ON_REFERENCE_PLATFORM, reason="bit-exact mesh values only on the reference platform")
 @pytest.mark.parametrize("part", PARTS)
 def test_rule_margins_match_aerial_assembly_exactly(part):
-    ours, ref = {**_margins(part), **_fork_margins(part)}, REFERENCE["parts"][part]["margins"]
+    ours, ref = {**_margins(part, AERIAL_SETTINGS), **_fork_margins(part)}, REFERENCE["parts"][part]["margins"]
     for aerial, key in AERIAL_TO_KEY.items():
         assert ours[key] == pytest.approx(ref[aerial], abs=1e-9), (aerial, key)
 

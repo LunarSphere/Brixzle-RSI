@@ -57,7 +57,7 @@ def measure_radius(spec, out_dir, grid_settings=None, build_settings=None, worke
     four quarters since #222), cheapest first:
 
     1. ``check``: the family contract and rule margins (``check_family``), and the gripper interface
-       (``engine/gripper_spec.target_check``);
+       (``engine/gripper_spec.target_check``), reported but not enforced while R10 is deferred;
     2. ``gate``: the MVP build with ideal placement, a stack of 3 and an overhang of at least 3;
     3. ``screen``: the quarter screen (``engine/quick_check.quarter_screen``): 40 random drops in the
        16 mm disc on the stack and overhangs 1-3, at least 32 seated. A design that fails it skips
@@ -118,8 +118,10 @@ def measure_radius(spec, out_dir, grid_settings=None, build_settings=None, worke
     violations = []
     if measured["check_family"].get("ok") is not True:
         violations.append("check_family")
-    if (measured["check_family"].get("gripper") or {}).get("violations"):
-        violations.append("gripper_interface")
+    from brixzle.requirements import deferred_ids
+
+    if "R10" not in deferred_ids() and (measured["check_family"].get("gripper") or {}).get("violations"):
+        violations.append("gripper_interface")  # R10 deferred since 2026-11-29: reported in check.json only
     if "check_family" not in violations:
         fam = TC.load(spec)
         p = fam.defaults
