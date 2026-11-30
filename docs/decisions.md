@@ -553,3 +553,16 @@ Campaign 2 (`runs/rsi/radius-scratch-2`) did worse than the twinhook line, and t
 - **R9: a brick weighs at most 40 g** (was 25 g; maintainer, 2026-11-29). The aerial-assembly comparison in `tests/test_ab_family.py` still runs at the 25 g of its reference.
 - **R10 is deferred** until a brick works: the gripper is designed for it afterwards (maintainer, 2026-11-29). `check_family` still reports R10's margins and verify still reports the magnet target, but neither counts as broken (`requirements.deferred_ids`, `check_family.broken_margins`), and the contract no longer requires a grip feature. Marking R10 active again in `docs/requirements.yaml` restores all three.
 - **The design library** (`runs/library/`, git-ignored) is re-indexed by Z (#222). The four references are filed with their #222 grids (`runs/quarterz-20261127-233337-*`), and the cards that break R2 or D10 say so. The campaign designs have no Z yet.
+
+## Best-of-5 rounds (issue #221)
+
+Campaign 2 tried six new families and refined none: forced exploration counted every failing design as a stall, so the only one above zero (loomrail) was never revised. The maintainer replaced the director's explore-or-refine choice with a fixed round structure (2026-11-29/30):
+
+- **Rounds:** 5 candidates; round 1 is 5 new designs, later rounds the champion and 4 new. The designers work in parallel.
+- **Entry bar:** a new design is reworked until it passes the rules and the MVP gate, up to 5 attempts. The designer writes down what it deduces from each refusal.
+- **Ranking:** passing the 32/40 screen first; passers by grid Z; the rest by screen Z. The winner gets 3 one-change revisions, and the champion is the best of the winner and its revisions.
+- **Stop:** Z = 1 on the grid, 12 iterations (an iteration is a design that passed the screen), or 6 rounds.
+- **Seeds:** allround may take a round-1 slot (`seeds`).
+- **Holes found in review, 2026-11-30.** The winner and every revision are always gridded, because the critic needs maps and revisions would otherwise be compared on the screen's 40 fixed points. The screen judges all 40 drops, because an early stop leaves about 12, too few to rank by (three references tied at 3 of 12, `runs/quarterz-20261127-233337-screen`). The director writes a distinct brief per new design, and since `near_copy` calls every Solid3D design new, a 3D overlap (voxel IoU) is reported in the round report, not enforced. Designers run with 2 workers (`BRIXZLE_WORKERS`) and no full grid, so five at once don't compete with the driver's grids. The verifier audits only the winner and the revisions, since rankings use only measured numbers. A champion that first passes the screen is flagged in the report and the run continues.
+- **One step sequence** (#205): `/rsi-loop` starts `drive.py` and reports; it runs no step itself.
+- **Time (estimated** from campaign 2's medians, `runs/rsi/radius-scratch-2/timeline.jsonl`): about 80 to 95 min a round, 8 to 9.5 h for 6 rounds.
