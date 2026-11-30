@@ -6,7 +6,7 @@ Brixzle-RSI is a recursive self-improving loop for designing brick families that
 
 ## Status
 
-The director loop (#165) runs the error-radius goal (#206): bricks a Crazyflie 2.1 Brushless places with a passive magnet under 16 to 40 mm of error, scored as Z within 16 mm on a stack and overhangs 1, 2 and 3 (#222; `docs/requirements.md`). It runs in best-of-5 rounds: five candidates, three revisions of the winner, repeated (#221, `src/brixzle/director/rounds.py`). A brick weighs at most 40 g, stays inside its two cells, and has U/2 and D/2 of at least 16 mm; the gripper (R10) is deferred until a brick works (#220). Don't write loop code until the issue for it exists and has been agreed.
+The director loop (#165) runs the error-radius goal (#206): bricks a Crazyflie 2.1 Brushless drops at a drop zone's centre, off by up to 40 mm in x, y and height and up to 5° of tilt and yaw (#239), scored as Z within 16 mm on a stack and overhangs 1, 2 and 3, at the nominal release and the worst corner (#222; `docs/requirements.md`). It runs in best-of-5 rounds: five candidates, three revisions of the winner, repeated (#221, `src/brixzle/director/rounds.py`). A brick weighs at most 40 g, stays inside its two cells, and has U/2 and D/2 of at least 16 mm; the gripper (R10) is deferred until a brick works (#220). Don't write loop code until the issue for it exists and has been agreed.
 
 ## Speed
 

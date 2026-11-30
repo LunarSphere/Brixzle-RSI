@@ -42,12 +42,13 @@ def test_the_quarters_are_the_stack_and_the_three_reaches():
 
 
 def test_overhang_3_seats_when_dropped_on_its_aim():
-    """One free drop at the aim of fable_allround on the new layout seats (simulated, uncalibrated contact)."""
+    """One free drop at the aim of fable_allround on the new layout seats (simulated, uncalibrated contact),
+    at the 3 mm biased aim it was measured with (#222; the loop aims at the centre since #239)."""
     from brixzle.engine import zscore as ZS
     from brixzle.families import registry
 
     fam = registry.get("fable_allround")
-    cfg = RA._ideal_cfg(False)
+    cfg = T.TrialConfig(error=T.ErrorModel(ideal=True, aim_bias=3.0))
     rig = T.DropRig(fam, fam.defaults, cfg, course="plus_cantilever3")
     row = rig.drop(ZS._sample(cfg, {"x": 0.0, "y": 0.0, "z": GS.release_z_mm(GS.GridSettings()), "t": 0.0}),
                    trace=False)
@@ -106,28 +107,28 @@ def test_z_ring_must_be_one_of_the_rings():
 def test_the_screen_drops_ten_random_poses_per_quarter_inside_16_mm():
     poses = QC.quarter_poses(seed=3)
     assert len(poses) == 40
-    assert {pl: sum(p == pl for p, _, _ in poses) for pl in RA.QUARTERS} == {pl: 10 for pl in RA.QUARTERS}
-    assert all(math.hypot(x, y) <= 16.0 + 1e-9 for _, x, y in poses)
+    assert {pl: sum(q["placement"] == pl for q in poses) for pl in RA.QUARTERS} == {pl: 10 for pl in RA.QUARTERS}
+    assert all(math.hypot(q["x"], q["y"]) <= 16.0 + 1e-9 for q in poses)
     assert poses == QC.quarter_poses(seed=3) and poses != QC.quarter_poses(seed=4)
     # interleaved, so a check stopped early has judged every quarter
-    assert [p for p, _, _ in poses[:4]] == list(RA.QUARTERS)
+    assert [q["placement"] for q in poses[:4]] == list(RA.QUARTERS)
 
 
 def test_the_screen_passes_at_32_seated_and_stops_at_the_9th_failure():
     poses = QC.quarter_poses(seed=0)
     bad = {k for k in range(40) if k % 5 == 0}  # 8 failures, spread over the quarters
-    res = QC.quarter_screen(None, None, drop=lambda k, pl, x, y: "jammed" if k in bad else "seated")
+    res = QC.quarter_screen(None, None, drop=lambda k, q: "jammed" if k in bad else "seated")
     assert res["passed"] and res["dropped"] == 40 and res["outcomes"]["seated"] == 32
     assert res["z"] == pytest.approx((32 - 8) / 40)
     assert set(res["quarters"]) == set(RA.QUARTERS)
     bad9 = bad | {1}
-    res = QC.quarter_screen(None, None, drop=lambda k, pl, x, y: "jammed" if k in bad9 else "seated")
+    res = QC.quarter_screen(None, None, drop=lambda k, q: "jammed" if k in bad9 else "seated")
     assert not res["passed"] and res["dropped"] == max(bad9) + 1 < 40
     assert len(poses) == 40
 
 
 def test_one_dead_quarter_fails_the_screen():
-    res = QC.quarter_screen(None, None, drop=lambda k, pl, x, y: "fell" if pl == "corbel_reach3" else "seated")
+    res = QC.quarter_screen(None, None, drop=lambda k, q: "fell" if q["placement"] == "corbel_reach3" else "seated")
     assert not res["passed"]
     assert res["quarters"]["corbel_reach3"]["S"] == 0 and res["quarters"]["full"]["Z"] == 1.0
 

@@ -7,7 +7,7 @@ from brixzle.engine import structure_gate as SG
 
 
 def test_every_score_releases_with_a_free_drop():
-    assert GS.GridSettings().held is False
+    assert not hasattr(GS.GridSettings(), "held")  # gone from the score (#239)
     assert SG.MVP.held is False
 
 

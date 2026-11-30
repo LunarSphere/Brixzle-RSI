@@ -10,7 +10,7 @@ or a step yourself (#205: one step sequence).
 **Arguments:** $ARGUMENTS
 
 1. Read `CLAUDE.md` and `docs/architecture.md`, section "The self-steering loop".
-2. **Start or resume it detached**, so it outlives a 10-minute command (a round takes about 80–95 min, estimated):
+2. **Start or resume it detached**, so it outlives a 10-minute command (a round takes about 75–95 min, estimated in `docs/campaign-206.md`):
    - new: `nohup uv run python -m brixzle.director.drive --run <run> --new "<goal>" [--settings '<json>'] [--checkpoints ...] [--minutes M] > <run>.drive.log 2>&1 &`
    - resume (no `--new`, no `--settings`): the same command without them. A finished stage is never re-run.
    Never start a second driver on the same run: check `ps` for one first.

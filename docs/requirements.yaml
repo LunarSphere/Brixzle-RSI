@@ -37,7 +37,7 @@ requirements:
 
   - id: R5
     name: Biased error
-    text: "The drone will make placement errors; a design may bias the error onto one side and use that slope as the guide, as a suggestion (design rule DR20), not a requirement."
+    text: "Retired (#239): the drone aims at the centre of the drop zone, so the error has no preferred side."
     checks: [design]
     status: deferred
 
@@ -71,7 +71,7 @@ requirements:
 
   - id: R11
     name: Coarse placement
-    text: "The drone places bricks with 16 to 40 mm of error, and a brick must seat by its own geometry; the score is Z = (S − J) / N within 16 mm, averaged over the stack and overhangs 1, 2 and 3."
+    text: "The drone flies to a drop zone, aims at its centre and drops the brick: the release may be off by up to 40 mm in x and y, between 5 and 40 mm above the seat, tilted up to 5° and yawed up to 5° (#239), and a brick must seat by its own geometry; the score is Z = (S − J) / N within 16 mm in x and y, averaged over the stack and overhangs 1, 2 and 3 and over the nominal release and the worst corner."
     checks: [sim]
 
   - id: R12

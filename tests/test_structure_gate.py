@@ -75,7 +75,7 @@ def test_gate_settings_are_checked(bad):
 def test_the_step_check_passes_a_b_both_ways():
     from brixzle.families.ab.family import FAMILY as AB
 
-    out = G.step_check(AB, AB.defaults)
+    out = G.step_check(AB, AB.defaults, G.GateSettings(aim_bias=3.0))  # A/B's design aim (#239: the loop's is 0)
     assert out["passed"] and set(out["steps"]) == {"+x", "-x"} and out["seconds"] > 0
     assert all(s["status"] == "complete" for s in out["steps"].values())
 
@@ -86,7 +86,7 @@ def test_the_step_check_names_the_brick_that_tips_off():
     from brixzle.tools import check_family as CF
 
     yf = CF.load_family(Path(__file__).parent / "fixtures", "yfunnel")  # no hook: a half-supported brick falls
-    out = G.step_check(yf, yf.defaults)
+    out = G.step_check(yf, yf.defaults, G.GateSettings(aim_bias=3.0))  # the aim it was measured with
     assert not out["passed"]
     assert out["steps"]["+x"]["brick"] == "b1_1" and out["steps"]["+x"]["outcome"] == "fell"
     assert "half" in G.step_text(out)

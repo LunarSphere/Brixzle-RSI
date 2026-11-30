@@ -38,7 +38,8 @@ def ab_gate(tmp_path_factory):
     from brixzle.engine import structure_gate as G
     from brixzle.families.ab.family import FAMILY
 
-    return G.run_gate(FAMILY, FAMILY.defaults, G.GateSettings(repeats=3), runs=tmp_path_factory.mktemp("gate"))
+    # A/B was designed for the old 3 mm biased aim (R5); the loop aims at the centre since #239
+    return G.run_gate(FAMILY, FAMILY.defaults, G.GateSettings(repeats=3, aim_bias=3.0), runs=tmp_path_factory.mktemp("gate"))
 
 
 _CHECK_CACHE = {}

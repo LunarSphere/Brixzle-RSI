@@ -40,6 +40,7 @@ class GateSettings:
     overhang_build: str = "corbel"    # 'corbel': back-first, as the maintainer's lab builds (#137); 'staircase'
     structures: tuple = NAMES         # which of NAMES to build; the MVP gate (#206) builds the tower and the overhang
     held: bool = False                # held release for every brick (trials.TrialConfig.held, #206)
+    aim_bias: float = 0.0             # mm; the drone aims at the drop zone's centre (#239). A/B was designed for 3
 
     def __post_init__(self):
         ints = {"overhang_floor": self.overhang_floor, "overhang_ask": self.overhang_ask,
@@ -96,7 +97,8 @@ def _corbel_steps(build):
 
 
 def _cfg(settings):
-    return T.TrialConfig(error=T.ErrorModel(ideal=True, track_supporter=settings.aim_at_supporter), held=settings.held)
+    return T.TrialConfig(error=T.ErrorModel(ideal=True, track_supporter=settings.aim_at_supporter,
+                                            aim_bias=settings.aim_bias), held=settings.held)
 
 
 def _summary(name, res, settings):

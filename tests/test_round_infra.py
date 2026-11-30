@@ -66,7 +66,7 @@ def test_without_early_stop_the_screen_judges_every_drop():
 
 def test_quarter_screen_passes_early_stop_through():
     outcomes = iter(["jammed"] * 40)
-    res = QC.quarter_screen(None, None, drop=lambda k, pl, x, y: next(outcomes), early_stop=False)
+    res = QC.quarter_screen(None, None, drop=lambda k, q: next(outcomes), early_stop=False)
     assert res["dropped"] == 40 and res["z"] == -1.0
 
 

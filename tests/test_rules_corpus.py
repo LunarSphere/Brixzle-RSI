@@ -14,7 +14,7 @@ def test_every_rule_has_a_mechanism_a_design_action_citations_and_evidence():
     assert len(rules) >= 8
     ids = [int(r.id[2:]) for r in rules]
     assert ids == sorted(set(ids)) and ids[0] == 1  # in order, unique; ids moved out are not reused (#206)
-    moved = {int(r.id[2:]) for r in RL.load_rules(RULES_DIR / "twinhook_notes.md")}
+    moved = {int(r.id[2:]) for f in ("twinhook_notes.md", "retired_rules.md") for r in RL.load_rules(RULES_DIR / f)}
     assert not moved & set(ids) and set(range(1, max(ids) + 1)) == set(ids) | moved
     for r in rules:
         assert r.title and r.mechanism and r.in_design, r.id

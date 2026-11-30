@@ -71,6 +71,9 @@ def drop_pose(d, clearance0):
 
 
 def _sample(cfg, pose):
+    """A drop sample from a pose about the aim: x, y, z (the release height above the minimum
+    clearance), t (pitch), and roll and yaw when given (the drop zone's tilt and yaw, #239)."""
     bias = cfg.error.aim_bias
-    return {"dx": bias + pose["x"], "dy": pose.get("y", 0.0) + 0.0, "aim": bias, "yaw": 0.0, "roll": 0.0,
+    return {"dx": bias + pose["x"], "dy": pose.get("y", 0.0) + 0.0, "aim": bias,
+            "yaw": float(pose.get("yaw", 0.0)) + 0.0, "roll": float(pose.get("roll", 0.0)) + 0.0,
             "pitch": pose["t"] + 0.0, "clear": cfg.error.clearance[0] + pose["z"], "vel": [0.0, 0.0, 0.0]}

@@ -29,7 +29,8 @@ class ErrorModel:
     """Coarse drone placement: aim at the cavity, rely on geometry."""
     sigma_xy: float = 4.0        # mm
     clip_xy: float = 12.0        # mm
-    aim_bias: float = 3.0        # mm toward the side the tooth stroke comes from
+    aim_bias: float = 3.0        # mm toward the side the tooth stroke comes from (A/B's biased aim, the
+                                 # old R5); the loop's score and gate aim at the centre, 0 (#239)
     sigma_yaw: float = 5.0       # deg
     sigma_tilt: float = 3.0      # deg (roll, pitch)
     clearance: tuple = (5., 30.)  # mm above the highest-reach release height
