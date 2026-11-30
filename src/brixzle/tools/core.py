@@ -328,7 +328,9 @@ def sweep(family, param, values, drops, friction=None, workers=8, p=None):
     t0 = time.time()
     p = p or family.defaults
     values = list(values)
-    value_workers = min(workers, len(values), os.cpu_count() or 1)
+    from brixzle.workers import cpu_limit
+
+    value_workers = min(workers, len(values), cpu_limit())
     pose_workers = 1 if value_workers > 1 else workers
     jobs = [(family, p, param, value, drops, friction, pose_workers) for value in values]
     if value_workers > 1:

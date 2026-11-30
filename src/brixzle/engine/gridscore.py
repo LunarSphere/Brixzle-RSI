@@ -38,6 +38,7 @@ from pathlib import Path
 import time
 
 from brixzle.engine import radius as RA
+from brixzle.workers import cpu_limit
 
 LABEL = RA.LABEL
 SEATED = "seated"
@@ -344,7 +345,7 @@ def grid_search(family, p, s: GridSettings = GridSettings(), workers=None, noise
                                               {"friction": float(mu), "trace": False})))
         return out
 
-    with BS.DropPool(family, p, cfg, workers=workers or os.cpu_count()) as pool:
+    with BS.DropPool(family, p, cfg, workers=workers or cpu_limit()) as pool:
         def outcome_of(points):
             jobs = [(RA.PLACEMENTS[pl], sample(x, y), {"trace": False}) for pl, x, y in points]
             out = []

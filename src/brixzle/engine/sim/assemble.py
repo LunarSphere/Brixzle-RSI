@@ -35,6 +35,7 @@ from brixzle.engine.sim.trials import expected_seat
 from brixzle.engine.structures import CATALOG, Structure, brick_name, structure_for, voxels
 from brixzle.families import builders as B
 from brixzle.families.interface import Family, Placement
+from brixzle.workers import cpu_limit
 
 LABEL = "simulated, uncalibrated contact"
 REPEATS = 5        # builds per structure (maintainer, 2026-11-13: "e.g. 5"), judged by majority
@@ -275,7 +276,7 @@ def repeat_structures(family: Family, p, structures, cfg: T.TrialConfig, n=REPEA
     t0 = time.time()
     seeds = [seed + k for k in range(n)]
     jobs = [(family, p, s, cfg, k, float(jitter_mm)) for s in structures for k in seeds]
-    workers = min(workers or len(jobs), len(jobs), os.cpu_count() or 1)
+    workers = min(workers or len(jobs), len(jobs), cpu_limit())
     if workers > 1:
         with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn")) as ex:
             builds = list(ex.map(_repeat, jobs))

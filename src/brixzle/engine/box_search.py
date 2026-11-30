@@ -42,6 +42,7 @@ from brixzle.engine import boxes as BX
 from brixzle.engine.sim import trials as T
 from brixzle.engine.sim.trials import DropRig
 from brixzle.families import builders as B
+from brixzle.workers import cpu_limit
 
 LABEL = "simulated, uncalibrated contact"
 # Measured on a 14-core Mac (10 performance + 4 efficiency cores), 2026-11-06: a 19-drop round
@@ -147,7 +148,7 @@ class DropPool:
         turns on, if any (drop_cache.default); otherwise every drop is simulated."""
         if workers is not None and (not isinstance(workers, int) or isinstance(workers, bool) or workers < 1):
             raise ValueError(f"workers must be an integer >= 1, got {workers!r}")
-        self.workers = min(workers or DEFAULT_WORKERS, os.cpu_count() or 1)
+        self.workers = min(workers or DEFAULT_WORKERS, cpu_limit())
         bodies = bodies or {k: B.sim_bodies(family, p, k) for k in family.parts}  # built once, here
         from brixzle.engine import drop_cache as DC
         self.cache, self.cfg = cache if cache is not None else DC.default(), cfg
@@ -258,7 +259,7 @@ def box_search(family, p, box: BX.TargetBox, cfg=None, courses=(0, 1), seed=0, s
         raise ValueError(f"unknown box task {box.task!r}; expected one of {sorted(SUCCESS)}")
     cfg = cfg or T.TrialConfig(error=T.ErrorModel(ideal=True))
     unit = unit_points(n_interior, seed)
-    workers = min(workers or DEFAULT_WORKERS, os.cpu_count() or 1, len(unit))
+    workers = min(workers or DEFAULT_WORKERS, cpu_limit(), len(unit))
     t0 = time.time()
     bodies = {k: B.sim_bodies(family, p, k) for k in family.parts}  # built once, here
     if workers > 1:

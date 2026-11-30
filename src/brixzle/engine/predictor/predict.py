@@ -332,7 +332,9 @@ class PosePool:
 
         if not isinstance(workers, int) or workers < 1:
             raise ValueError("workers must be an integer >= 1")
-        self.workers = min(workers, os.cpu_count() or 1)
+        from brixzle.workers import cpu_limit
+
+        self.workers = min(workers, cpu_limit())
         self._ex = ProcessPoolExecutor(self.workers, mp_context=multiprocessing.get_context("spawn"))
 
     def map(self, fn, jobs):
