@@ -17,7 +17,7 @@ The sources behind the design rules ([`design_rules.md`](design_rules.md)) and t
 - **Citation:** D. J. Balkcom and J. C. Trinkle, "Computing Wrench Cones for Planar Rigid Body Contact Tasks," Int. J. Robotics Research 21(12):1053–1066, 2002.
 - **Link:** https://doi.org/10.1177/0278364902021012003
 - **Read:** in full (#10). The predictor's contact modes follow §2; weak and strong stability are §7; seat robustness §8; "the shape has to change" §10.
-- **Used in:** `engine/predictor/contact_modes.py`; DR1, DR6.
+- **Used in:** `engine/predictor/contact_modes.py`; DR1, DR6, DR21.
 
 ## balkcom-gottlieb-trinkle-2002
 
@@ -31,14 +31,14 @@ The sources behind the design rules ([`design_rules.md`](design_rules.md)) and t
 - **Citation:** J. S. Pang and J. C. Trinkle, "Stability Characterizations of Fixtured Rigid Bodies with Coulomb Friction," Proc. IEEE ICRA, San Francisco, April 2000, pp. 361–368.
 - **Link:** https://www.sandia.gov/research/publications/details/stability-characterizations-of-fixtured-rigid-bodies-with-coulomb-friction-2000-02-15/
 - **Read:** the definitions, Propositions 1–2 and Theorem 1 (#10).
-- **Used in:** the predictor's seat test and the jam analysis's holding set; DR4, DR5.
+- **Used in:** the predictor's seat test and the jam analysis's holding set; DR4, DR5, DR23.
 
 ## whitney-1982
 
 - **Citation:** D. E. Whitney, "Quasi-Static Assembly of Compliantly Supported Rigid Parts," J. Dynamic Systems, Measurement, and Control 104(1):65–77, March 1982.
 - **Link:** https://portal.mardi4nfdi.de/wiki/Item:Q3946036 (no DOI confirmed)
 - **Read:** §3 on chamfer crossing and one- and two-point contact, and §4 on jamming and wedging (#10, #12).
-- **Used in:** the predictor's wedging flag and the jam analysis's wedging test; DR2, DR3, DR10.
+- **Used in:** the predictor's wedging flag and the jam analysis's wedging test; DR2, DR3, DR10, DR23, DR24.
 
 ## mason-1985
 
@@ -54,7 +54,7 @@ The sources behind the design rules ([`design_rules.md`](design_rules.md)) and t
 - **Citation:** T. Lozano-Pérez, M. T. Mason and R. H. Taylor, "Automatic Synthesis of Fine-Motion Strategies for Robots," Int. J. Robotics Research 3(1):3–24, 1984.
 - **Link:** https://doi.org/10.1177/027836498400300101
 - **Read:** not read here. Cited for preimages: the starts from which a compliant motion reaches the goal.
-- **Used in:** DR7.
+- **Used in:** DR7, DR25.
 
 ## erdmann-mason-1988
 
@@ -89,7 +89,7 @@ The sources behind the design rules ([`design_rules.md`](design_rules.md)) and t
 - **Citation:** J. Xiao and X. Ji, "Automatic Generation of High-Level Contact State Space," Int. J. Robotics Research 20(7):584–606, 2001.
 - **Link:** https://doi.org/10.1177/02783640122067552
 - **Read:** skimmed (#10).
-- **Used in:** DR9.
+- **Used in:** DR9, DR22.
 
 ## Robots building structures
 

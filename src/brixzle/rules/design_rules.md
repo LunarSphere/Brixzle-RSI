@@ -132,3 +132,41 @@ Rules DR12, DR15, DR16 and DR17 were found on the twinhook line only and are in 
 - **In a design.** A suggestion, not a requirement: consider one long guide on the side the aim is biased toward, steeper than friction (DR1), and check the opposite side for wrong valleys (DR5).
 - **Cites:** lozano-perez-mason-taylor-1984
 - **Evidence:** principle
+
+## DR21. Hold a half-supported brick down between its pivot and its far contact, in both directions
+
+- **Mechanism.** A brick that lands partly past its supporter's edge pivots about that edge. It settles level only if a reaction above it, a hold-down, pushes down on the far side of the pivot from the overhang, between the pivot and the contact farthest from it. A hold-down beyond the far contact, or one that bears only when the brick tips one way, leaves the other tilt free, and the brick perches or pitches out. A reaching brick can tip either way about its pivot, depending on which side of its aim it lands, so it needs a hold-down for each direction. In campaign 2 (#220) three designs without one tipped or perched on the reaching placements even near the aim (simulated, uncalibrated contact).
+- **In a design.** For every half-supported seat, name the pivot, the far contact and the hold-down that stops each direction of tilt, and check that each hold-down's reaction acts between them. Work it out together with DR13 (mass over the supported side) and DR14 (stop the pitch before the first load-bearing contact).
+- **Cites:** balkcom-trinkle-2002
+- **Evidence:** simulation
+- **Runs:** runs/rsi/radius-scratch-2/iter-02/diagnosis.md, runs/rsi/radius-scratch-2/iter-03/diagnosis.md, runs/rsi/radius-scratch-2/iter-05/diagnosis.md
+
+## DR22. Retention engages only after y has centred
+
+- **Mechanism.** Features that lock a brick in place along x (rails, keys, lips) also catch whatever they meet first. When a brick lands off in y as well as x, a retention feature that reaches its counterpart before the brick has slid to the middle in y lands on the wrong face, often a neighbour's, and holds the brick above its seat. In campaign 2 (#220) loomrail's interleaved rail tips caught the back brick on diagonal misses and held the reaching brick above its seat (simulated, uncalibrated contact).
+- **In a design.** Order the contacts: the y guide acts first, and retention features start to engage only once the brick is inside the y tolerance they need. Check diagonal misses, not only misses along x or y.
+- **Cites:** xiao-ji-2001
+- **Evidence:** simulation
+- **Runs:** runs/rsi/radius-scratch-2/iter-01/diagnosis.md
+
+## DR23. The guide faces set the seat; retention walls stand clear during capture
+
+- **Mechanism.** If retention walls also guide the brick, two opposing walls can take load at once, and their friction cones overlap (DR2): the brick is clamped above its seat, sometimes at many times its weight. If only the guide faces locate the seat, and the retention walls stay a clearance away until the brick has seated, the walls cannot wedge it. In campaign 2 (#220) edgekeel's opposing blade-lane walls clamped the corbel back brick above its seat even at the aim, and switchlip's socket walls caught the entry lips at the aim (simulated, uncalibrated contact).
+- **In a design.** Let one set of guide faces define where the brick ends up. Give every retention wall at least the joint clearance (DR19) from the brick along the whole capture path, and check the contact forces at rest for opposing walls that both bear.
+- **Cites:** whitney-1982, pang-trinkle-2000
+- **Evidence:** simulation
+- **Runs:** runs/rsi/radius-scratch-2/iter-04/diagnosis.md, runs/rsi/radius-scratch-2/iter-06/diagnosis.md
+
+## DR24. The last part of a retention guide runs parallel to the insertion stroke
+
+- **Mechanism.** A guide that is still sloped where the brick seats leaves the brick free to ride back up it, and it turns any sideways load at the seat into a lifting force. A last stretch parallel to the insertion stroke (the direction the brick moves as it seats) carries sideways load without lift, and the brick seats at a depth set by the stops, not by where the friction happened to hold it.
+- **In a design.** End every retention guide with a short straight segment along `insertion_axis`, at least as long as the clearance it has to take up, after the sloped lead-in.
+- **Cites:** whitney-1982
+- **Evidence:** principle
+
+## DR25. Capture is bounded by U/2 along x and D/2 across y
+
+- **Mechanism.** On a lattice of pitch U, a release more than U/2 off along x is nearer the next seat than its own, so the brick ends in the wrong valley whatever its guides do. A release more than D/2 off across y misses the brick below and falls. So a cell smaller than twice the error the brick must catch cannot catch all of it: with the 16 mm floor, U and D must each be at least 32 mm. In campaign 2 (#220) yawsaddle (U = 22 mm, an 11 mm bound) and switchlip (U = 25 mm, 12.5 mm) could not reach the floor. The rules check this before any simulation (`R11.capture_x`, `R11.capture_y`).
+- **In a design.** Choose U and D at least twice the floor, with room for the guides inside them, and keep the solid inside the cells (R2): wings that reach past D must be declared as part of D.
+- **Cites:** lozano-perez-mason-taylor-1984
+- **Evidence:** principle
