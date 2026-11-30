@@ -56,26 +56,6 @@ def is_new_family(decision):
     return not decision.get("design") and list(decision.get("may_change") or []) == [NEW_FAMILY]
 
 
-def explore_due(run, goal, iteration):
-    """Why iteration ``iteration`` must try a new family (#206), or "" if it need not: the archive is
-    empty (nothing to refine), every ``explore_every``-th iteration, or after ``stall_explore``
-    iterations in a row that added nothing to the archive. Only for the error-radius goal."""
-    settings = goal.get("settings") or {}
-    if settings.get("stage") != "radius":
-        return ""
-    archive = RN.read_json(Path(run) / "archive.json", {"members": [], "offers": []})
-    if not archive.get("members"):
-        return "the archive is empty, so there is nothing to refine"
-    every = int(settings.get("explore_every") or 0)
-    if every and iteration % every == 0:
-        return f"every {every}th iteration tries a new family"
-    stall = int(settings.get("stall_explore") or 0)
-    offers = [o for o in archive.get("offers", []) if str(o.get("name", "")).startswith("iter-")]
-    if stall and len(offers) >= stall and not any(o.get("kept") for o in offers[-stall:]):
-        return f"the last {stall} iterations added nothing to the archive"
-    return ""
-
-
 RULES_VERSION = "222"  # which requirements and score a design was judged under (#206; grid #208; free drop #218;
                       # Z on the stack and overhangs 1-3 #222)
 
@@ -141,11 +121,6 @@ def record(run, decision):
     run = Path(run)
     goal = RN.read_json(run / "goal.json")
     why = problems(decision, goal)
-    if not why and decision.get("action") != "stop":
-        due = explore_due(run, goal, RN.read_json(run / "next.json", {}).get("iteration", 0) + 1)
-        if due and not is_new_family(decision):
-            why = (f"the next iteration must try a new family ({due}): set design to \"\" and "
-                   f"may_change to [\"{NEW_FAMILY}\"], with a brief for an original concept")
     if why:
         return {"ok": False, "reason": why}
     if (goal.get("settings") or {}).get("stage") == "radius":

@@ -88,7 +88,8 @@ def test_a_new_run_defaults_to_the_radius_goal_and_can_start_from_scratch(repo, 
 
     run = _run(repo)
     goal = json.loads((run / "goal.json").read_text())
-    assert goal["settings"]["stage"] == "radius" and goal["settings"]["explore_every"] == 4
+    assert goal["settings"]["stage"] == "radius" and goal["settings"]["candidates"] == 5  # the round loop (#221)
+    assert "explore_every" not in goal["settings"]
     assert json.loads((run / "next.json").read_text())["parent"] == ""
     monkeypatch.chdir(repo)
     assert DM.main(["baseline", "--run", str(run)]) == 0
@@ -103,10 +104,13 @@ def _decision(**kw):
     return d
 
 
-def test_an_empty_archive_needs_a_new_family(repo):
+def test_a_decision_is_no_longer_forced_to_a_new_family(repo):
+    run = _run(repo)  # the round loop sets when new designs come (#221)
+    assert DE.record(run, _decision())["ok"]
+
+
+def test_a_new_family_decision_writes_its_brief(repo):
     run = _run(repo)
-    res = DE.record(run, _decision())
-    assert not res["ok"] and "new family" in res["reason"]
     res = DE.record(run, _decision(action="fix", design="", may_change=["new_family"], brief="An original seat."))
     assert res["ok"]
     brief = json.loads((run / "iter-01" / "brief.json").read_text())
@@ -115,19 +119,6 @@ def test_an_empty_archive_needs_a_new_family(repo):
 
 def _archive(run, members, offers):
     RN.write_json(run / "archive.json", {"members": members, "offers": offers})
-
-
-def test_every_nth_iteration_and_a_stall_need_a_new_family(repo):
-    run = _run(repo)
-    goal = json.loads((run / "goal.json").read_text())
-    _archive(run, [_rec("iter-01:a", 18.0)], [{"name": "iter-01:a", "kept": True}])
-    assert DE.explore_due(run, goal, 3) == ""
-    assert "every 4th" in DE.explore_due(run, goal, 4)
-    _archive(run, [_rec("iter-01:a", 18.0)], [{"name": "iter-01:a", "kept": True}, {"name": "iter-02:b", "kept": False},
-                                               {"name": "iter-03:c", "kept": False}, {"name": "iter-04:d", "kept": False}])
-    assert "added nothing" in DE.explore_due(run, goal, 5)
-    # a legacy goal never forces one
-    assert DE.explore_due(run, {"settings": {"stage": "legacy"}}, 3) == ""
 
 
 def test_each_decided_iteration_is_recorded_once_with_its_mechanism(repo):

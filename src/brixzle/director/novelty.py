@@ -44,3 +44,36 @@ def near_copy(family, p, ref, ref_p, share=NEAR_COPY_SHARE):
                            f"{d:.0%} of its area, under the {share:.0%} an explore design needs; write your own profile")}
     return {"near_copy": False, "share": d,
             "reason": f"part {part}'s section differs from {ref.name} part {rpart}'s by {d:.0%} of its area"}
+
+
+# --- the 3D overlap of the round loop's candidates (#221) ---
+
+OVERLAP_PITCH_MM = 1.0
+
+
+def _voxels(spec, pitch=OVERLAP_PITCH_MM):
+    """The first part's solid, centred on its bounding box, as a set of filled voxel indices."""
+    import numpy as np
+    from brixzle.tools import core as TC
+
+    fam = TC.load(spec)
+    mesh = B.solid_mesh(fam, fam.defaults, fam.parts[0], bored=False)
+    lo, hi = mesh.bounds
+    mesh = mesh.copy()
+    mesh.apply_translation(-(lo + hi) / 2)
+    pts = mesh.voxelized(pitch).fill().points
+    return set(map(tuple, np.round(pts / pitch).astype(int)))
+
+
+def overlaps(specs, pitch=OVERLAP_PITCH_MM):
+    """[((a, b), IoU)] for every pair of ``specs`` ({key: spec}): the share of voxels two bricks have in
+    common when centred on each other. Every Solid3D is new to ``near_copy``, so this is how alike two
+    candidates are. Reported, never enforced: any threshold would be a guess (maintainer, 2026-11-30)."""
+    keys = list(specs)
+    vox = {k: _voxels(specs[k], pitch) for k in keys}
+    out = []
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            union = len(vox[a] | vox[b])
+            out.append(((a, b), len(vox[a] & vox[b]) / union if union else 0.0))
+    return out

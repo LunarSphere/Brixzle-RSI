@@ -39,11 +39,12 @@ def read_json(path, default=None):
     return json.loads(path.read_text()) if path.exists() else default
 
 
-# The error-radius goal's settings (#206): the stage, how often an iteration must try a new family,
-# and after how many iterations that add nothing to the archive the next one must.
-# run_builds: the noisy builds are off by default and for finalists only (#222).
-RADIUS_DEFAULTS = {"stage": "radius", "explore_every": 4, "stall_explore": 3, "grid": {}, "builds": {},
-                   "run_builds": False}  # 4, 3: #214
+# The error-radius goal's settings (#206), with the round loop's (#221: rounds.DEFAULTS; forced
+# exploration, explore_every and stall_explore, went with it). run_builds: the noisy builds are off by
+# default and for finalists only (#222).
+from brixzle.director.rounds import DEFAULTS as ROUND_DEFAULTS
+
+RADIUS_DEFAULTS = {"stage": "radius", "grid": {}, "builds": {}, "run_builds": False, **ROUND_DEFAULTS}
 NO_BASELINE = ("", "none", None)
 
 
