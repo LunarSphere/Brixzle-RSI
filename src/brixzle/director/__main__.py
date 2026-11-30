@@ -22,7 +22,6 @@ import argparse
 import json
 from pathlib import Path
 import sys
-import time
 
 from brixzle.director import archive as AR
 from brixzle.director import change as CH
@@ -202,20 +201,18 @@ def _step(a, run):
 
 
 def _measure(run, spec, directory, until="grid"):
-    """The error-radius goal's measurement (#206, Z on four quarters since #222): the only goal."""
+    """The error-radius goal's measurement (#206, Z on four quarters since #222): the only goal. An old
+    run's noisy-build settings are ignored (the builds were removed in #235)."""
     from brixzle.engine import gridscore as GS
-    from brixzle.engine import radius as RA
 
     settings = RN.read_json(run / "goal.json")["settings"]
     gs = GS.GridSettings(**{k: tuple(v) if isinstance(v, list) else v for k, v in (settings.get("grid") or {}).items()})
-    # the noisy builds are for finalists (#222): only when the campaign turns them on
-    bs = RA.BuildSettings(**(settings.get("builds") or {})) if settings.get("run_builds") else None
-    return VE.measure_radius(spec, directory / "measured", gs, bs, until=until)
+    return VE.measure_radius(spec, directory / "measured", gs, until=until)
 
 
 def _archive_terms(measured):
     return {k: measured.get(k) for k in ("z", "z_quarters", "green_mm", "second_mm", "green_by_placement", "floor_passed",
-                                         "weakest", "z_rings", "overhang_steps", "stack_courses", "build_radius_mm")}
+                                         "weakest", "z_rings")}
 
 
 def _offer(run, rec):

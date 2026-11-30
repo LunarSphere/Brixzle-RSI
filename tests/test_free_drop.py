@@ -3,13 +3,11 @@ top of the drone's hover wobble."""
 import pytest
 
 from brixzle.engine import gridscore as GS
-from brixzle.engine import radius as RA
 from brixzle.engine import structure_gate as SG
 
 
 def test_every_score_releases_with_a_free_drop():
     assert GS.GridSettings().held is False
-    assert RA.BuildSettings().held is False
     assert SG.MVP.held is False
 
 

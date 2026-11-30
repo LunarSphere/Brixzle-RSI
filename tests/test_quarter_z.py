@@ -41,12 +41,6 @@ def test_the_quarters_are_the_stack_and_the_three_reaches():
     assert GS.GridSettings().placements == RA.QUARTERS
 
 
-@pytest.mark.parametrize("brick, layout", [("b2_2", "plus_cantilever"), ("b3_3", "plus_cantilever3"),
-                                           ("b5_5", "plus_cantilever3")])
-def test_later_reaches_replay_on_the_deepest_reach_layout(brick, layout):
-    assert RA.corbel_layout(brick) == layout
-
-
 def test_overhang_3_seats_when_dropped_on_its_aim():
     """One free drop at the aim of fable_allround on the new layout seats (simulated, uncalibrated contact)."""
     from brixzle.engine import zscore as ZS
@@ -185,28 +179,23 @@ def _fakes(monkeypatch, screen_passes=True):
     monkeypatch.setattr(SG, "run_gate", lambda *a, **k: {"passed": True, "overhang_n": 3, "builds": [], "seconds": 1,
                                                          "run": "r"})
     monkeypatch.setattr(QC, "quarter_screen", lambda fam, p, **k: {"passed": screen_passes, "z": 0.5, "dropped": 40})
-    calls = {"grid": 0, "builds": 0}
+    calls = {"grid": 0}
     fake = GS.search(lambda pts: ["seated" if abs(x) < 18 else "jammed" for _, x, _ in pts], GS.GridSettings())
 
     def grid(fam, p, s, workers=None):
         calls["grid"] += 1
         return {**fake, "drops_rows": [], "jams": None}
 
-    def builds(*a, **k):
-        calls["builds"] += 1
-        return {"radius_mm": 16.0, "overhang_steps": 3.0, "stack_courses": 3.0}
-
     monkeypatch.setattr(GS, "grid_search", grid)
-    monkeypatch.setattr(RA, "noisy_builds", builds)
     return calls, fake
 
 
-def test_verify_scores_z_on_the_quarters_without_the_noisy_builds(tmp_path, monkeypatch):
+def test_verify_scores_z_on_the_quarters(tmp_path, monkeypatch):
     from brixzle.director import verify as VE
 
     calls, fake = _fakes(monkeypatch)
     m = VE.measure_radius("x:y", tmp_path / "measured")
-    assert calls == {"grid": 1, "builds": 0}
+    assert calls == {"grid": 1}
     assert m["z"] == fake["z"] == 1.0 and m["z_quarters"] == fake["z_quarters"]
     assert m["z_rings"]["16"] == 1.0 and m["screen"]["passed"] and m["violations"] == []
     assert m["green_mm"] == fake["green_mm"]
@@ -219,14 +208,6 @@ def test_a_design_measured_to_the_screen_that_fails_it_has_no_grid(tmp_path, mon
     m = VE.measure_radius("x:y", tmp_path / "measured", until="screen")  # the round loop grids its winners (#221)
     assert calls["grid"] == 0 and "screen" in m["violations"]
     assert m["z"] == 0.5  # the screen's Z stands in, marked by the violation
-
-
-def test_finalists_can_still_run_the_noisy_builds(tmp_path, monkeypatch):
-    from brixzle.director import verify as VE
-
-    calls, _ = _fakes(monkeypatch)
-    m = VE.measure_radius("x:y", tmp_path / "measured", build_settings=RA.BuildSettings())
-    assert calls["builds"] == 1 and m["overhang_steps"] == 3.0
 
 
 def test_the_screen_refuses_a_brick_that_is_not_two_voxels_long():

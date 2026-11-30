@@ -1,71 +1,14 @@
-"""The error-radius goal (#206): the score, the band archive, the from-scratch start and the explore rule."""
+"""The error-radius goal (#206): the measurement, the band archive and the from-scratch start."""
 import json
-import math
 import subprocess
 
 import pytest
 
-from brixzle.director import archive as AR
 from brixzle.director import decide as DE
 from brixzle.director import run as RN
-from brixzle.engine import radius as RA
 
 
 # --- the score ---
-
-
-def test_disc_points_cover_the_disc_evenly_and_repeat():
-    pts = RA.disc_points(20.0, 30, seed=3)
-    assert len(pts) == 30
-    assert all(math.hypot(x, y) <= 20.0 + 1e-9 and 0.0 <= h < 1.0 for x, y, h in pts)
-    assert pts == RA.disc_points(20.0, 30, seed=3)
-    assert pts != RA.disc_points(20.0, 30, seed=4)
-    # even cover: about half the points inside the half-area radius
-    inner = sum(math.hypot(x, y) <= 20.0 / math.sqrt(2) for x, y, _ in pts)
-    assert 13 <= inner <= 17
-    with pytest.raises(ValueError):
-        RA.disc_points(-1.0, 5)
-
-
-def test_r90_interpolates_where_the_weakest_rate_crosses_the_level():
-    # passes 8 and 16 (rate 1.0, 0.95), fails 22 at 0.85: crosses 0.9 halfway between 16 and 22
-    assert RA.r90([(8, 1.0), (16, 0.95), (22, 0.85)]) == pytest.approx(19.0)
-    # fails the first radius: interpolated from rate 1 at r = 0, so it can still improve
-    assert RA.r90([(8, 0.5)]) == pytest.approx(8 * 0.1 / 0.5)
-    # passes every radius: the largest, capped
-    assert RA.r90([(8, 1.0), (40, 0.95)], max_mm=40) == 40
-
-
-def test_radius_settings_refuse_nonsense():
-    with pytest.raises(ValueError):
-        RA.RadiusSettings(radii_mm=(16.0, 8.0))
-    with pytest.raises(ValueError):
-        RA.RadiusSettings(drops=0)
-    with pytest.raises(ValueError):
-        RA.RadiusSettings(placements=("full", "sideways"))
-
-
-@pytest.mark.slow
-def test_radius_search_runs_on_ab():
-    from brixzle.families import registry
-
-    fam = registry.get("ab")
-    out = RA.radius_search(fam, fam.defaults, RA.RadiusSettings(radii_mm=(8.0,), drops=2), workers=1)
-    assert set(out["by_radius"]["8.0"]["placements"]) == set(RA.PLACEMENTS)
-    assert 0.0 <= out["r90_mm"] <= 8.0 and out["label"] == RA.LABEL
-
-
-# --- the band archive ---
-
-
-def _rec(name, green, steps=3.0, stack=3.0, violations=()):
-    return {"name": name, "green_mm": green, "overhang_steps": steps, "stack_courses": stack, "violations": list(violations)}
-
-
-# The Z bands and the archive's ranking (#222) are in tests/test_quarter_z.py.
-
-
-# --- the run ---
 
 
 @pytest.fixture
@@ -138,7 +81,7 @@ def test_each_decided_iteration_is_recorded_once_with_its_mechanism(repo):
     assert len(shared.read_text().splitlines()) == 1
 
 
-def test_the_radius_measurement_scores_the_grid_and_builds_at_the_green_zone(tmp_path, monkeypatch):
+def test_the_radius_measurement_scores_the_grid(tmp_path, monkeypatch):
     from brixzle.tools import check_family as CF
     from brixzle.director import verify as VE
     from brixzle.engine import gridscore as GS
@@ -156,12 +99,8 @@ def test_the_radius_measurement_scores_the_grid_and_builds_at_the_green_zone(tmp
     fake = GS.search(lambda pts: ["seated" if abs(x) < 18 else "jammed" for _, x, _ in pts],
                      GS.GridSettings(placements=("full", "corbel_reach")))
     monkeypatch.setattr(GS, "grid_search", lambda fam, p, s, workers=None: {**fake, "drops_rows": [], "jams": None})
-    seen = {}
-    monkeypatch.setattr(RA, "noisy_builds", lambda fam, p, r, bs, workers=None: seen.setdefault(
-        "r", {"radius_mm": bs.radius_mm if r is None else r, "overhang_steps": 3.0, "stack_courses": 3.0}))
-    m = VE.measure_radius("x:y", tmp_path / "measured", GS.GridSettings(placements=("full", "corbel_reach")),
-                          RA.BuildSettings())  # the builds run only when asked for (finalists, #222)
-    assert m["green_mm"] == fake["green_mm"] and seen["r"]["radius_mm"] == 16.0 == m["build_radius_mm"]
+    m = VE.measure_radius("x:y", tmp_path / "measured", GS.GridSettings(placements=("full", "corbel_reach")))
+    assert m["green_mm"] == fake["green_mm"] and "build_radius_mm" not in m  # the noisy builds went in #235
     assert m["second_mm"] == max(m["green_by_placement"].values())  # two placements: the other one
     assert m["weakest"] == fake["weakest"] and m["z_rings"]["16"] == 1.0
     assert (tmp_path / "measured" / "grid" / "map-full.png").exists()

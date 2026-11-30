@@ -55,7 +55,7 @@ def _part(path, fn):
 STAGES = ("check", "gate", "screen", "grid")  # cheapest first; ``until`` names the last one to run (#221)
 
 
-def measure_radius(spec, out_dir, grid_settings=None, build_settings=None, workers=None, until="grid"):
+def measure_radius(spec, out_dir, grid_settings=None, workers=None, until="grid"):
     """The candidate's measurement for the error-radius goal (#206; the grid since #208; scored as Z on
     four quarters since #222; in stages since #221), cheapest first, up to ``until``:
 
@@ -68,13 +68,11 @@ def measure_radius(spec, out_dir, grid_settings=None, build_settings=None, worke
     4. ``grid``: the grid score (``engine/gridscore.grid_search``) on the four quarters, run whether
        or not the screen passed (the round loop grids its winners, #221): ``z``, the mean of each
        quarter's Z in the 16 mm disc, ``z_quarters``, ``z_rings`` (Z16, Z28, Z40), ``green_mm`` as a
-       diagnostic, the jam analysis (``grid/jams.json``) and one map per placement;
-    5. ``builds``: only with ``until="grid"`` and ``build_settings`` (finalists, #222): the noisy tower
-       and corbel at a fixed 16 mm of error, only for a brick that passed the gate.
+       diagnostic, the jam analysis (``grid/jams.json``) and one map per placement.
 
     ``z`` is the grid's Z once gridded, else the screen's. A brick that fails the check or the gate
     stops there. Each part is saved as it finishes (``check.json``, ``gate.json``, ``screen.json``,
-    ``grid/grid.json``, ``builds.json``), and ``measured.json`` records the last stage run
+    ``grid/grid.json``), and ``measured.json`` records the last stage run
     (``until``): asking again for that stage or an earlier one returns it, and a later one resumes
     from the saved parts. Every result is simulated, uncalibrated contact."""
     from brixzle.tools import check_family as CF
@@ -98,7 +96,6 @@ def measure_radius(spec, out_dir, grid_settings=None, build_settings=None, worke
     TC.cache_on()
     t0 = time.time()
     gs = grid_settings or GS.GridSettings()
-    bs = build_settings  # None: no noisy builds (#222)
     root, module = TC._root_module(spec)
     seconds = {}
     want = STAGES.index(until)
@@ -155,11 +152,7 @@ def measure_radius(spec, out_dir, grid_settings=None, build_settings=None, worke
                 reached = "grid"
                 if measured["grid"].get("error"):
                     violations.append("placements")
-                if bs is not None:
-                    measured["builds"] = _part(out_dir / "builds.json", timed("builds", lambda: RA.noisy_builds(
-                        fam, p, None, bs, workers=workers)))
     g = measured.get("grid") or {}
-    b = measured.get("builds") or {}
     greens = {pl: v["green_mm"] for pl, v in (g.get("placements") or {}).items()}
     order = sorted(greens.values())
     sc = measured.get("screen") or {}
@@ -169,8 +162,7 @@ def measure_radius(spec, out_dir, grid_settings=None, build_settings=None, worke
                     green_mm=g.get("green_mm", 0.0), floor_passed=bool(g.get("floor_passed")),
                     weakest=g.get("weakest"), green_by_placement=greens,
                     second_mm=order[1] if len(order) > 1 else (order[0] if order else 0.0),
-                    build_radius_mm=b.get("radius_mm"), maps=g.get("maps", []), jams=g.get("jams_file"),
-                    overhang_steps=b.get("overhang_steps", 0.0), stack_courses=b.get("stack_courses", 0.0),
+                    maps=g.get("maps", []), jams=g.get("jams_file"),
                     violations=violations, until=until, reached=reached, stage_seconds=seconds,
                     seconds=round(time.time() - t0, 1))
     write_json(done, measured)

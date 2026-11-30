@@ -6,14 +6,15 @@ What lives where. Update this file in the same PR that adds or moves a top-level
 
 | Path | What it holds |
 |---|---|
-| `src/brixzle/director/` | The loop's deterministic steps, `python -m brixzle.director` (`__main__.py`: init, status, baseline, check, verify, decide, guard, finish); the error-radius goal is the only goal (#204); `novelty.py`: the near-copy check `check_family` runs |
-| `src/brixzle/director/drive.py` | The loop driven from Python with each role a `codex exec` call (#182): `python -m brixzle.director.drive --run runs/rsi/<name>`; per-role model and effort, role logs and `timeline.jsonl` |
+| `src/brixzle/director/` | The loop's deterministic steps, `python -m brixzle.director` (`__main__.py`: init, status, baseline, check, verify `--until`, decide, log, overlap, approve, guard, finish); the error-radius goal is the only goal (#204); `novelty.py`: the near-copy check `check_family` runs, and the 3D overlap the round report shows (#221) |
+| `src/brixzle/director/drive.py` | The loop, the one step sequence (#205), with each role a `codex exec` call (#182): `python -m brixzle.director.drive --run runs/rsi/<name>`; the round loop (`Driver._round`, #221), parallel designers, per-role model and effort, role logs and `timeline.jsonl` |
+| `src/brixzle/director/rounds.py` | The round loop's rules (#221): ranking, the champion, the stop rules, the director's round and revision briefs, the round report |
 | `src/brixzle/director/run.py`, `guard.py`, `change.py` | Run files and goal settings (`RADIUS_DEFAULTS`); the write/read guard and its PreToolUse hook, for Claude Code and Codex (Codex's `apply_patch` edits too, #231); the one-change check against the parent |
-| `src/brixzle/director/verify.py` | The verifier's own measurement. `measure_radius` (the error-radius goal): check and gripper interface, MVP gate, the quarter screen, the grid score and Z (#222), noisy builds for finalists only, each part saved so a cut-off step resumes |
+| `src/brixzle/director/verify.py` | The verifier's own measurement. `measure_radius` (the error-radius goal): check and gripper interface, MVP gate, the quarter screen, the grid score and Z (#222), in stages (`until`, #221), each part saved so a cut-off step resumes |
 | `src/brixzle/director/archive.py` | `BandArchive` (best design per Z band, ranked by Z16, then Z28 and Z40, then each placement's green zone weakest first; #206, #222). The #164 Pareto archive went with its goal (#204) |
 | `src/brixzle/director/library.py` | The design library (#215): one card per measured design in `runs/library/` (code, maps, scores, strengths and weaknesses, contacts, diagnosis) and `INDEX.md`; `python -m brixzle.director.library add <spec> --grid <dir>` |
 | `src/brixzle/director/roles.py` | Generates the Codex copies (`AGENTS.md`, `.codex/agents/rsi-*.toml`) from `CLAUDE.md` and the Claude role files (#229) |
-| `src/brixzle/director/decide.py` | The director's decisions, the forced-new-family rule and the record of designs tried (`designs.jsonl`) |
+| `src/brixzle/director/decide.py` | The director's decisions and the record of designs tried (`designs.jsonl`) |
 | `.claude/agents/rsi-*.md`, `.claude/commands/rsi-loop.md`, `.claude/settings.json` | The four roles' instructions (designer, verifier, critic, director; read by both drivers), the `/rsi-loop` command for Claude Code, and the hook that bounds a run |
 | `.codex/agents/`, `.codex/hooks.json` | `rsi-*.toml`: the four roles for a hand-run Codex session, generated from `.claude/agents/rsi-*.md` (`python -m brixzle.director.roles sync`, #229); `brick-cad`, `brick-coding`: Codex helper agents for working on this repo, not loop roles; `hooks.json`: the run guard's hook |
 | `CLAUDE.md`, `AGENTS.md` | Working rules for Claude Code and Codex in this repo (the same rules; `AGENTS.md` is generated from `CLAUDE.md`, #229) |
@@ -23,11 +24,11 @@ What lives where. Update this file in the same PR that adds or moves a top-level
 | Path | What it holds |
 |---|---|
 | `engine/gridscore.py` | The grid score (#208, #222): per placement (default the four quarters: stack and overhangs 1–3), free drops on an X–Y grid to 40 mm (7.5 mm cells split to 2.5 mm at outcome changes), the score `z` (the mean of each quarter's Z within 16 mm), Z per ring, the green zone `green_mm` as a diagnostic, solver-noise tolerance, the jam analysis of the failures that bound each zone (`jams.json`) and the maps (`map-<placement>.png`); `python -m brixzle.engine.gridscore <family>` |
-| `engine/radius.py` | The placement types (`PLACEMENTS`: full, both bare edges, corbel reach, corbel back brick, second and third reach) and the four the score uses (`QUARTERS`, #222), the noisy tower and corbel builds at 16 mm with failure replay (`noisy_builds`, `replay_failures`), and the older r90 probe (#206) |
+| `engine/radius.py` | The placement types (`PLACEMENTS`: full, both bare edges, corbel reach, corbel back brick, second and third reach) and the four the score uses (`QUARTERS`, #222) |
+| `src/brixzle/workers.py` | `cpu_limit`: the CPU count, or `BRIXZLE_WORKERS`, which caps every pool in the engine (#221) |
 | `engine/jam_analysis.py` | Jam analysis (#49): reruns at friction 0.2–0.5 with seeded shifts, bands of repeatable failures, contacts at rest reduced to named sites, a 3D check and the smallest holding set; works on course and edge layouts (#208) |
 | `engine/gripper_spec.py` | The magnet-target interface every brick designs against (#206); values are guesses until the bench tests (#24) |
 | `engine/structure_gate.py`, `structures.py` | The structure gate (#83) and its MVP setting (`MVP`: stack 3, overhang at least 3, held); structure plans (tower, corbel, wall, bridge, ring) |
-| `engine/objective.py` | The noisy corbel (`noisy_corbel`, `radius_error`, `build_record`) the finalists' noisy builds use (#164, #206, #222) |
 | `engine/box_search.py`, `boxes.py`, `drop_cache.py` | `DropPool` (parallel drops, one rig per course per worker), target error boxes, and the drop cache keyed by sim geometry, code, config and pose (#163) |
 | `engine/predictor/` | Analytic placement predictor: quasi-static 2D contact stepping and stability tests (Balkcom & Trinkle 2002, Pang & Trinkle 2000); its contact modes power the jam analysis's reduction. `predictor/pickup.py`: the opening pickup predictor (#12) |
 | `engine/sim/trials.py` | Drop rigs: course 0 and 1 (`rig_layout`), the half-supported and corbel layouts (`edge_layout`: bare edges, `plus_anchored`, `plus_cantilever`, `plus_cantilever3`, `back_cantilever`), held release, outcome classification |
