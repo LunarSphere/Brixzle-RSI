@@ -3,7 +3,7 @@
 Rules found on one brick, `gentle` and its descendants, in the half-supported studies of #178 and #184 (simulated,
 uncalibrated contact, mostly one family and one seed, and under free drop). They are written in that brick's anatomy
 (horn, tooth, pocket, sill), so they were moved out of `design_rules.md` in #206: the designer and the critic no
-longer read them by default, and a new family should not be pulled back toward that line. Their ids are kept, so the
+longer read them by default. Read them when building on the twin-hook joint (#245): they are written in its anatomy. Their ids are kept, so the
 runs that cite them still resolve. Promote one back only when a design of another family confirms it.
 
 ## DR12. A lower hook lean shrinks the hook's undercut
