@@ -46,7 +46,7 @@ def test_the_index_has_one_line_per_design_weakest_placement_first(tmp_path):
     assert len(rows) == 2
     assert "[allround](allround/card.md)" in index and "corbel_reach 3.75" in index
     scores = json.loads((tmp_path / "wellkey" / "scores.json").read_text())
-    assert scores["green_by_placement"]["full"] == 8.75 and scores["rules"] == LB.RULES
+    assert scores["green_by_placement"]["full"] == 8.75 and scores["rules"] == LB.OLD_RULES  # a one-map grid: #222's score
 
 
 def test_an_entry_never_overwrites_another_designs_folder(tmp_path):

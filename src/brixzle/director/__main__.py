@@ -170,6 +170,7 @@ def _step(a, run):
                "refusal": VE.refusal(m), "screen_passed": m.get("screen_passed"), "screen_z": m.get("screen_z"),
                "screen": {k: (m.get("screen") or {}).get(k) for k in ("seated", "outcomes", "dropped")},
                "gridded": bool(m.get("grid")), "z": m.get("z"), "z_rings": m.get("z_rings"),
+               "z_nominal": m.get("z_nominal"), "z_corner": m.get("z_corner"),
                "claim": v.get("claim"), "offer": v.get("offer"), "seconds": m.get("seconds")}
         ok = not out["refusal"]
     elif a.step == "decide":
