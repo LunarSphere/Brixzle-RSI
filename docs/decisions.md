@@ -581,3 +581,9 @@ The maintainer, 2026-11-30: "the goal is to drop". The drone flies toward a drop
 - **Rules text fixed, no rule changed in substance:** "target box" became the drop-zone error (DR6–DR9), DR7 lost the bias, DR14 is written for a free drop, DR13 for overhangs 1–3, DR18 waits for the gripper, and the intro names all three readers.
 - **Considered and dropped** (probes in this session): an R6 check on every sloped face in 3D refused none of the new designs and all four references; a general R13 wall check found every current design at 1.2 mm or more.
 - Every Z changes with this score: the references and the best campaign designs are re-gridded before the next campaign.
+
+## Scores tagged by rules, the nominal/corner split reported, a quick corner check (issue #242)
+
+- Library cards and `designs.jsonl` lines carry the score they were measured under: `239` (the drop zone's two maps) or `222` (one map, a 3 mm aim, a level 11.2 mm release). `INDEX.md` lists the #239 entries first and the #222 ones apart, as not comparable: before this, slidefold_heel's 0.689 under #222 sat above heelkeeper's −0.322 under #239.
+- The round report shows each grid Z with its nominal and corner parts (verify's summary had dropped them).
+- In `runs/rsi/smoke239-20261130-151320` a revision's designer took 38.8 min (against 4.0 min in `smoke221`), reading the engine's source and writing its own corner traces. The designer now has `quick_check --corner` (five key points per quarter from the worst corner, about 50 s at 2 workers) and is told not to read the engine.

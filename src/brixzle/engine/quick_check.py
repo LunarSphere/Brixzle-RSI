@@ -163,6 +163,44 @@ def new_run_dir(root, family_name, statistic):
             continue
 
 
+KEY_POINTS = ((0.0, 0.0), (8.0, 0.0), (-8.0, 0.0), (0.0, 8.0), (0.0, -8.0))  # the aim and +-8 mm, half the floor
+
+
+def corner_check(family, p, drop=None, releases=("corner",), workers=None):
+    """A quick check of the drop zone's worst corner (#242): each quarter dropped at ``KEY_POINTS`` from
+    the corner release (``radius.release``: 40 mm high, pitched so the reaching end drops, yawed), and
+    from the nominal one too if asked (the screen and the grid already cover it), in parallel
+    (``box_search.DropPool``, ``workers`` or the ``BRIXZLE_WORKERS`` cap), so a designer sees what tilt
+    and height do without a grid. ``drop(pose) -> outcome`` replaces the sim (for tests). Key points
+    only, not the score."""
+    from brixzle.engine import radius as RA
+    from brixzle.engine import zscore as ZS
+    from brixzle.workers import cpu_limit
+
+    t0 = time.time()
+    poses = [{**RA.release(rel), "release": rel, "placement": pl, "x": x, "y": y}
+             for rel in releases for pl in RA.QUARTERS for x, y in KEY_POINTS]
+    if drop is None:
+        cfg = RA._ideal_cfg()
+        jobs = [(RA.PLACEMENTS[q["placement"]], ZS._sample(cfg, q), {"trace": False}) for q in poses]
+        with BS.DropPool(family, p, cfg, workers=workers or cpu_limit()) as pool:
+            rows = list(pool.imap(jobs))
+        outcomes = [r["outcome"] if all(math.isfinite(float(v)) for v in [*r.get("err_mm", []), r.get("angle_deg", 0.0)])
+                    else UNSTABLE for r in rows]
+    else:
+        outcomes = [drop(q) for q in poses]
+    out = {}
+    for rel in releases:
+        out[rel] = {}
+        for pl in RA.QUARTERS:
+            rows = [{"x": q["x"], "y": q["y"], "outcome": o} for q, o in zip(poses, outcomes)
+                    if q["release"] == rel and q["placement"] == pl]
+            out[rel][pl] = {**_quarter_counts([r["outcome"] for r in rows]),
+                            "seated": sum(r["outcome"] == SUCCESS for r in rows), "drops": rows}
+    return {"label": LABEL, "kind": "corner_check", "family": getattr(family, "name", None),
+            "key_points_mm": [list(k) for k in KEY_POINTS], "releases": out, "seconds": round(time.time() - t0, 2)}
+
+
 def parser():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--family", required=True, help="a registry name or <root>:<module>")
@@ -172,6 +210,9 @@ def parser():
     ap.add_argument("--runs", default="runs")
     ap.add_argument("--quarters", action="store_true", help="accepted for older commands; the screen is always on the quarters")
     ap.add_argument("--all", action="store_true", help="judge all n drops, with no early stop: the screen verify runs (#221)")
+    ap.add_argument("--corner", action="store_true",
+                    help="the quick corner check instead (#242): each quarter at 5 key points from the worst corner")
+    ap.add_argument("--with-nominal", action="store_true", help="with --corner: the nominal release's key points too")
     return ap
 
 
@@ -180,6 +221,16 @@ def main(argv=None):
 
     args = parser().parse_args(argv)
     family = TC.load(args.family)
+    if args.corner:
+        result = corner_check(family, family.defaults,
+                              releases=("nominal", "corner") if args.with_nominal else ("corner",))
+        out = new_run_dir(args.runs, family.name, "corner")
+        (out / "corner.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        for rel, per in result["releases"].items():
+            print(f"{family.name} {rel}: " + ", ".join(f"{pl} {v['seated']}/{v['N']} seated (Z {v['Z']})"
+                                                       for pl, v in per.items()))
+        print(f"{result['seconds']:.1f} s ({LABEL}) -> {out}")
+        return
     result = quarter_screen(family, family.defaults, seed=args.seed, n=args.n, need=args.need, early_stop=not args.all)
     out = new_run_dir(args.runs, family.name, "quarters")
     (out / "screen.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")

@@ -56,8 +56,8 @@ def is_new_family(decision):
     return not decision.get("design") and list(decision.get("may_change") or []) == [NEW_FAMILY]
 
 
-RULES_VERSION = "222"  # which requirements and score a design was judged under (#206; grid #208; free drop #218;
-                      # Z on the stack and overhangs 1-3 #222)
+RULES_VERSION = "239"  # which requirements and score a design was judged under (#206; grid #208; free drop #218;
+                      # Z on the stack and overhangs 1-3 #222; the drop zone's two maps #239)
 
 
 def design_line(run, n):

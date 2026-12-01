@@ -52,7 +52,7 @@ What lives where. Update this file in the same PR that adds or moves a top-level
 
 | Path | What it holds |
 |---|---|
-| `engine/quick_check.py` | The quarter screen the director runs before the grid (`quarter_screen`, #222: 40 random free drops over the drop zone, #239, 10 per quarter, at least 32 seated; `python -m brixzle.engine.quick_check --quarters --family <spec>`) and the pre-#206 quick check |
+| `engine/quick_check.py` | The quarter screen the director runs before the grid (`quarter_screen`, #222: 40 random free drops over the drop zone, #239, 10 per quarter, at least 32 seated), and the designers' quick corner check (`corner_check`, `--corner`, #242: each quarter at 5 key points from the worst corner, about 50 s at 2 workers; `python -m brixzle.engine.quick_check --quarters --family <spec>`) and the pre-#206 quick check |
 | `engine/zscore.py`, `ring_cells.py` | Z = (S − J) / N and the pose helpers the grid and the tools share; the ring cells. The fitted sim map, box Z, predictor validation and pickup check were removed in #227 |
 
 ## Everything else

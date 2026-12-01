@@ -23,7 +23,13 @@ from pathlib import Path
 import shutil
 
 LABEL = "simulated, uncalibrated contact"
-RULES = "222"   # the score the entries were measured under: the #208 grid, #218 free drop, #222 Z on four quarters
+RULES = "239"   # the score new entries are measured under: the drop zone (#239), two maps on the #222 quarters
+OLD_RULES = "222"  # the earlier score: one map at a 3 mm biased aim and a fixed 11.2 mm release, level (#208, #218, #222)
+
+
+def rules_of(grid):
+    """The score a grid record was measured under: #239's when it has the corner map, else #222's."""
+    return RULES if grid.get("z_corner") is not None or grid.get("corner") else OLD_RULES
 FLOOR_MM = 16.0
 
 
@@ -40,7 +46,7 @@ def entry_from(name, spec, origin, grid, idea="", diagnosis=None, violations=(),
                sources=None):
     """One library entry, from a grid record (``gridscore`` grid.json or ``measured.grid``)."""
     places = grid.get("placements") or {}
-    return {"name": name, "spec": spec, "origin": origin, "idea": idea, "rules": RULES, "label": LABEL,
+    return {"name": name, "spec": spec, "origin": origin, "idea": idea, "rules": rules_of(grid), "label": LABEL,
             "z": grid.get("z"), "z_quarters": grid.get("z_quarters") or {}, "z_mean_rings": grid.get("z_rings") or {},
             "green_mm": grid.get("green_mm"), "weakest": grid.get("weakest"),
             "green_by_placement": {pl: v["green_mm"] for pl, v in places.items()},
@@ -93,26 +99,40 @@ def card_md(e):
 
 
 def write_index(lib):
-    """``INDEX.md``: one line per design, best Z first (#222); an entry without Z (scored before #222) last."""
+    """``INDEX.md``: the designs scored under the drop zone (#239) first, best Z first; then those scored
+    under #222, an easier score that is not comparable, best Z first; an entry without Z (scored before
+    #222) last."""
     lib = Path(lib)
-    rows = []
+    rows = {RULES: [], OLD_RULES: [], None: []}
     for p in sorted(lib.glob("*/scores.json")):
         s = json.loads(p.read_text())
         greens = s.get("green_by_placement") or {}
         per = ", ".join(f"{pl} {_num(g)}" for pl, g in sorted(greens.items(), key=lambda kv: kv[1]))
         quarters = ", ".join(f"{pl} {_num(z)}" for pl, z in (s.get("z_quarters") or {}).items())
-        rows.append((-2.0 if s.get("z") is None else s["z"],
-                     f"| [{s['name']}]({s['name']}/card.md) | {s['origin']} | {(s.get('idea') or '')[:120]} | "
-                     f"{_num(s.get('z'))} | {quarters or '–'} | {per} | {s.get('rules') or '–'} | "
-                     f"{s.get('verdict') or '–'} |"))
-    text = ["# Design library", "",
-            f"Every design measured so far, best Z first (#222: the mean over the stack and overhangs 1-3 of "
-            f"Z = (S - J) / N in the 16 mm disc). An entry scored under older rules has no Z: rescore it to compare. "
-            f"Open a card for its idea, scores, strengths, weaknesses and the contacts that bound it. Read, don't "
-            f"refine: no entry is a parent. All numbers are {LABEL}.", "",
-            "| design | from | idea | Z | Z per quarter | green zone per placement (mm, weakest first) | rules | "
+        key = s.get("rules") if s.get("rules") in (RULES, OLD_RULES) and s.get("z") is not None else None
+        rows[key].append((-2.0 if s.get("z") is None else s["z"],
+                          f"| [{s['name']}]({s['name']}/card.md) | {s['origin']} | {(s.get('idea') or '')[:120]} | "
+                          f"{_num(s.get('z'))} | {quarters or '–'} | {per} | {s.get('rules') or '–'} | "
+                          f"{s.get('verdict') or '–'} |"))
+    head = ["| design | from | idea | Z | Z per quarter | green zone per placement (mm, weakest first) | rules | "
             "archive |", "|---|---|---|---|---|---|---|---|"]
-    text += [r for _, r in sorted(rows, key=lambda t: -t[0])]
+
+    def table(key):
+        return head + [r for _, r in sorted(rows[key], key=lambda t: -t[0])]
+
+    text = ["# Design library", "",
+            f"Every design measured so far. Open a card for its idea, scores, strengths, weaknesses and the contacts "
+            f"that bound it. Read, don't refine: no entry is a parent. All numbers are {LABEL}.", "",
+            f"## Scored under the drop zone (#{RULES})", "",
+            "Z is the mean over the stack and overhangs 1-3 of Z = (S - J) / N in the 16 mm disc, averaged over two "
+            "maps: the nominal release and the drop zone's worst corner (40 mm high, 5° of pitch and yaw).", ""]
+    text += table(RULES) if rows[RULES] else ["None yet."]
+    text += ["", f"## Scored under #{OLD_RULES}: an easier score, not comparable", "",
+             "One map, at a 3 mm biased aim and a level 11.2 mm release. A Z here is not comparable with the "
+             f"drop-zone Z above; rescore a design under #{RULES} to compare it.", ""]
+    text += table(OLD_RULES) if rows[OLD_RULES] else ["None."]
+    if rows[None]:
+        text += ["", "## Scored before #222 (no Z)", ""] + table(None)
     (lib / "INDEX.md").write_text("\n".join(text) + "\n")
 
 
