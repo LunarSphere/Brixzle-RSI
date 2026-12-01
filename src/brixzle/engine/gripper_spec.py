@@ -4,8 +4,9 @@ The gripper is designed and bench-tested by hand, outside the loop: a passive ma
 drone, released by yawing the drone about 30 deg once the brick is seated, so the magnet shears off
 a steel insert in the brick. Pickup error is absorbed by a landing pad, not by the brick.
 
-R10 is deferred (2026-11-29): the loop reports ``target_check`` but does not enforce it, until a brick
-works and the gripper is designed for it.
+R10 (#240): a brick must offer at least one grip feature (the contract and ``R10.grippable``); this
+interface, the magnet target and the payload, is a suggestion: the loop reports ``target_check`` but
+never counts it as a violation, until the gripper is designed and bench-tested.
 
 **Every value here is a guess until the bench tests** (magnet pull and shear through a printed
 spacer, the Crazyflie's yaw torque). Change them here, in a reviewed PR, when the tests are done.

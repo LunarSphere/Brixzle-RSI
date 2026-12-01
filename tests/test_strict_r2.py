@@ -115,17 +115,17 @@ def test_r9_caps_a_brick_at_40_g():
     assert SPEC.brick_max_g == 40.0
 
 
-def test_r10_is_deferred_so_its_margins_are_reported_not_broken():
+def test_r10_is_active_again_with_only_the_payload_reported():
+    """Deferred in #220; active again in #240, with its payload a suggestion."""
     from brixzle.tools.check_family import broken_margins
 
-    assert {r.id: r.status for r in load_requirements()}["R10"] == "deferred"
-    assert broken_margins({"R10.within_payload": -3.0, "R10.grippable": -1.0, "R9.mass_max": 1.0}) == []
+    assert {r.id: r.status for r in load_requirements()}["R10"] == "active"
+    assert broken_margins({"R10.within_payload": -3.0, "R10.grippable": -1.0, "R9.mass_max": 1.0}) == ["R10.grippable"]
     assert broken_margins({"R9.mass_max": -1.0}) == ["R9.mass_max"]
 
 
-def test_a_brick_with_no_grip_feature_passes_while_r10_is_deferred():
-    assert not [v for v in C.check_family(replace(WEDGE, pickup=lambda p, part: ()), samples=0)
-                if v.check == "pickup"]
+def test_a_brick_with_no_grip_feature_is_refused():
+    assert [v for v in C.check_family(replace(WEDGE, pickup=lambda p, part: ()), samples=0) if v.check == "pickup"]
 
 
 def test_the_gripper_interface_is_reported_not_a_violation(tmp_path, monkeypatch):

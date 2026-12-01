@@ -2,7 +2,7 @@
 
 The base requirements every brick family must meet, rewritten for the error-radius goal (#206) and scored as Z on four placements since #222. The designer, the critic and the director read this file. Change it only in a reviewed PR.
 
-**The goal.** Bricks that a Crazyflie 2.1 Brushless can carry with a passive magnet, lower onto a structure with 16 to 40 mm of placement error, and release by yawing once the brick is seated. The minimum worth printing is a brick that seats every release within 16 mm on a stack and on each of the first three reaching bricks of an overhang (Z = 1, below), and builds a stack of 3 and an overhang of 3 with ideal placement; more is better. The gripper and the landing pad are designed by hand, outside the loop (`src/brixzle/engine/gripper_spec.py`).
+**The goal.** Bricks that a Crazyflie 2.1 Brushless can carry with a passive gripper and drop at a drop zone's centre, off by up to 40 mm in x, y and height and up to 5° of tilt and yaw (#239). The minimum worth printing is a brick that seats every release within 16 mm on a stack and on each of the first three reaching bricks of an overhang (Z = 1, below), and builds a stack of 3 and an overhang of 3 with ideal placement; more is better. The gripper and the landing pad are designed by hand, outside the loop (`src/brixzle/engine/gripper_spec.py`).
 
 Each requirement is checked one of three ways:
 
@@ -21,7 +21,7 @@ Each requirement is checked one of three ways:
 | R7 | **Alternating angles.** Alternating the lean between courses may improve stability. | Design: alternating parts by course |
 | R8 | **Stiffness.** I-beam-like sections may be used to stop the brick from flexing. The first course sits on a stable base. | Design: rib frame, anchored base |
 | R9 | **Mass.** A brick must weigh between 1 g and 40 g in PLA; lighter is preferred. | Rule: mass window (`R9.mass_min`, `R9.mass_max`; 25 g until 2026-11-29) |
-| R10 | **Grippable.** Each brick carries a magnet target on its top face, near its centre of mass, for a passive magnet gripper that the drone releases by yawing. The combined mass of the brick and the gripper must not be more than 35 g, the drone's payload limit. | Rule: the magnet target's size and position, and the payload (engine/gripper_spec.py; its values are guesses until the bench tests) |
+| R10 | **Grippable.** Each brick offers at least one grip feature a passive gripper could hold (a magnet target, slot, lip, bore or opening). Suggested, not required (#240): a magnet target on the top face near the centre of mass, for a passive magnet the drone releases by yawing, and the brick and the gripper together within the drone's 35 g payload. | Rule: `R10.grippable`, at least one grip feature (hard); the magnet target (`engine/gripper_spec.target_check`) and the payload (`R10.within_payload`) are reported only; their values are guesses until the bench tests |
 | R11 | **Coarse placement.** The drone flies to a drop zone, aims at its centre and drops the brick: the release may be off by up to 40 mm in x and y, between 5 and 40 mm above the seat, tilted up to 5° and yawed up to 5° (#239), and a brick must seat by its own geometry; the score is Z = (S − J) / N within 16 mm in x and y, averaged over the stack and overhangs 1, 2 and 3 and over the nominal release and the worst corner. | Sim: the screen and the grid score, Z (#206, #208, #222, #239) |
 | R12 | **Coarse pickup.** The drone picks bricks up from a landing pad that absorbs its error; the brick only has to offer the magnet target (R10). | Design: the landing pad, outside the loop |
 | R13 | **Printable.** A brick must print as one PLA piece plus a steel insert, with walls of at least 1.2 mm and joint gaps of about 0.2 mm or more. | Rules: single piece, minimum wall; gaps: design rule DR19 |
@@ -30,14 +30,15 @@ Each requirement is checked one of three ways:
 
 A design that breaks one of these is not kept (`python -m brixzle.director verify`):
 
-1. **Mass:** a brick weighs at most 40 g (R9). The 35 g payload of R10 is deferred with the gripper.
-2. **Printable:** one PLA body plus a steel insert, walls at least 1.2 mm (R13). Joint gaps of about 0.2 mm or more are design rule DR19.
-3. **Lattice:** a two-voxel brick on the lattice whose solid stays inside its two cells, 2U × D in x and y, within 0.5 mm; in z it may reach into the course below. The cell size is free, and anything that reaches across, wings included, counts in D (R2, #220).
-4. **Capture bounds:** U/2 and D/2 each at least the 16 mm floor (`R11.capture_x`, `R11.capture_y`; design rule DR25, #220). A release farther off than U/2 lands in the next seat, and one farther than D/2 falls, so a smaller cell cannot reach Z = 1.
-5. **Release twist:** deferred with the gripper (R10): once it is chosen, a seated brick must not turn under the yaw that releases it (design rule DR18; not simulated).
-6. **Builds the minimum:** a stack of 3 and an overhang of at least 3, with ideal placement and a free drop (R1, R4).
-7. **Guides steeper than friction** (R6).
-8. **Passes the screen:** at least 32 of 40 random drops over the drop zone (within 16 mm in x and y, 5 to 40 mm high, up to 5° of tilt and yaw) seat, 10 on each of the four placements the score uses (#222). A design that fails it has the violation `screen` and is not kept in the archive; the round loop still ranks it by the screen's Z, and grids it if it wins its round or is a revision, so it can be diagnosed (#221).
+1. **Mass:** a brick weighs at most 40 g (R9). The 35 g payload of R10 is a suggestion, reported only (#240).
+2. **Grippable:** at least one grip feature a passive gripper could hold (R10, `R10.grippable`, #240).
+3. **Printable:** one PLA body plus a steel insert, walls at least 1.2 mm (R13). Joint gaps of about 0.2 mm or more are design rule DR19.
+4. **Lattice:** a two-voxel brick on the lattice whose solid stays inside its two cells, 2U × D in x and y, within 0.5 mm; in z it may reach into the course below. The cell size is free, and anything that reaches across, wings included, counts in D (R2, #220).
+5. **Capture bounds:** U/2 and D/2 each at least the 16 mm floor (`R11.capture_x`, `R11.capture_y`; design rule DR25, #220). A release farther off than U/2 lands in the next seat, and one farther than D/2 falls, so a smaller cell cannot reach Z = 1.
+6. **Release twist:** waits for the gripper's design (R10's details are a suggestion until then): once it is chosen, a seated brick must not turn under the yaw that releases it (design rule DR18; not simulated).
+7. **Builds the minimum:** a stack of 3 and an overhang of at least 3, with ideal placement and a free drop (R1, R4).
+8. **Guides steeper than friction** (R6).
+9. **Passes the screen:** at least 32 of 40 random drops over the drop zone (within 16 mm in x and y, 5 to 40 mm high, up to 5° of tilt and yaw) seat, 10 on each of the four placements the score uses (#222). A design that fails it has the violation `screen` and is not kept in the archive; the round loop still ranks it by the screen's Z, and grids it if it wins its round or is a revision, so it can be diagnosed (#221).
 
 ## Design target
 
@@ -71,7 +72,6 @@ A deferred requirement stays in the list, but the loop does not score it, and th
 | R5 | not planned | Retired (#239): the drone aims at the drop zone's centre; DR20 is in `src/brixzle/rules/retired_rules.md`. |
 | R7 | not planned | A design strategy, not a requirement (#206). |
 | R8 | not planned | A design strategy, not a requirement (#206). |
-| R10 | a brick that works | The loop designs the brick first; the gripper is designed for a brick that seats (maintainer, 2026-11-29, #220). `check_family` and verify still report the magnet target (`engine/gripper_spec.target_check`) and the payload margin, but neither is a hard constraint. |
 | R12 | not planned | Pickup error is absorbed by a landing pad, outside the loop (#206); the pickup trial was removed in #227. |
 
 ## Target boxes

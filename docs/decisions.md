@@ -587,3 +587,7 @@ The maintainer, 2026-11-30: "the goal is to drop". The drone flies toward a drop
 - Library cards and `designs.jsonl` lines carry the score they were measured under: `239` (the drop zone's two maps) or `222` (one map, a 3 mm aim, a level 11.2 mm release). `INDEX.md` lists the #239 entries first and the #222 ones apart, as not comparable: before this, slidefold_heel's 0.689 under #222 sat above heelkeeper's −0.322 under #239.
 - The round report shows each grid Z with its nominal and corner parts (verify's summary had dropped them).
 - In `runs/rsi/smoke239-20261130-151320` a revision's designer took 38.8 min (against 4.0 min in `smoke221`), reading the engine's source and writing its own corner traces. The designer now has `quick_check --corner` (five key points per quarter from the worst corner, about 50 s at 2 workers) and is told not to read the engine.
+
+## R10: grippable required, the gripper's details suggested (issue #240)
+
+The maintainer, 2026-11-30: the brick does need to be grippable, but the details may be better as a suggestion. R10 is active again, deferred since #220. At least one grip feature is hard (the contract and `R10.grippable`). The magnet target (`gripper_spec.target_check`) and the 35 g payload (`R10.within_payload`, in `check_family.ADVISORY`) are reported and never broken, so a 40 g brick (R9) is not refused on payload. Verify no longer adds a `gripper_interface` violation.

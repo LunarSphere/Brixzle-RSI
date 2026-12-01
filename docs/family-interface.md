@@ -113,7 +113,7 @@ What to know before adding a Y feature (sim results are simulated, uncalibrated 
 | `R10.two_openings` | Number of carrying openings − 2. A carrying opening is a through-Y grip feature a 5 mm circle fits in: a bore at least 5 mm across, or an opening whose outline's largest inscribed circle is at least 5 mm across (issue #87) |
 | `R10.hangs_below` | Over the two outermost carrying openings in X, the lower of their top points (an outline's highest z, or a bore's centre + d/2), − centre-of-mass height − 1 mm. −1 with fewer than two carrying openings |
 | `R10.straddles_com` | How far the centre of mass lies inside those two openings' centres in X, − 1 mm. −1 with fewer than two carrying openings |
-| `R10.within_payload` | Reported, not enforced: R10 is deferred (2026-11-29), so `check_family` never counts an R10 margin as broken. 35 g − (mass + 10.5 g for the gripper and insert). The 35 g payload carries the brick and the gripper together. The gripper isn't designed yet (issue #24), so 5 g is an allowance, not a measured mass. |
+| `R10.within_payload` | Reported, not enforced: a suggestion (#240, `check_family.ADVISORY`). 35 g − (mass + 10.5 g for the gripper and insert). The 35 g payload carries the brick and the gripper together. The gripper isn't designed yet (issue #24), so 5 g is an allowance, not a measured mass. |
 | `R13.bore_wall` | Thinnest material round any bore, to the outline or a lightening hole, measured in the section, − 1.2 mm. Only if the part has a bore. |
 
 The R9 formulas and the constants come from aerial-assembly `rules.py` @ a649663. A family's `extra_rules` may add margins but not redefine these.
@@ -145,12 +145,12 @@ These formulas come from the same `rules.py`. aerial-assembly used the first bor
    - `part_for` returns a listed part.
 6. **footprint (R2, strict, #220):** every collision and soft piece of a seated brick, course 0 and course 1, both directions, stays inside its `span_voxels` cells along x (`[i0·U, (i0 + span)·U]`) and inside |y| ≤ D/2, within 0.5 mm. In z it may reach into the course below. Wings and anything else that reaches across count in D: declare D to cover them (allround's D is its body plus both wings, 56 mm).
 7. **rules:** every margin is finite and its key names a requirement that exists.
-8. **pickup (R10 grippable):** while R10 is active there's at least one grip feature (R10 is deferred since 2026-11-29, so none is needed). Each feature has a kind, a finite position and a size above zero. None breaks out of the brick:
+8. **pickup (R10 grippable):** there's at least one grip feature (#240; it was not needed while R10 was deferred, #220). Each feature has a kind, a finite position and a size above zero. None breaks out of the brick:
    - a bore lies inside the section's outline and doesn't break into a hole. The wall thickness round it is the `R13.bore_wall` margin, not a pass/fail check;
    - a feature with an outline lies inside the section's outline;
    - a feature with only a position and a size lies inside the brick's extent in X and Z.
 
-   Nothing here checks a gripper. The magnet target's size and position are reported against `engine/gripper_spec.py` (R10, deferred).
+   Nothing here checks a gripper. The magnet target's size and position are reported against `engine/gripper_spec.py` (R10's details, a suggestion, #240).
 
 Each violation says which check failed, where (for example `defaults, part A`) and what to fix.
 
