@@ -122,13 +122,17 @@ def check(root, module, samples=2, reference=None, share=None):
     return out
 
 
+ADVISORY = frozenset({"R10.within_payload"})  # a suggestion (#240): reported, never broken
+
+
 def broken_margins(margins):
     """The negative (or missing) margins of active requirements, sorted. A deferred requirement's
-    margins (R10 since 2026-11-29) are reported but not broken."""
+    margins, and the ``ADVISORY`` ones (R10's payload, #240), are reported but not broken."""
     from brixzle.requirements import deferred_ids
 
     off = deferred_ids()
-    return sorted(k for k, v in margins.items() if (v is None or v < 0) and k.split(".", 1)[0] not in off)
+    return sorted(k for k, v in margins.items()
+                  if (v is None or v < 0) and k.split(".", 1)[0] not in off and k not in ADVISORY)
 
 
 def ring_report(fam):

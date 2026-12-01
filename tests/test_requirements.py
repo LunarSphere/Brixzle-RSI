@@ -106,9 +106,9 @@ def test_check_kinds_are_the_four_agreed_kinds():
 def test_r10_is_grippable_by_a_magnet_target():
     r10 = {r.id: r for r in load_requirements()}["R10"]
     assert r10.name == "Grippable" and r10.checks == ("rule",)
-    assert "magnet target" in r10.text
-    # The maintainer's wording (2026-11-11): the limit is on the brick and the gripper together.
-    assert "The combined mass of the brick and the gripper must not be more than 35 g" in r10.text
+    assert "magnet target" in r10.text and "at least one grip feature" in r10.text
+    # The payload is on the brick and the gripper together (2026-11-11), a suggestion since #240.
+    assert "the brick and the gripper together within the drone's 35 g payload" in r10.text
 
 
 # --- Deferred requirements (issue #46) ---
@@ -123,7 +123,7 @@ def md_deferred_ids():
 
 def test_the_strategies_and_pickup_are_deferred_and_every_other_requirement_is_active():
     status = {r.id: r.status for r in load_requirements()}
-    deferred = {"R5", "R7", "R8", "R10", "R12"}  # #206; R10, the gripper, since 2026-11-29 (#220)
+    deferred = {"R5", "R7", "R8", "R12"}  # #206; R10 deferred 2026-11-29 (#220), active again with #240
     assert {k for k, v in status.items() if v == "deferred"} == deferred
     assert {v for k, v in status.items() if k not in deferred} == {"active"}
 

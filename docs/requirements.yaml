@@ -65,9 +65,8 @@ requirements:
 
   - id: R10
     name: Grippable
-    text: "Each brick carries a magnet target on its top face, near its centre of mass, for a passive magnet gripper that the drone releases by yawing. The combined mass of the brick and the gripper must not be more than 35 g, the drone's payload limit."
+    text: "Each brick offers at least one grip feature a passive gripper could hold (a magnet target, slot, lip, bore or opening). Suggested, not required (#240): a magnet target on the top face near the centre of mass, for a passive magnet the drone releases by yawing, and the brick and the gripper together within the drone's 35 g payload."
     checks: [rule]
-    status: deferred
 
   - id: R11
     name: Coarse placement

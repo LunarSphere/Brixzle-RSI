@@ -60,7 +60,7 @@ def measure_radius(spec, out_dir, grid_settings=None, workers=None, until="grid"
     four quarters since #222; in stages since #221), cheapest first, up to ``until``:
 
     1. ``check``: the family contract and rule margins (``check_family``), and the gripper interface
-       (``engine/gripper_spec.target_check``), reported but not enforced while R10 is deferred;
+       (``engine/gripper_spec.target_check``), reported, not enforced: a suggestion (#240);
     2. ``gate``: the MVP build with ideal placement, a stack of 3 and an overhang of at least 3;
     3. ``screen``: the quarter screen (``engine/quick_check.quarter_screen``), all 40 random drops in
        the 16 mm disc on the stack and overhangs 1-3, with no early stop (#221); fewer than 32
@@ -83,7 +83,6 @@ def measure_radius(spec, out_dir, grid_settings=None, workers=None, until="grid"
     from brixzle.engine import quick_check as QC
     from brixzle.engine import radius as RA
     from brixzle.engine import structure_gate as SG
-    from brixzle.requirements import deferred_ids
     from brixzle.tools import core as TC
 
     if until not in STAGES:
@@ -127,8 +126,8 @@ def measure_radius(spec, out_dir, grid_settings=None, workers=None, until="grid"
     violations = []
     if measured["check_family"].get("ok") is not True:
         violations.append("check_family")
-    if "R10" not in deferred_ids() and (measured["check_family"].get("gripper") or {}).get("violations"):
-        violations.append("gripper_interface")  # R10 deferred since 2026-11-29: reported in check.json only
+    # The magnet target's details are a suggestion (#240): reported in check.json, never a violation.
+    # R10's hard part, at least one grip feature, is in check_family's contract and margins.
     reached = "check"
     if "check_family" not in violations and want >= STAGES.index("gate"):
         fam = TC.load(spec)

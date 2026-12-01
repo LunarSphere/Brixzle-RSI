@@ -31,7 +31,7 @@ Four roles, each with its own instructions in `.claude/agents/rsi-<role>.md`, an
 2. **Designer** writes the brick family as a Python package, checks it, screens it with the repo's tools (at most 2 workers; never a full grid) and claims only numbers it measured. A refusal comes back with its reason, and the designer writes down what it deduces from it.
 3. **Check:** the candidate changed only what the brief allowed.
 4. **Verify** measures the candidate itself (`director/verify.measure_radius`), cheapest first:
-   - the family contract and the rule margins: the brick at most 40 g, its solid inside its two cells (strict R2) and U/2 and D/2 at least 16 mm (D10, #220). The magnet target is reported only: the gripper (R10) is deferred until a brick works;
+   - the family contract and the rule margins: the brick at most 40 g, its solid inside its two cells (strict R2) and U/2 and D/2 at least 16 mm (D10, #220). at least one grip feature (R10, #240), with the magnet target and the payload reported only, as suggestions;
    - the MVP gate: a stack of 3 and an overhang of at least 3 with ideal placement and a free drop;
    - the **screen**: all 40 random free drops over the drop zone (x and y within 16 mm, 5 to 40 mm high, up to 5° of tilt and yaw), 10 on each of the four placements; at least 32 seated passes, and its Z ranks the candidates;
    - the **grid score**, for a design that passed the screen, the round's winner and every revision: per placement and per release (the nominal one and the drop zone's worst corner, #239), free drops on an X–Y grid out to 40 mm, refined where the outcome changes, and **Z** from the cells within 16 mm;
