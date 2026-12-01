@@ -1,6 +1,6 @@
 # The first error-radius campaign (#206)
 
-How to start the first campaign of the error-radius goal from scratch, on Codex roles, from a clean worktree.
+How to start a campaign of the error-radius goal, on Codex roles, from a clean worktree.
 All results it produces are simulated, uncalibrated contact.
 
 ## Setup (once)

@@ -591,3 +591,7 @@ The maintainer, 2026-11-30: "the goal is to drop". The drone flies toward a drop
 ## R10: grippable required, the gripper's details suggested (issue #240)
 
 The maintainer, 2026-11-30: the brick does need to be grippable, but the details may be better as a suggestion. R10 is active again, deferred since #220. At least one grip feature is hard (the contract and `R10.grippable`). The magnet target (`gripper_spec.target_check`) and the 35 g payload (`R10.within_payload`, in `check_family.ADVISORY`) are reported and never broken, so a 40 g brick (R9) is not refused on payload. Verify no longer adds a `gripper_interface` violation.
+
+## New designs may build on the twin-hook joint (issue #245)
+
+The maintainer, 2026-11-30: the twinhook designs failed as a whole, but the twin-hook joint was a good design. Under the drop-zone score it stacks well (stack Z 0.98 for allround, 0.71 for twinhook4), and its reaching brick is what fails (overhangs −0.1 to −0.73; `runs/dz239-*`, simulated, uncalibrated contact). The designer, director and goal text no longer push new designs away from the line: a design may keep the joint (`families/twinhook/base.py`) and fix the reach, and the director decides how many briefs use it. Resubmitting twinhook4, gentle or allround unchanged is not allowed, and library entries are still never a parent.
