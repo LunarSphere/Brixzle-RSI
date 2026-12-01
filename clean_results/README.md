@@ -65,3 +65,75 @@ Each step changed one thing, based on the last evaluation's evidence:
 From twinhook4 the line branches into feather, reach, gentle, wide and allround (rows 18–22), each pushing one quantity.
 
 **Which one was printed.** The Nov 16 write-up and the prompts after it say twinhook3 was printed. The printed brick has its tooth slots open through the front view, which matches the first twinhook (`14-twinhook`), not twinhook2 or twinhook3, whose slots are closed outside a centre band.
+
+## The drop-zone campaign (`runs/rsi/radius-scratch-5`, 30 Nov – 1 Dec)
+
+From row 23 on, each folder is the **champion of one round** of the round loop (#221), scored under the drop-zone goal (#239). Rows 23 onward use a different score from rows 01–22, so the two can't be compared:
+
+- **The drop zone:** the drone aims at a drop zone's centre and drops the brick freely. The release can be off by up to 40 mm in x and y, between 5 and 40 mm above the seat, tilted up to 5° and yawed up to 5°.
+- **Z** is (seated − jammed) / drops within 16 mm of the aim. It is averaged over four placements: the stack and overhangs 1, 2 and 3.
+- **The grid** measures that at two releases: nominal (11.2 mm up, level) and the worst corner (40 mm up, 5° tilt that drops the reaching end, 5° yaw). The headline Z is the mean of the two.
+
+There is no mean / p95 / max box any more, so rows 23 onward are not comparable with rows 01–22.
+
+All numbers are **simulated, uncalibrated contact**. Each one is read from the run's `round-NN/report.md` or the champion's `iter-NN/measured/grid/grid.json`.
+
+**Who ran it.** The run used the Codex driver:
+
+| Role | Model | Effort |
+|---|---|---|
+| Director | `gpt-6.2-astra` | high |
+| Designer | `gpt-6.2-astra` | high |
+| Critic | `gpt-6.2-astra` | medium |
+| Verifier | `gpt-6.2-sol` | medium |
+
+Source: `timeline.jsonl`.
+
+The rounds ran with no seeds and no parent. In each round, 5 candidates were screened, the best was gridded, and it got 3 one-change revisions. The best of the winner and its revisions became the champion. The run stopped after 3 rounds; it had also reached 12 designs that passed the screen.
+
+**Folder contents.** Each folder holds:
+
+- `<family>-figure.png`: the module's front view beside the overhang maps. The top row is the nominal release and the bottom row the worst corner. The columns are the stack and overhangs 1–3, and the black ring is the 16 mm disc that Z counts.
+- `<family>-module.png`: the front, side and top views.
+- Five drop videos, numbered on the maps.
+- The STL.
+
+`scripts/champion_figure.py` makes all of them from the run.
+
+**Drop videos.** The five drops are picked inside the 16 mm disc, with seed 0:
+
+1. The stack, at nominal.
+2. Overhang 1, at the corner.
+3. Overhang 2, at the corner.
+4. Overhang 3, at the corner.
+5. A jam, where the maps have one.
+
+Each pick was dropped again with recording on, and every rerun gave the map's outcome.
+
+| # | Folder | Round | Design | Mass | Z (nominal / corner) | Overhang 1 / 2 / 3, mean of both releases | What it does, and how it ended |
+|---|---|---|---|---|---|---|---|
+| 23 | `23-creasebed_flare` | 1 | creasebed_flare (iter-06, a revision of creasebed, iter-04) | 36.6 g | +0.922 (+0.966 / +0.878) | 0.83 / 0.91 / 0.95 | Its parent creasebed (iter-04) was the first design to pass the drop-zone screen (37 of 40); the flare passed with 38. The heel is one folded V crease that slides the brick toward register from either direction. A blade under the nose drops into a socket on the brick below, so a pitching reach is pushed back level. The revision flared the socket's entry. Overhang 1 is its weak spot: at the corner (0.74) the reaching brick can come to rest tilted 27–30°, with the blade on the socket edge (video 5). |
+| 24 | `24-gradeheel_web` | 2 | gradeheel_web (iter-14, a revision of gradeheel, iter-09) | 38.9 g | **+0.993** (+1.000 / +0.987) | 0.98 / 1.00 / 1.00 | The best of the run. Gradeheel was a new design in round 2 (Z +0.966); its corner score matched its nominal one. The revision thickened the web inside the heel, moving mass aft so gravity levels a tilted reach. It seats every nominal drop in the disc and 40 of 40 on the screen. Its remaining jam is overhang 1 at the corner, at 0.955 (video 5). |
+
+**Round 3 kept the round 2 champion.** It screened 4 new designs:
+
+| Design | Screen (seated of 40) | Z |
+|---|---|---|
+| rollheel | 39 | +0.978 |
+| diapivot | 39 | +0.927 |
+| turnwell | 23 (failed) | – |
+| crossfall | 31 (failed) | – |
+
+None beat gradeheel_web, so it was revised three more times. The best revision, gradeheel_clip (iter-22), scored +0.997 (+1.000 / +0.994). That is inside the ranking's tie margin (Z_TIE 0.02, `src/brixzle/director/archive.py`), so gradeheel_web stayed champion and round 3 has no folder of its own.
+
+**Twin-hook joint.** Only arcbite (round 1) built on the twin-hook joint, which #245 allowed, and it failed the screen (7 of 40). Both champions are new mechanisms.
+
+**Wall-clock:**
+
+| Round | Time |
+|---|---|
+| Round 1 | 77 min (4622 s) |
+| Round 2 | 93 min (5566 s) |
+| Round 3 | 112 min (6704 s) |
+
+Round 3 is longer because its 4 designers took 28 min against about 14 min in the other rounds, and its screens took 18 min against 8 and 11.
