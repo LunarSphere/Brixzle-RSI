@@ -156,7 +156,8 @@ About 2.5 hours of work in two sittings on 2026-12-03 (01:04â€“01:22 and 14:05â€
 ## Rebuild
 
 ```sh
-uv run pytest clean_results/gripper-allround -q                       # 15 tests, about 2.5 min
+uv run pytest clean_results/gripper-allround -q                       # 17 tests, about 3 min
 uv run python clean_results/gripper-allround/figures.py               # parts, board template, figures
+uv run python clean_results/gripper-allround/make_3mf.py              # the Bambu Studio project and stls/
 uv run python clean_results/gripper-allround/evaluate.py final --seed 3000 --n 24 --sets pickup,pickup_hard,place16,free16,place40,free40,mu0.2,mu0.5,no_altitude_check,altitude+1mm,altitude-1mm,carry
 ```

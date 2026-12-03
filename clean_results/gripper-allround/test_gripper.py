@@ -139,3 +139,23 @@ def test_it_picks_up_carries_and_places_in_the_sim():
     assert r["outcome"] == "seated" and r["away_mm"] > 100
     assert s.carry(.5, 0.)["ok"] and s.carry(1.5, 0.)["ok"]
     assert not s.carry(1., .6, 90.)["ok"]                        # a known limit: a hard sideways pull opens the arms
+
+
+# --- the printed base ---------------------------------------------------------------------------
+
+def test_the_printed_base_has_a_pocket_for_every_station_part_and_fits_the_bed():
+    solid = S.base_plate(P, SP); b = solid.BoundingBox()
+    assert len(solid.Solids()) == 1 and D.to_mesh(solid).is_watertight
+    assert max(b.xlen, b.ylen) <= 250
+    z0 = S.nest(SP)[1]; mesh = D.to_mesh(solid)
+    for name, q in S.footprints(P, SP):                            # every part stands on the pocket's floor, at its own height
+        pts = [[x, y, z0 + 50] for x, y in (q.centroid.coords[0], *q.buffer(-.5).exterior.coords)]
+        hit = mesh.ray.intersects_location(pts, [[0, 0, -1]]*len(pts), multiple_hits=False)[0]
+        assert len(hit) == len(pts) and np.allclose(hit[:, 2], z0, atol=1e-3), name
+
+
+def test_printed_station_parts_stand_inside_their_pockets():
+    parts = S.printed_parts(P, SP); foot = dict(S.footprints(P, SP))
+    for name in ("nest", "see-saw-stand"):
+        b, q = parts[name][0].BoundingBox(), foot[name].bounds
+        assert b.xmin >= q[0] - .01 and b.xmax <= q[2] + .01 and b.ymin >= q[1] - .01 and b.ymax <= q[3] + .01, name

@@ -14,17 +14,24 @@ Print the gripper first and test it by hand. Print the station only if steps 1 t
 
 ## Print (PLA, 0.4 mm nozzle)
 
-| File | Count | How |
-|---|---|---|
-| `gripper/arm-x4.stl` | 4 | Flat. 0.15 mm layers, 100% infill. Two go in flipped over |
-| `gripper/hub-x2.stl` | 2 | Flat, 100% infill |
-| `gripper/spine-x1.stl` | 1 | Flat, 100% infill |
-| `gripper/plate-x1.stl` | 1 | Bosses up, 100% infill |
-| `station/rib-x8.stl` | 8 | Flat. 214.5 mm long: lay it diagonally on a small bed |
-| `station/nest-x1.stl`, `station/see-saw-stand-x1.stl` | 1 each | Upright, 15% infill |
-| `station/see-saw-x2.stl` | 2 | On its side, 100% infill |
+Open `gripper-and-base.3mf` in Bambu Studio. It is set up for a Bambu Lab X2D with Bambu PLA Basic, 0.16 mm layers, on a textured PEI plate; change the plate type if yours differs. Infill is set per part. No supports are needed.
 
-These settings are my suggestions, not tested ones. No part should need supports, except perhaps small ones under the see-saw stand's ledge.
+| Plate | Parts | Slicer estimate |
+|---|---|---|
+| 1 Gripper | 4 arms, 2 hubs, spine, mount plate (solid) | 0.6 h, 7.4 g |
+| 2 Base plate | 1 | 2.2 h, 57 g |
+| 3 Ribs | 4 | 2.3 h, 51 g |
+| 4 Ribs and the rest | 4 ribs, nest, see-saw stand, 2 see-saws (solid) | 5.9 h, 120 g |
+
+**Print plate 1 first** and do tests 1 to 4 before the other three. The estimates are from Bambu Studio 2.8.2; nothing has been printed yet.
+
+The same parts are in `stls/gripper/` and `stls/base/`, lying as they should be printed; `-x4` in a name means print four. The ribs are 214.5 mm long. The STEP files are in `gripper/` and `station/`.
+
+## Assemble the base
+
+1. Glue the eight ribs, the nest and the see-saw stand into the base plate's pockets. Each rib's slope and ledge face inward.
+2. Cut a 53 mm piece of the 2 mm carbon rod for the see-saws' pivot. Push it through the stand and both see-saws. They must swing freely.
+3. Press one M4 nut into each of the two holes in each see-saw, at the end away from the nest.
 
 ## Assemble the gripper
 
@@ -44,7 +51,7 @@ These settings are my suggestions, not tested ones. No part should need supports
 | 2 | Hold the empty gripper level, push the arms shut and let go, 20 times | Both pairs swing fully open within about half a second, every time | Ream the arm holes, or add a second nut to each tail (2.9 g more) |
 | 3 | Hook it under a printed allround by hand and lift. Tilt it 20° each way and bounce it gently | Never lets go | Look for fingers not under the wing. Note the angle and direction |
 | 4 | By hand, set the brick on a seated course, lower the gripper 5 mm and lift away, 20 times on the stack and 20 on an overhang | Arms open and the brick stays seated in at least 19 of 20 each | Note which finger catches. Try lowering further: the course below leaves about 5 mm of room |
-| 5 | Glue the station onto a flat board using `station/board-template.svg` at 100% scale (205 × 189 mm). Add one M4 nut to each hole in the see-saws | Each see-saw pushes up 2 to 3.5 g at its free end on a scale (2.5 g by design) | Move or add nuts. Too weak and the arms stay open; too strong and the drone can't settle |
+| 5 | Assemble the base (above) and stand it on a flat table | Each see-saw pushes up 2 to 3.5 g at its free end on a scale (2.5 g by design) | Move or add nuts. Too weak and the arms stay open; too strong and the drone can't settle |
 | 6 | Motors off: drop the drone into the station by hand from up to 30 mm off and lift it straight out, 20 times | Picks the brick up at least 18 times | Sand the fingers and the wing edges smooth: rough surfaces were the sim's one weak case |
 | 7 | **Human pilot.** Hover with a dummy mass first: 12 g, then 25, then 37 g, hung as low as the brick's centre (about 70 mm below the motors) | Hovers for 30 s, no growing wobble, thrust below 85% | Retune the attitude gains. If thrust is the limit, stop here: the gripper can't fix it |
 | 8 | **Human pilot.** Hover with the real brick, then land it on a seated stack | Brick released and seated, drone flies away | Compare with the sequence in REPORT.md |

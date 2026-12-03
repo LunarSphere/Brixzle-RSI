@@ -167,9 +167,23 @@ def footprints(p, s):
     return out + [("see-saw-stand", box(v - 10, -y, v + 18, y))]
 
 
+def base_plate(p, s, floor=2.0, pocket=2.0, play=.2):
+    """The printed base: a frame with a shallow pocket for every part (glue them in). The pockets' floors are at the
+    parts' own feet, so the station's heights stay as designed."""
+    z0 = nest(s)[1]; foot = [q for _, q in footprints(p, s)]
+    x0, y0, x1, y1 = unary_union(foot).bounds
+    frame = box(x0, y0, x1, y1).buffer(3).difference(box(x0, y0, x1, y1).buffer(-14))
+    plan = unary_union([frame, box(x0, -14, x1, 14), *(q.buffer(5) for q in foot)]).buffer(2).buffer(-2)
+    out = cq.Workplane(obj=D._extrude(Polygon(plan.exterior, [h for h in plan.interiors if Polygon(h).area > 200]), floor + pocket))
+    out = out.translate((0, 0, z0 - floor + (floor + pocket)/2))
+    for q in foot:
+        a, b, c, d = q.buffer(play, join_style=2).bounds; out = out.cut(_box(a, b, z0, c, d, z0 + pocket + 1))
+    return out.val()
+
+
 def export(p, s, out):
     from pathlib import Path
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    for name, (solid, k) in printed_parts(p, s).items():
+    for name, (solid, k) in {**printed_parts(p, s), "base-plate": (base_plate(p, s), 1)}.items():
         for ext in ("stl", "step"):
             cq.exporters.export(cq.Workplane(obj=solid), str(out/f"{name}-x{k}.{ext}"), **({"tolerance": .05} if ext == "stl" else {}))

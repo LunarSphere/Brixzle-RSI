@@ -33,9 +33,12 @@ rm -f ~/.claude/projects/-Users-kevius-Repos-Brixzle-RSI/9c8f9e9d-d5f9-4718-844c
 | `sim.py` | MuJoCo pickup, carrying and placement |
 | `evaluate.py` | Seeded evaluation, writes to `runs/` |
 | `figures.py` | Writes the parts, the board template and the figures |
-| `test_gripper.py` | 15 tests |
+| `test_gripper.py` | 17 tests |
+| `gripper-and-base.3mf` | Bambu Studio project, four plates |
+| `stls/gripper/`, `stls/base/` | 4 and 5 parts, lying as printed |
+| `make_3mf.py`, `bambu-x2d-settings.json` | Writes the two above; the X2D profile exported by Bambu Studio |
 | `gripper/` | 4 parts, STL and STEP |
-| `station/` | 4 parts, STL and STEP, and `board-template.svg` |
+| `station/` | 5 parts, STL and STEP, and `board-template.svg` (only needed without the printed base) |
 | `assembly.png`, `mechanism.png`, `sequence.png` | Figures |
 | `results/final-seed3000.json` | Copy of the final evaluation |
 | `ref/` | Crazyflie meshes copied from aerial-assembly @ fc4f724, with `SOURCE.md` |
