@@ -69,10 +69,10 @@ def sequence():
     for g in range(s.m.ngeom):                            # the station is drawn from its collision pieces
         if s.m.geom(g).name.startswith("static_"): s.m.geom_rgba[g] = .62, .64, .68, 1
         if s.m.geom(g).name.startswith("lever"): s.m.geom_group[g] = 2; s.m.geom_rgba[g] = .25, .65, .35, 1
-    r = mujoco.Renderer(s.m, 800, 900); look = np.array([65., 0, 75])*1e-3
+    r = mujoco.Renderer(s.m, 800, 900); look = np.array([65., 0, 105])*1e-3
     s.m.vis.headlight.ambient[:] = .4
-    for a, i, t in zip(ax[0], (land[2], land[len(land)//2], rest[-1], up[6], up[-8]), ("arrives 23 mm and 4° off", "the ribs centre it", "stands on the ledges, arms shut", "takes the weight", "away")):
-        s.d.qpos[:] = fr[i][1]; mujoco.mj_forward(s.m, s.d); a.imshow(shot(s, r, camera(look + [0, 0, .035], -25, -14, .62))); a.set_title("Pickup: " + t, fontsize=11); a.axis("off")
+    for a, i, t in zip(ax[0], (land[2], land[len(land)//2], rest[-1], up[12], up[-1]), ("arrives 23 mm and 4° off", "the ribs centre it", "stands on the ledges, arms shut", "lifts it out", "away")):
+        s.d.qpos[:] = fr[i][1]; mujoco.mj_forward(s.m, s.d); a.imshow(shot(s, r, camera(look + [0, 0, .035], -25, -14, .66))); a.set_title("Pickup: " + t, fontsize=11); a.axis("off")
     s = M.Sim(where="overhang2", looks=True); fr = []; res = s.place(9., -8., 3., frames=fr); assert res["outcome"] == "seated", res
     ph = [p for p, _ in fr]; first = lambda n: ph.index(n); last = lambda n: len(ph) - 1 - ph[::-1].index(n)
     r = mujoco.Renderer(s.m, 800, 900); tp = np.array(M.F.seat_pose(M.B0, s.target)[0])*1e-3; s.m.vis.headlight.ambient[:] = .4

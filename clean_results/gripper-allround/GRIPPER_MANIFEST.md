@@ -3,49 +3,62 @@
 Everything this attempt created or changed, so it can be scrapped completely.
 
 - Issue: https://github.com/LunarSphere/Brixzle-RSI/issues/249
-- Branch: `249-passive-gripper`, from `origin/main` @ 2d9a8d6
+- Branch: `249-passive-gripper`, from `origin/main` @ 2d9a8d6 (pushed, with a draft PR)
 - Worktree: `/Users/kevius/Repos/Brixzle-RSI-249`
 
 ## Scrap commands
 
 ```sh
 cd /Users/kevius/Repos/Brixzle-RSI
-git worktree remove --force ../Brixzle-RSI-249
+gh pr close 249-passive-gripper                      # the draft PR
+git worktree remove --force ../Brixzle-RSI-249       # also deletes its .venv and runs/
 git branch -D 249-passive-gripper
-git push origin --delete 249-passive-gripper   # only if it was pushed
+git push origin --delete 249-passive-gripper
 gh issue close 249 --reason "not planned"
-# plus every git-ignored output listed below (rm -rf)
+rm -rf /tmp/dl-249 /tmp/sec249.py /tmp/probe249.py /tmp/goal.txt
+rm -rf /private/tmp/claude-501/s/517708728953/scratchpad
+rm -f ~/.claude/projects/-Users-kevius-Repos-Brixzle-RSI/9c8f9e9d-d5f9-4718-844c-853d5a449b60/tool-results/webfetch-1796278047465-m7kiks.pdf
+rm -f ~/.claude/projects/-Users-kevius-Repos-Brixzle-RSI/9c8f9e9d-d5f9-4718-844c-853d5a449b60/tool-results/webfetch-1796278064912-kk8xi1.pdf
 ```
 
-## Log
+`main` was never changed, so there is nothing to revert.
 
-| Step | What | Path | Tracked? |
-|---|---|---|---|
-| 1 | Filed issue #249 | GitHub | n/a |
-| 2 | Created worktree and branch | `../Brixzle-RSI-249`, `249-passive-gripper` | n/a |
-| 3 | This manifest | `clean_results/gripper-allround/GRIPPER_MANIFEST.md` | yes |
+## Tracked files, all in `clean_results/gripper-allround/`
 
-## Files edited outside `clean_results/gripper-allround/`
+| Path | What |
+|---|---|
+| `REPORT.md`, `BENCH_PLAN.md`, `GRIPPER_MANIFEST.md` | The report, the bench plan and this file |
+| `design.py` | The gripper: parameters, CAD, masses, checks |
+| `station.py` | The pickup station: parameters, CAD, checks |
+| `sim.py` | MuJoCo pickup, carrying and placement |
+| `evaluate.py` | Seeded evaluation, writes to `runs/` |
+| `figures.py` | Writes the parts, the board template and the figures |
+| `test_gripper.py` | 15 tests |
+| `gripper/` | 4 parts, STL and STEP |
+| `station/` | 4 parts, STL and STEP, and `board-template.svg` |
+| `assembly.png`, `mechanism.png`, `sequence.png` | Figures |
+| `results/final-seed3000.json` | Copy of the final evaluation |
+| `ref/` | Crazyflie meshes copied from aerial-assembly @ fc4f724, with `SOURCE.md` |
 
-None yet.
+## Files edited outside that directory
+
+None.
 
 ## Git-ignored outputs
 
-All inside the worktree, so `git worktree remove --force` deletes them:
+In the worktree, deleted with it: `.venv/`, `__pycache__/`, `.pytest_cache/`, and in `runs/`:
 
-- `.venv/` (made by `uv run`)
-- `runs/gripper-20261203-1/allround_sections.png` (sections of the tracked STL)
+- `gripper-20261203-1/`: section and debug pictures
+- `gripper-<UTC>-v1` to `-v8b`, `-w0`, `-w1`: tuning runs. **Pickup scores before `w0` used a test that was too lenient.**
+- `gripper-<UTC>-final`: four folders. Only `gripper-20261203T210938Z-final` is complete and cited; I stopped the earlier ones after design changes.
 
-Outside the worktree (scratch; `rm -rf` them):
-
-- `/tmp/dl-249/`, `/tmp/sec249.py`, `/tmp/probe249.py`, `/tmp/goal.txt`
-- `~/.claude/projects/-Users-kevius-Repos-Brixzle-RSI/*/tool-results/webfetch-17962780*.pdf` (two datasheet copies saved by the fetch tool)
+Outside the worktree (see the scrap commands): scratch scripts and logs in the session's scratchpad and `/tmp`, and two copies of the datasheet saved by the fetch tool.
 
 ## Dependencies installed
 
-Nothing new: `uv run` installed the repo's locked packages into the worktree's `.venv`.
+Nothing new: `uv run` put the repo's locked packages into the worktree's `.venv`.
 
 ## External downloads
 
-- `/tmp/dl-249/template.kicad_pcb` from github.com/bitcraze/crazyflie2-exp-template-electronics (deck header: 2 rows 22.0 mm apart, 10 pins, 2 mm pitch)
-- Crazyflie 2.1 Brushless datasheet Rev 3 (PDF, twice, by the fetch tool)
+- `/tmp/dl-249/template.kicad_pcb` from github.com/bitcraze/crazyflie2-exp-template-electronics
+- Crazyflie 2.1 Brushless datasheet Rev 3 (PDF, twice)
