@@ -52,7 +52,8 @@ class Flight:
 
 
 class Sim:
-    def __init__(self, p=D.Params(), where="stack", friction=.35, drone=Drone(), station=None, dt=1e-3):
+    def __init__(self, p=D.Params(), where="stack", friction=.35, drone=Drone(), station=None, dt=1e-3, looks=False):
+        self.looks = looks                                # add the CAD and Crazyflie meshes for pictures
         self.p, self.drone, self.where, self.cfg = p, drone, where, T.TrialConfig()
         self.xc = D.offset_x(p); self.props = D.body_props(p)
         ph = T.Physics(timestep=dt, friction=friction, contact_timeconst=.004, iterations=50)
@@ -93,6 +94,10 @@ class Sim:
         for i, (sx, sy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
             ET.SubElement(d, "geom", name=f"ring{i}", type="cylinder", size=n([.0344, .0038]), pos=n([sx*.0354, sy*.0354, .0117]), mass="0", group="3", rgba=".1 .1 .1 .4")
             ET.SubElement(d, "geom", name=f"foot{i}", type="capsule", size=n([.0012]), fromto=n([sx*.0354, sy*.0354, -.01414, sx*.0354, sy*.0354, 0]), mass="0", group="3", rgba=".1 .1 .1 1")
+        for i, (ax, side, mid) in enumerate((a, k, j) for a in (0, 1) for k in (1, -1) for j in (1, -1)):
+            at = lambda r, z: np.array([side*r, mid*S.MOTOR_XY, z] if ax == 0 else [mid*S.MOTOR_XY, side*r, z])*MM
+            for k, (u, v) in enumerate(zip(S.STRUT, S.STRUT[1:])):
+                ET.SubElement(d, "geom", name=f"strut{i}_{k}", type="capsule", size=n([.001]), fromto=n([*at(*u), *at(*v)]), mass="0", group="3", rgba=".1 .1 .1 1")
         ext = lambda poly, x, t: np.array([(x + k*t/2 - self.xc, y, z + p.pin_z) for y, z in poly.exterior.coords[:-1] for k in (1, -1)])
         for i, x in enumerate(st["hub"]):
             hull(d, f"hub{i}", ext(D.hub_profile(p).convex_hull, x, p.arm_t), ".9 .6 .2 1")
@@ -111,9 +116,22 @@ class Sim:
                     hull(b, f"{side}{i}_{k}", pts, ".85 .25 .25 1")
             end = (p.stub_x - self.xc)*MM; y, z = -s*p.push_y*MM, p.push_z*MM
             ET.SubElement(b, "geom", name=f"stub{side}", type="capsule", size=n([.001]), fromto=n([end - .014, y, z, end - .001, y, z]), mass="0", group="3", rgba=".2 .2 .2 1")
+        if self.looks:
+            import trimesh
+            def see(el, name, mesh, rgba, shift=(0, 0, 0)):
+                _mesh(asset, f"see_{name}", mesh.vertices + shift, mesh.faces)
+                ET.SubElement(el, "geom", type="mesh", mesh=f"see_{name}", rgba=rgba, mass="0", group="2", contype="0", conaffinity="0")
+            for k, c in (("frame", ".2 .22 .26 1"), ("guards", ".12 .12 .13 1"), ("props", ".55 .85 .2 1")):
+                q = trimesh.load(D.REF/f"cf21B_{k}.stl"); q.apply_scale(1000 if q.extents.max() < 1 else 1); see(d, k, q, c)
+            rods = {"pin": ".1 .1 .1 1", "tie": ".1 .1 .1 1", "stub": ".1 .1 .1 1", "nut": ".75 .76 .78 1"}
+            for body, items in D.assembly(p, 0.).items():
+                el = d if body == "frame" else next(b for b in d.findall("body") if b.get("name") == body)
+                for k, q, _ in items:
+                    col = rods.get(k.rstrip("01"), ".96 .62 .16 1" if body == "frame" else ".86 .22 .2 1")
+                    see(el, f"{body}_{k}", D.to_mesh(q), col, (0, 0, 0) if body == "frame" else (0, 0, -p.pin_z))
         if self.where == "station":
             s = self.st; f, v, w = s.lever_x; lv = S.lever(s); L = (w + 8 - f)/2
-            for side, y in (("P", -p.push_y), ("M", p.push_y)):
+            for side, y in (("P", -s.lever_y), ("M", s.lever_y)):
                 b = ET.SubElement(world, "body", name=f"lever{side}", pos=n([(v + B0.U)*MM, y*MM, (s.lever_top - 1.5)*MM]))
                 J = lv["J_g_mm2"]*1e-9; ET.SubElement(b, "inertial", mass=str(lv["mass_g"]*1e-3), pos=n([lv["com_mm"]*MM, 0, 0]), diaginertia=n([J/5, J, J]))
                 ET.SubElement(b, "joint", name=f"lever{side}", type="hinge", axis="0 1 0", range=n([-.5, 0]), limited="true", damping="2e-6", frictionloss="5e-6")
@@ -211,13 +229,13 @@ class Sim:
         fl = self.info["floor"]
         return any(fl in (c.geom1, c.geom2) and self.brick in (self.m.geom_bodyid[c.geom1], self.m.geom_bodyid[c.geom2]) for c in self.d.contact[:self.d.ncon])
 
-    def pickup(self, dx=0., dy=0., yaw=0., climb=.15, brick_off=(0., 0.), frames=None, t_max=15.):
+    def pickup(self, dx=0., dy=0., yaw=0., climb=.15, brick_off=(0., 0.), frames=None, t_max=25.):
         """Land on the station (dx, dy, yaw off), then climb. Succeeds if the brick hangs where it should at the end."""
         m, d = self.m, self.d; mujoco.mj_resetData(m, d); pos, quat = F.seat_pose(B0, self.target); pos = np.asarray(pos, float)
         activate(m, d, self.info, self.j, pos + [brick_off[0], brick_off[1], .2 + 2*np.abs(brick_off).max()], quat)
         land = pos + self.to_drone(self.st.down); rz = R.from_euler("z", yaw, degrees=True)
         self.set_drone(land + [dx, dy, 35. + (self.st.capture + 5)*math.tan(math.radians(self.st.slope))], rz, self.p.open_deg); o = d.qpos[self.q:self.q+3].copy(); tgt = o.copy()
-        dt = m.opt.timestep; phase, t0, still, n = "land", 0., 0., 0; yr = math.radians(yaw); out = {}
+        dt = m.opt.timestep; phase, t0, still, n, empty = "land", 0., 0., 0, 0; yr = math.radians(yaw); out = {}
         for i in range(int(t_max/dt)):
             t = i*dt; vel = np.zeros(3)
             if phase == "land":
@@ -229,9 +247,10 @@ class Sim:
                 mass = self.mg; vel[2] = .12; tgt[2] += .12*dt
                 if t - t0 > .4:
                     phase, t0 = "land", t
-            elif phase == "rest":                         # motors off: it stands on its feet
+            elif phase == "rest":                         # motors off: it stands on the ledges
                 mass = 0.; tgt = d.qpos[self.q:self.q+3].copy(); tgt[2] -= .02
-                if t - t0 > .4 and self.pose()[0][2] - land[2] > 1.2:     # its altitude says it is caught: back off, level, try again
+                if t - t0 > .4 and (abs(self.pose()[0][2] - land[2]) > 1.2 or math.degrees(np.linalg.norm(self.pose()[1].as_rotvec()[:2])) > 3):
+                    # its altitude or tilt says it is caught: back off, level, try again
                     phase, t0 = "back off", t; n += 1; tgt = d.qpos[self.q:self.q+3].copy()
                     yr = math.radians((4, -4, 0)[n % 3])             # each try a little differently
                 elif t - t0 > .4:
@@ -240,9 +259,12 @@ class Sim:
             else:
                 mass = self.mg + self.mb*min(1., (t - t0)/.1); vel[2] = climb; tgt[2] += climb*dt
                 if t - t0 > 1.2:
-                    break
+                    if self.hangs()[0] < 6 or empty >= 2:
+                        break
+                    empty += 1; phase, t0 = "land", t; tgt = d.qpos[self.q:self.q+3].copy(); tgt[:2] = o[:2]     # its thrust says it carries nothing: land again
+                    yr = math.radians((4, -4)[empty % 2])
             self.control(tgt, vel, mass, yr if phase in ("land", "back off") else 0.); self._step(frames, i, phase)
-        off, ang = self.hangs(); out.update(ok=bool(phase == "climb" and off < 6 and ang < 8), phase=phase, hang_off_mm=round(off, 1), hang_deg=round(ang, 1), back_offs=n,
+        off, ang = self.hangs(); out.update(ok=bool(phase == "climb" and off < 6 and ang < 8), phase=phase, hang_off_mm=round(off, 1), hang_deg=round(ang, 1), back_offs=n, landings=empty + 1,
                                             arms_deg=np.degrees(d.qpos[self.arms]).round(1).tolist(), seconds=round(t, 2))
         return out
 

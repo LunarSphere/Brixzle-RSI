@@ -2,7 +2,8 @@
 and two weighted see-saws close the arms under the brick's wings. No motors, springs or magnets.
 Brick frame, mm.
 
-The drone lands on its own four feet. Walls outside the guards' rings centre it on the way down. Near the
+Eight ribs stand outside the guards. Their slopes centre the drone, and a ledge on each carries the guard's
+strut, so its feet and the gripper hang free. Near the
 bottom each see-saw lifts the stub on one pair's tails, past the brick's end, which turns the fingers in:
 they ride down the wing's edge and swing under it. The see-saw pushes with a force, not to a position, so
 it follows the arm up again until the brick's weight has locked it.
@@ -20,8 +21,10 @@ from shapely.ops import unary_union
 from brixzle.families import builders as B
 import design as D
 
-FOOT_XY, FOOT_Z = 35.4, -15.34          # the guards' feet (drone frame, cf21B_guards.stl)
-RING_XY, RING_Z = 69.8, (7.9, 15.5)     # the guards' rings: reach in x and y, and height
+MOTOR_XY = 35.4                         # the ribs stand opposite the motors, where the guards' struts meet their rings
+RING_XY, RING_Z = 69.8, (7.9, 15.5)     # the guards' rings: reach in x and y, and height (drone frame, cf21B_guards.stl)
+STRUT = ((56.0, 1.5), (64.0, 4.8), (68.0, 10.6))     # a strut's middle line: distance from the centre, height (the mesh's underside, +1 mm)
+LEDGE = (65.0, 4.7)                     # the ledge's inner edge and height, as the drone sees them
 
 
 @dataclass(frozen=True)
@@ -33,9 +36,10 @@ class StationParams:
     rib_t: float = 8.0      # thickness of the funnel's flat ribs
     nest_y: float = 11.0    # the nest carries the body only: the fingers need the room under the wings
     lever_top: float = 70.5     # height of the see-saw's free end at rest
-    lever_x: tuple = (59.5, 82.0, 102.5)    # its free end, its pivot and the middle of its nuts
-    lever_nuts: int = 4         # M4 nuts, two to a hole
-    lever_w: float = 8.0
+    lever_x: tuple = (59.5, 90.0, 115.0)    # its free end, its pivot and the middle of its nuts
+    lever_nuts: int = 2         # M4 nuts, one to a hole
+    lever_y: float = 11.5       # its middle, and its width: an open arm's stub is at y = 10, a closed one's at 14.5
+    lever_w: float = 13.0
 
 def drone_at(p, s):
     """Drone origin (brick frame) when it stands on the station."""
@@ -60,7 +64,9 @@ def rib_pieces(p, s, floor):
     """Convex pieces of one funnel rib's profile: (distance from the drone's centre, z)."""
     o = drone_at(p, s); r = RING_XY + s.gap; z1 = o[2] + RING_Z[0] + 30      # centred 30 mm above landing, before an arm is level with a post
     e = s.capture + 2; z2 = z1 + e*math.tan(math.radians(s.slope))
+    zl = o[2] + LEDGE[1]
     return [Polygon([(r, floor), (r + 14, floor), (r + 14, z1 - 20), (r + 6, z1), (r, z1)]),
+            Polygon([(LEDGE[0], zl), (r, zl), (r, zl - 9), (LEDGE[0], zl - 2.5)]),
             Polygon([(r, z1), (r + 6, z1 - 4), (r + e + 4, z2), (r + e, z2)])]
 
 
@@ -70,17 +76,11 @@ def walls(p, s, floor):
     for poly in rib_pieces(p, s, floor):
         uv = np.array(poly.exterior.coords[:-1])
         for side in (1, -1):
-            for mid in (FOOT_XY, -FOOT_XY):
+            for mid in (MOTOR_XY, -MOTOR_XY):
                 lo = (mid - s.rib_t/2, mid + s.rib_t/2)
                 a = [(side*u, t, v) for u, v in uv for t in lo]; b = [(t, side*u, v) for u, v in uv for t in lo]
                 out += [np.array(a) + [o[0], 0, 0], np.array(b) + [o[0], 0, 0]]
     return out
-
-
-def posts(p, s, floor):
-    """Four posts under the drone's feet, kept clear of the wings and of the arms."""
-    o = drone_at(p, s); top = o[2] + FOOT_Z
-    return [(o[0] + i*FOOT_XY - (3 if i > 0 else 5), j, o[0] + i*FOOT_XY + (1.5 if i > 0 else 5), floor, top) for i in (1, -1) for j in (1, -1)]
 
 
 def lever_profile(s):
@@ -100,16 +100,25 @@ def lever(s):
     return {"mass_g": M, "com_mm": C, "J_g_mm2": J, "push_g": M*C/(v - f - 2)}
 
 
-def snap_moment(p, s):
-    """Net closing moment on a pair of arms under the see-saw, g mm (predicted, no friction)."""
-    return lever(s)["push_g"]*p.push_y - D.balance(p)["opening_g_mm"]
+def snap_moment(p, s, x=None):
+    """Net closing moment on a pair of arms under its see-saw, g mm (predicted, no friction). x: where the stub
+    touches it (brick frame); the push grows towards the pivot."""
+    f, v, _ = s.lever_x; x = f + 2 if x is None else x
+    return lever(s)["push_g"]*(v - f - 2)/(v - x)*p.push_y - D.balance(p)["opening_g_mm"]
+
+
+def landing_resistance(p, s, mu):
+    """Most the station can push up on a landing drone, g (predicted): both see-saws, and four fingers forced past
+    the wings' edges along their 45 deg faces, with the stubs where the push is largest."""
+    f, v, _ = s.lever_x; x = p.stub_x + 1; push = lever(s)["push_g"]*(v - f - 2)/(v - x)
+    side = snap_moment(p, s, x)/(p.zp - D.WING_EDGE[1])         # the fingers' sideways force on the wing's edge
+    return 2*push + 2*side*(1 + mu)/(1 - mu)
 
 
 def pieces(p, s):
     """{part: convex vertex sets}: the fixed parts of the station, for the sim."""
     n, z0 = nest(s)
-    post = [np.array([(x, y, z) for x in (x0, x1) for y in (j*31.5, j*46) for z in (za, zb)]) for x0, j, x1, za, zb in posts(p, s, z0)]
-    return {"nest": n, "posts": post, "walls": walls(p, s, z0)}
+    return {"nest": n, "walls": walls(p, s, z0)}
 
 
 # --- solids -------------------------------------------------------------------------------------
@@ -127,18 +136,15 @@ def _hull(q):
 
 def printed_parts(p, s):
     """{name: (solid in place, how many, (x, y) corners on the board)}. All stand on a flat board at z = the nest's bottom."""
-    n, z0 = nest(s); o = drone_at(p, s); out = {}
+    n, z0 = nest(s); out = {}
     body = cq.Workplane(obj=_hull(n[0]))
     for q in n[1:]:
         body = body.union(cq.Workplane(obj=_hull(q)))
     out["nest"] = (body.val(), 1)
     rib = unary_union(rib_pieces(p, s, z0)).buffer(0)
     out["rib"] = (D._extrude(rib, s.rib_t), 8)
-    for name, i in (("post-rear", 1), ("post-front", -1)):
-        x0, _, x1, za, zb = next(q for q in posts(p, s, z0) if q[1] == 1 and (q[0] > 0) == (i > 0))
-        out[name] = (_box(x0, 31.5, za, x1, 46, zb).union(_box((x0 + x1)/2 - 8 if i < 0 else x0 - 10, 31.5, za, (x0 + x1)/2 + 8 if i < 0 else x1, 56, za + 4)).val(), 2)
     out["see-saw"] = (D._extrude(lever_profile(s), s.lever_w), 2)
-    f, v, w = s.lever_x; zc = s.lever_top - 1.5; y = p.push_y; hw = s.lever_w/2 + .4
+    f, v, w = s.lever_x; zc = s.lever_top - 1.5; y = s.lever_y; hw = s.lever_w/2 + .4
     st = _box(v - 4, -y - hw - 2.4, z0, v + 10, y + hw + 2.4, zc - 5).union(_box(v - 10, -y - hw - 8, z0, v + 18, y + hw + 8, z0 + 4))
     st = st.union(_box(v + 6, -y - hw, zc - 5.1, v + 10, y + hw, zc - 1.5))                          # the see-saws rest on this ledge
     for c in (-y, y):
@@ -153,13 +159,10 @@ def footprints(p, s):
     """[(name, shapely polygon)] on the board (brick frame x, y): where each part stands."""
     z0 = nest(s)[1]; o = drone_at(p, s); r = RING_XY + s.gap; t = s.rib_t/2; out = [("nest", box(-D.BRICK.U, -s.nest_y, D.BRICK.U, s.nest_y))]
     for k in (1, -1):
-        for mid in (FOOT_XY, -FOOT_XY):
+        for mid in (MOTOR_XY, -MOTOR_XY):
             a, b = sorted((k*r, k*(r + 14)))
             out += [("rib", box(o[0] + a, mid - t, o[0] + b, mid + t)), ("rib", box(o[0] + mid - t, a, o[0] + mid + t, b))]
-    for x0, j, x1, _, _ in posts(p, s, z0):
-        a, b = sorted((j*31.5, j*56)); i = x0 > 0
-        out.append(("post-rear" if i else "post-front", box(x0 - 10 if i else (x0 + x1)/2 - 8, a, x1 if i else (x0 + x1)/2 + 8, b)))
-    v, y = s.lever_x[1], p.push_y + s.lever_w/2 + 8.4
+    v, y = s.lever_x[1], s.lever_y + s.lever_w/2 + 8.4
     return out + [("see-saw-stand", box(v - 10, -y, v + 18, y))]
 
 

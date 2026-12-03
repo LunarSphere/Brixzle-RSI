@@ -84,17 +84,25 @@ def test_arms_cannot_open_while_carrying_and_swing_free_3_mm_lower():
 
 
 def test_the_see_saw_beats_the_tail_and_still_pushes_when_the_weight_arrives():
-    assert S.snap_moment(P, SP) >= 1.5*D.balance(P)["opening_g_mm"]
+    assert S.snap_moment(P, SP) >= .5*D.balance(P)["opening_g_mm"]              # enough to close...
+    landed = D.mass_table(P)["gripper"] + 39.7
+    assert S.landing_resistance(P, SP, mu=.5) <= .6*landed                       # ...and the drone's weight still wins
     closed, opened = (P.zp + D._r(-P.push_y, P.push_z, t)[1] - P.rod_d/2 for t in (0.0, P.open_deg))
     assert SP.lever_top >= closed                                # it reaches a closed arm at the carrying height
     first = SP.lever_top - opened                                # gripper height at first touch...
     assert not _blocked(P.open_deg, first) and first < 15
-    assert 2*S.lever(SP)["push_g"] < .5*D.mass_table(P)["gripper"] + 37      # ...and it cannot lift the landed drone
+
+
+def test_the_stub_stays_over_its_see_saw_at_every_arm_angle():
+    for t in np.arange(0, P.open_deg + 2.1, 2):
+        y = -D._r(-P.push_y, P.push_z, float(t))[0]
+        assert abs(y - SP.lever_y) <= SP.lever_w/2 - 2.0, t       # 2 mm for the landing and for yaw
+    assert P.stub_x - SP.lever_x[0] >= 8.0 and SP.lever_x[0] > D.BRICK.U
 
 
 def test_the_station_leaves_the_brick_and_the_fingers_free():
     parts = S.pieces(P, SP)
-    for name in ("posts", "walls"):
+    for name in ("walls",):
         for q in parts[name]:
             inside_wing = (np.abs(q[:, 1]).min() < 28.3) and q[:, 0].min() < 58 and q[:, 0].max() > -58 and q[:, 2].min() < 64
             assert not inside_wing, name

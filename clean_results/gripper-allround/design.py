@@ -48,7 +48,7 @@ class Params:
     tail: float = 19.5         # tail length, pin to nut
     push_y: float = 14.5       # the stub on the tail that the station's see-saw lifts (pin frame, inboard)
     push_z: float = -5.0       # below the other pair's beams, which rise as it falls
-    stub_x: float = 64.5       # how far the stubs reach (brick frame): past the brick's end at 57.85
+    stub_x: float = 68.5       # how far the stubs reach (brick frame): past the brick's end at 57.85
     tie_y: float = 8.0         # the rod tying a pair of arms (pin frame)
     tie_z: float = 3.5
     rod_d: float = 2.0
@@ -105,6 +105,7 @@ def hub_profile(p):
     out = unary_union([Point(0, 0).buffer(4.2), box(-3.8, 0, 3.8, 14.5),
                        *(s.buffer(p.rod_d/2 + .15 + 1.7) for s in (arc, affinity.scale(arc, -1, 1, origin=(0, 0)))),
                        box(-9, 1.2, 9, 3.6)])
+    out = Polygon(out.exterior)                                # no slivers between the bands
     for hole in (Point(0, 0).buffer((p.rod_d + .05)/2), arc.buffer(p.rod_d/2 + .15),
                  affinity.scale(arc, -1, 1, origin=(0, 0)).buffer(p.rod_d/2 + .15), box(-2.05, 9, 2.05, 20)):
         out = out.difference(hole)
