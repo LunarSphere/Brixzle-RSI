@@ -1,0 +1,101 @@
+"""Tests of the weight-locked tongs (#249). Run: uv run pytest clean_results/gripper-allround -q"""
+from dataclasses import replace
+import math
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+from shapely.geometry import Polygon
+
+sys.path.insert(0, str(Path(__file__).parent))
+import design as D  # noqa: E402
+
+P = D.Params()
+
+
+def test_bad_parameters_are_refused():
+    for bad in (dict(open_deg=0), dict(arm_t=1.0), dict(nuts=0), dict(pin_z=float("nan")), dict(finger_in=29.0)):
+        with pytest.raises(ValueError):
+            replace(P, **bad)
+
+
+def test_brick_and_gripper_stay_within_40_g():
+    m = D.mass_table(P)
+    assert m["brick"] == pytest.approx(24.65, abs=0.05)
+    assert m["total"] <= 40.0 and m["gripper"] == pytest.approx(sum(m["parts"].values()))
+
+
+def test_every_printed_part_is_one_watertight_solid_with_sound_walls():
+    for name, (solid, _) in D.printed_parts(P).items():
+        assert len(solid.Solids()) == 1, name
+        assert D.to_mesh(solid).is_watertight, name
+        assert D.min_wall(name, P) >= 1.2, name
+
+
+def test_the_load_locks_the_arms_and_no_load_opens_them():
+    b = D.balance(P)
+    assert b["opening_g_mm"] > 5                                # empty: the tail opens the arm...
+    assert b["opening_at_stop_g_mm"] > 0                        # ...and holds it on the open stop
+    assert b["lock_g_mm"] > 4*b["opening_g_mm"]                 # loaded: the brick's weight wins (no friction needed)
+
+
+def test_an_open_finger_is_clear_of_the_wing_and_a_closed_one_is_under_it():
+    wing = D.wing_section()                                     # the wing tip's YZ outline at a peak, +y side
+    tip_y = wing.bounds[2]
+    closed, opened = D.arm_polygon(P, 0.0), D.arm_polygon(P, P.open_deg)
+    assert closed.intersection(wing).area < 0.05
+    low = closed.intersection(Polygon([(0, 0), (tip_y, 0), (tip_y, 62), (0, 62)]))
+    assert tip_y - low.bounds[0] >= 3.0                         # engagement under the wing
+    assert opened.distance(wing) >= 2.0
+
+
+def test_the_gripper_clears_the_drone_at_every_arm_angle():
+    for deg in (0.0, P.open_deg/2, P.open_deg):
+        assert D.drone_clearance(P, deg) >= 1.0, deg
+
+
+def test_the_brick_hangs_under_the_guards_and_the_com_under_the_drone():
+    assert D.brick_top_z(P) <= -15.3 - 8.0
+    com = D.combined_com(P)
+    assert abs(com[0]) < 0.5 and abs(com[1]) < 0.1
+
+
+def test_moving_parts_do_not_meet_each_other():
+    for deg in (0.0, 10.0, 20.0, P.open_deg):
+        assert D.self_overlap_mm3(P, deg) < 0.5, deg
+
+
+# --- the pickup station -------------------------------------------------------------------------
+import station as S  # noqa: E402
+
+SP = S.StationParams()
+
+
+def _blocked(deg, u):
+    from shapely import affinity
+    a = affinity.translate(D.arm_polygon(P, deg), 0, u - .02)
+    return any(a.intersection(w).area > .02 for w in (D.wing_section(), affinity.translate(D.wing_section(), 0, -D.seat_drop(P))))
+
+
+def test_arms_cannot_open_while_carrying_and_swing_free_3_mm_lower():
+    assert all(_blocked(t, 0.0) for t in (3.0, 5.0, 8.0))
+    assert not any(_blocked(float(t), -3.0) for t in np.arange(0, P.open_deg + .1, 2))
+
+
+def test_the_see_saw_beats_the_tail_and_still_pushes_when_the_weight_arrives():
+    assert S.snap_moment(P, SP) >= 1.5*D.balance(P)["opening_g_mm"]
+    closed, opened = (P.zp + D._r(-P.push_y, P.push_z, t)[1] - P.rod_d/2 for t in (0.0, P.open_deg))
+    assert SP.lever_top >= closed                                # it reaches a closed arm at the carrying height
+    first = SP.lever_top - opened                                # gripper height at first touch...
+    assert not _blocked(P.open_deg, first) and first < 15
+    assert 2*SP.lever_g < .5*D.mass_table(P)["gripper"] + 37      # ...and it cannot lift the landed drone
+
+
+def test_the_station_leaves_the_brick_and_the_fingers_free():
+    parts = S.pieces(P, SP)
+    for name in ("posts", "walls"):
+        for q in parts[name]:
+            inside_wing = (np.abs(q[:, 1]).min() < 28.3) and q[:, 0].min() < 58 and q[:, 0].max() > -58 and q[:, 2].min() < 64
+            assert not inside_wing, name
+    assert max(np.abs(q[:, 1]).max() for q in parts["nest"]) <= SP.nest_y + 1e-6
