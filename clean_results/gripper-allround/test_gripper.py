@@ -89,7 +89,7 @@ def test_the_see_saw_beats_the_tail_and_still_pushes_when_the_weight_arrives():
     assert SP.lever_top >= closed                                # it reaches a closed arm at the carrying height
     first = SP.lever_top - opened                                # gripper height at first touch...
     assert not _blocked(P.open_deg, first) and first < 15
-    assert 2*SP.lever_g < .5*D.mass_table(P)["gripper"] + 37      # ...and it cannot lift the landed drone
+    assert 2*S.lever(SP)["push_g"] < .5*D.mass_table(P)["gripper"] + 37      # ...and it cannot lift the landed drone
 
 
 def test_the_station_leaves_the_brick_and_the_fingers_free():
@@ -99,3 +99,13 @@ def test_the_station_leaves_the_brick_and_the_fingers_free():
             inside_wing = (np.abs(q[:, 1]).min() < 28.3) and q[:, 0].min() < 58 and q[:, 0].max() > -58 and q[:, 2].min() < 64
             assert not inside_wing, name
     assert max(np.abs(q[:, 1]).max() for q in parts["nest"]) <= SP.nest_y + 1e-6
+
+
+def test_station_parts_are_watertight_and_do_not_stand_on_each_other():
+    for name, (solid, _) in S.printed_parts(P, SP).items():
+        assert len(solid.Solids()) == 1, name
+        assert D.to_mesh(solid).is_watertight, name
+    foot = S.footprints(P, SP)
+    for i, (a, x) in enumerate(foot):
+        for b, y in foot[i + 1:]:
+            assert x.intersection(y).area < 1e-6, (a, b)

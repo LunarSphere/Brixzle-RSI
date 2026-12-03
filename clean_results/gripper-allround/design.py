@@ -45,9 +45,9 @@ class Params:
     finger_t: float = 2.4      # finger thickness, vertical
     arm_t: float = 2.6         # thickness of the flat arms and hubs
     nuts: int = 1              # M4 nuts in each arm's tail
-    tail: float = 21.0         # tail length, pin to nut
+    tail: float = 19.5         # tail length, pin to nut
     push_y: float = 14.5       # the stub on the tail that the station's see-saw lifts (pin frame, inboard)
-    push_z: float = 2.0
+    push_z: float = -5.0       # below the other pair's beams, which rise as it falls
     stub_x: float = 64.5       # how far the stubs reach (brick frame): past the brick's end at 57.85
     tie_y: float = 8.0         # the rod tying a pair of arms (pin frame)
     tie_z: float = 3.5
@@ -88,7 +88,7 @@ def arm_pieces(p):
 
 
 def arm_profile(p):
-    out = unary_union([*arm_pieces(p), Point(0, 0).buffer(3.2), Point(p.tie_y, p.tie_z).buffer(2.6), Point(-p.push_y, p.push_z).buffer(2.6),
+    out = unary_union([*arm_pieces(p), Point(0, 0).buffer(3.2), Point(p.tie_y, p.tie_z).buffer(2.6), Point(-p.push_y, p.push_z).buffer(2.6), box(-p.push_y - 1.8, p.push_z, -p.push_y + 1.8, 0),
                        box(p.tie_y - 2.6, 0, p.tie_y + 2.6, p.tie_z)])
     nut = Polygon([((NUT_AF + .1)/math.sqrt(3)*math.cos(a) - p.tail, (NUT_AF + .1)/math.sqrt(3)*math.sin(a))
                    for a in np.radians(np.arange(0, 360, 60))])

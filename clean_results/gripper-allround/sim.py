@@ -112,15 +112,12 @@ class Sim:
             end = (p.stub_x - self.xc)*MM; y, z = -s*p.push_y*MM, p.push_z*MM
             ET.SubElement(b, "geom", name=f"stub{side}", type="capsule", size=n([.001]), fromto=n([end - .014, y, z, end - .001, y, z]), mass="0", group="3", rgba=".2 .2 .2 1")
         if self.where == "station":
-            s = self.st; f, v, w = s.lever_x; lv = S.lever(s); L = (w - f)/2; M = lv["own_g"] + lv["weight_g"]
+            s = self.st; f, v, w = s.lever_x; lv = S.lever(s); L = (w + 8 - f)/2
             for side, y in (("P", -p.push_y), ("M", p.push_y)):
-                y = -p.push_y if side == "P" else p.push_y
                 b = ET.SubElement(world, "body", name=f"lever{side}", pos=n([(v + B0.U)*MM, y*MM, (s.lever_top - 1.5)*MM]))
-                c = (lv["own_g"]*((f + w)/2 - v) + lv["weight_g"]*(w - v))/M
-                J = (lv["own_g"]*((2*L)**2/12 + ((f + w)/2 - v - c)**2) + lv["weight_g"]*(w - v - c)**2)*1e-9
-                ET.SubElement(b, "inertial", mass=str(M*1e-3), pos=n([c*MM, 0, 0]), diaginertia=n([J/5, J, J]))
+                J = lv["J_g_mm2"]*1e-9; ET.SubElement(b, "inertial", mass=str(lv["mass_g"]*1e-3), pos=n([lv["com_mm"]*MM, 0, 0]), diaginertia=n([J/5, J, J]))
                 ET.SubElement(b, "joint", name=f"lever{side}", type="hinge", axis="0 1 0", range=n([-.5, 0]), limited="true", damping="2e-6", frictionloss="5e-6")
-                ET.SubElement(b, "geom", name=f"lever{side}", type="box", size=n([L*MM, s.lever_w/2*MM, .0015]), pos=n([((f + w)/2 - v)*MM, 0, 0]), mass="0", rgba=".3 .7 .4 1", group="3", contype="1", conaffinity="1")
+                ET.SubElement(b, "geom", name=f"lever{side}", type="box", size=n([L*MM, s.lever_w/2*MM, .0015]), pos=n([(f - v + L)*MM, 0, 0]), mass="0", rgba=".3 .7 .4 1", group="3", contype="1", conaffinity="1")
 
     hinge_friction = 5e-6           # N m a pair: PLA on a 1 mm radius pin under the arms' weight and more (guess)
 
