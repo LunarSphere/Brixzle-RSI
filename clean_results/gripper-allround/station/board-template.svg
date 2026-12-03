@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="205.3mm" height="188.8mm" viewBox="0 0 205.3 188.8">
+<rect width="205.3" height="188.8" fill="none" stroke="black" stroke-width=".3"/>
+<rect x="29.30" y="83.40" width="116.00" height="22.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="87.3" y="94.4" font-size="3.5" text-anchor="middle">nest</text>
+<rect x="164.80" y="55.00" width="14.00" height="8.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="171.8" y="59.0" font-size="3.5" text-anchor="middle">rib</text>
+<rect x="125.80" y="10.00" width="8.00" height="14.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="129.8" y="17.0" font-size="3.5" text-anchor="middle">rib</text>
+<rect x="164.80" y="125.80" width="14.00" height="8.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="171.8" y="129.8" font-size="3.5" text-anchor="middle">rib</text>
+<rect x="55.00" y="10.00" width="8.00" height="14.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="59.0" y="17.0" font-size="3.5" text-anchor="middle">rib</text>
+<rect x="10.00" y="55.00" width="14.00" height="8.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="17.0" y="59.0" font-size="3.5" text-anchor="middle">rib</text>
+<rect x="125.80" y="164.80" width="8.00" height="14.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="129.8" y="171.8" font-size="3.5" text-anchor="middle">rib</text>
+<rect x="10.00" y="125.80" width="14.00" height="8.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="17.0" y="129.8" font-size="3.5" text-anchor="middle">rib</text>
+<rect x="55.00" y="164.80" width="8.00" height="14.00" fill="none" stroke="black" stroke-width=".2"/>
+<text x="59.0" y="171.8" font-size="3.5" text-anchor="middle">rib</text>
+<rect x="167.30" y="68.00" width="28.00" height="52.80" fill="none" stroke="black" stroke-width=".2"/>
+<text x="181.3" y="94.4" font-size="3.5" text-anchor="middle">see-saw-stand</text>
+</svg>
