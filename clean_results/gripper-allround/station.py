@@ -35,6 +35,7 @@ class StationParams:
     slope: float = 65.0     # funnel walls, from horizontal (steep enough to slide at friction 0.5)
     rib_t: float = 8.0      # thickness of the funnel's flat ribs
     nest_y: float = 11.0    # the nest carries the body only: the fingers need the room under the wings
+    nest_gap: float = 5.0   # ...and only its flanks: without slots for the leaning teeth the brick lifts straight out
     lever_top: float = 70.5     # height of the see-saw's free end at rest
     lever_x: tuple = (59.5, 90.0, 115.0)    # its free end, its pivot and the middle of its nuts
     lever_nuts: int = 2         # M4 nuts, one to a hole
@@ -47,16 +48,16 @@ def drone_at(p, s):
 
 
 def nest(s):
-    """Convex pieces of the base under one brick, cut to |y| <= nest_y."""
-    pieces, z0 = B.base(D.FAMILY, D.BRICK, 2); out = []
+    """Convex pieces of the base under one brick, cut to nest_gap <= |y| <= nest_y, on a slab."""
+    pieces, z0 = B.base(D.FAMILY, D.BRICK, 2); out = []; U = D.BRICK.U
     for q in pieces:
-        eq = ConvexHull(q).equations
-        eq = np.vstack([eq, [0, 1, 0, -s.nest_y], [0, -1, 0, -s.nest_y]])
-        c = q.mean(0); c[1] = np.clip(c[1], -s.nest_y + .5, s.nest_y - .5)
-        A = np.hstack([eq[:, :3], np.linalg.norm(eq[:, :3], axis=1)[:, None]])
-        r = linprog([0, 0, 0, -1], A_ub=A, b_ub=-eq[:, 3], bounds=[(None, None)]*3 + [(0, None)])
-        if r.status == 0 and r.x[3] > 1e-3:
-            out.append(HalfspaceIntersection(eq, r.x[:3]).intersections - [D.BRICK.U, 0, 0])
+        for k in (1, -1):
+            eq = np.vstack([ConvexHull(q).equations, [0, k, 0, -s.nest_y], [0, -k, 0, s.nest_gap]])
+            A = np.hstack([eq[:, :3], np.linalg.norm(eq[:, :3], axis=1)[:, None]])
+            r = linprog([0, 0, 0, -1], A_ub=A, b_ub=-eq[:, 3], bounds=[(None, None)]*3 + [(0, None)])
+            if r.status == 0 and r.x[3] > 1e-2:
+                out.append(HalfspaceIntersection(eq, r.x[:3]).intersections - [U, 0, 0])
+    out.append(np.array([(x, y, z) for x in (-U, U) for y in (-s.nest_y, s.nest_y) for z in (z0, z0 + 5)]))
     return out, z0
 
 

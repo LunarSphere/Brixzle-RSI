@@ -221,7 +221,8 @@ class Sim:
                     break
             self.control(tgt, vel, mass, yw, acc); self._step(frames, i, phase)
         err, ang = self.seat_error(); lat = T.classify(F.lattice(B0), err, ang, self.cfg.tolerance, self._on_floor())
-        out.update(outcome="dropped in flight" if not out["held"] else lat if out["released"] else "kept (not released)",
+        away = float(self.pose()[0][2] - (pos[2] + self.to_drone()[2])); out["away_mm"] = round(away, 1)     # the drone must have left, not just waited
+        out.update(outcome="dropped in flight" if not out["held"] else "kept (not released)" if not out["released"] else lat if away > 100 else "caught: drone did not get away",
                    err_mm=np.round(err, 2).tolist(), angle_deg=round(ang, 2), tries=min(n + 1, fl.tries), seconds=round(t, 2))
         return out
 
@@ -258,13 +259,14 @@ class Sim:
                     phase, t0 = "climb", t; tgt = d.qpos[self.q:self.q+3].copy()
             else:
                 mass = self.mg + self.mb*min(1., (t - t0)/.1); vel[2] = climb; tgt[2] += climb*dt
-                if t - t0 > 1.2:
-                    if self.hangs()[0] < 6 or empty >= 2:
+                if t - t0 > max(1.2, .18/climb):
+                    if (self.hangs()[0] < 6 and body_pose(d, self.info, self.j)[0][2] - pos[2] > 100) or empty >= 2:
                         break
                     empty += 1; phase, t0 = "land", t; tgt = d.qpos[self.q:self.q+3].copy(); tgt[:2] = o[:2]     # its thrust says it carries nothing: land again
                     yr = math.radians((4, -4)[empty % 2])
             self.control(tgt, vel, mass, yr if phase in ("land", "back off") else 0.); self._step(frames, i, phase)
-        off, ang = self.hangs(); out.update(ok=bool(phase == "climb" and off < 6 and ang < 8), phase=phase, hang_off_mm=round(off, 1), hang_deg=round(ang, 1), back_offs=n, landings=empty + 1,
+        off, ang = self.hangs(); lift = float(body_pose(d, self.info, self.j)[0][2] - pos[2])       # hanging right is not enough: it must have left the station
+        out.update(ok=bool(phase == "climb" and off < 6 and ang < 8 and lift > 100), lifted_mm=round(lift, 1), phase=phase, hang_off_mm=round(off, 1), hang_deg=round(ang, 1), back_offs=n, landings=empty + 1,
                                             arms_deg=np.degrees(d.qpos[self.arms]).round(1).tolist(), seconds=round(t, 2))
         return out
 

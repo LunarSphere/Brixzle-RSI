@@ -117,3 +117,25 @@ def test_station_parts_are_watertight_and_do_not_stand_on_each_other():
     for i, (a, x) in enumerate(foot):
         for b, y in foot[i + 1:]:
             assert x.intersection(y).area < 1e-6, (a, b)
+
+
+def test_the_nest_lets_the_brick_lift_straight_out():
+    """The teeth lean 23 deg: in a real seat the brick must slide sideways as it lifts, which the ribs forbid."""
+    pieces = [q + [D.BRICK.U, 0, 0] for q in S.nest(SP)[0]]
+    from brixzle.families.interface import Placement
+    seat = np.array(D.FAMILY.seat_pose(D.BRICK, Placement(0, 0))[0])
+    pts = D.brick_body().mesh.vertices
+    for up in (.5, 2., 4., 8., 15.):
+        assert not D.B.inside_any(pts + seat + [0, 0, up], pieces, tol=-.05).any(), up
+
+
+# --- one run of each flight test (about 40 s) ---------------------------------------------------
+
+def test_it_picks_up_carries_and_places_in_the_sim():
+    import sim as M
+    st = M.Sim(P, "station"); r = st.pickup(18., -14., 4.)
+    assert r["ok"] and r["lifted_mm"] > 100
+    s = M.Sim(P, "overhang2"); r = s.place(9., -8., 3.)
+    assert r["outcome"] == "seated" and r["away_mm"] > 100
+    assert s.carry(.5, 0.)["ok"] and s.carry(1.5, 0.)["ok"]
+    assert not s.carry(1., .6, 90.)["ok"]                        # a known limit: a hard sideways pull opens the arms
