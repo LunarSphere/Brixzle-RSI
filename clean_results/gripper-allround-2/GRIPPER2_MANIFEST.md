@@ -17,6 +17,8 @@ Everything gripper 2 created, so it can be scrapped on its own. Gripper 1 (`clea
 | `g2_tabs.py` | `TabSim`: gripper 1's sim with tabs, flipped nuts and a seated pickup (`pickup_seated`) |
 | `g2_tabs_run.py` | Grid runner for tab position, depth and hinge friction (multiprocessing) |
 | `g2_padkin.py` | Predicted, quasi-static 2D pad kinematics: sink at which a pad touches the brick against arm angle |
+| `g2_config.py` | Predicted, quasi-static 2D free configuration map of one arm against the brick section |
+| `g2_toggle.py` | Over-centre (bistable) arm with a compression spring: torque profile |
 | `results/ITERATIONS.md` | Four design iterations: what was run and what failed |
 | `test_gripper2.py` | Tests |
 | `results/baseline-g1-tilt-seed7000.json` | Gripper 1 re-run with tilt (copy of `runs/gripper2-20261216T054608Z-baseline-g1-tilt/result.json`) |

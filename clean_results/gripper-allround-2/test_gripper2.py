@@ -89,3 +89,20 @@ def test_ring_pad_contact_sink_falls_as_the_arm_opens():
     c = dict(K.curve(K.pad_points(-10., 0., 3.)))
     assert c[30.0] == pytest.approx(6.7, abs=.3) and c[0.0] == pytest.approx(14.1, abs=.3)
     assert all(a > b for a, b in zip(list(c.values())[:-1], list(c.values())[1:]))
+
+
+def test_config_map_has_a_closed_window_and_a_beam_stop():
+    """Predicted, quasi-static 2D: the closed arm is free for 0 mm of sink and collides by 12 mm (the beam lands on the wing rim)."""
+    import design as D
+    import g2_config as C
+    pcs = D.arm_pieces(C.P)[:3]
+    assert C.free(pcs, 0., 0.) and C.free(pcs, 0., 6.) and not C.free(pcs, 0., 12.)
+    assert not C.free(pcs, 0., -5.) and C.free(pcs, 30., -5.)          # closed fingers land on the wing top; open ones clear it
+
+
+def test_toggle_torque_is_bistable_with_a_barrier_between_the_stops():
+    import g2_toggle as T
+    t = T.Toggle(-.311, -14.808, -1.49, -3.719, .216, 18.022)
+    p = T.profile(t)
+    assert 15 < p["barrier_deg"] < 25 and p["closed_hold"] > 1 and p["open_hold"] > 1
+    assert t.torque(5.) < 0 < t.torque(28.)                           # closes below the barrier, opens above it

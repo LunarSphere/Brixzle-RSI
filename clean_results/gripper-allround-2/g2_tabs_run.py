@@ -2,11 +2,12 @@
 from multiprocessing import Pool
 import itertools, json, sys, time
 import g2_tabs as X
-FLIP = True
+import os
+FLIP = os.environ.get('FLIP','0')=='1'; CREEP = float(os.environ.get('CREEP','0')); LAND = float(os.environ.get('LAND','0')); DESC = float(os.environ.get('DESC','.08'))
 
 def one(a):
     y, depth, fr, kw = a
-    s = X.TabSim(X.Tab(y=y, depth=depth), hinge_friction=fr, flip=FLIP); r = s.pickup_seated(tag=f"y{y}-d{depth}-f{fr}", t_max=14, creep=.02, creep_mm=14., **kw)
+    s = X.TabSim(X.Tab(y=y, depth=depth), hinge_friction=fr, flip=FLIP); r = s.pickup_seated(tag=f"y{y}-d{depth}-f{fr}", t_max=10, creep=CREEP or None, creep_mm=14., land_s=LAND, fl=X.Flight(descend=DESC), **kw)
     return y, depth, fr, r
 
 if __name__ == "__main__":
