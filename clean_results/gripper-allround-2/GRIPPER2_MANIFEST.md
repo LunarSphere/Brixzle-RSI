@@ -22,6 +22,7 @@ Everything gripper 2 created, so it can be scrapped on its own. Gripper 1 (`clea
 | `g2_plunger.py` | Ideal plunger, push-push latch and lost-motion cam (`PlungerSim`), and the plunger as a real body (`TipSim`) |
 | `g2_plunger_eval.py` | Seeded 48-case evaluation of the ideal plunger (`--cfg`, `--flight`, `--cases`, `--kind kin|tip`) |
 | `g2_g1_baseline.py` | Gripper 1 (no plunger) on the same seeded samples and flight as `g2_plunger_eval.py` (imports gripper 1's code read-only) |
+| `NEXT_GOAL.md` | The autonomous goal prompt for the printable design, the assembly video and the simulation video (written 2026-12-16) |
 | `g2_weight.py` | Predicted mass of the plunger group from guessed part sizes |
 | `results/ITERATIONS.md` | Design iterations 1 to 34: what was run and what failed |
 | `results/confirm-9700.json`, `results/confirm-9700-code.diff`, `results/g1-baseline-9700.json` | The seed-9700 confirm of gripper 2 (station down -6, stop 1.8 mm, 0.5 mm latch step) and gripper 1 on the same samples |
