@@ -1,4 +1,5 @@
 """Tests of gripper 2 and of the tilted baseline run of gripper 1 (#249). Run: uv run pytest clean_results/gripper-allround-2 -q"""
+import json
 from pathlib import Path
 import sys
 
@@ -32,6 +33,28 @@ def test_gripper_1_baseline_accepts_tilt_and_starts_the_drone_tilted():
     assert np.degrees(np.linalg.norm(p.pose()[1].as_rotvec())) == pytest.approx(4., abs=.6)
 
 
+def test_tab_sim_builds_and_runs_a_seated_pickup(tmp_path, monkeypatch):
+    import g2_tabs as G
+
+    monkeypatch.setattr(G, "RUNS", tmp_path)
+    sim = G.TabSim()
+    for side in "PM":
+        arm = sim.m.geom(f"{side}0_0")
+        for station in range(2):
+            tab = sim.m.geom(f"tab_{side}{station}")
+            assert tab.bodyid == arm.bodyid
+            assert tab.contype == arm.contype
+            assert tab.conaffinity == arm.conaffinity
+
+    result = sim.pickup_seated(dy=0)
+    assert {
+        "sink_mm", "arms_stall_deg", "arms_climb_5_deg", "arms_climb_12_deg",
+        "hang_off_mm", "hang_deg", "lifted_mm", "lifted",
+    } <= result.keys()
+    [saved] = tmp_path.glob("gripper2-*-tabs-*/result.json")
+    assert json.loads(saved.read_text()) == result
+
+
 def test_the_mip_graph_is_a_connected_graph_with_the_papers_states():
     import g2_mip as G
     g = G.mip_graph()
@@ -58,3 +81,11 @@ def test_the_embedded_graph_solver_traces_a_slider_crank():
     assert all(w < 1e-6 for _, w in out)
     assert out[1][0]["P"][0] == pytest.approx(0., abs=1e-6)              # P stays on its guide
     assert out[1][0]["P"][1] == pytest.approx(10*np.cos(np.radians(30.)) + np.sqrt(900 - (20 + 10*np.sin(np.radians(30.)))**2), abs=1e-4)
+
+
+def test_ring_pad_contact_sink_falls_as_the_arm_opens():
+    """Predicted, quasi-static 2D: the nut ring on the tail touches the brick sooner when the arm is open, so sinking closes it."""
+    import g2_padkin as K
+    c = dict(K.curve(K.pad_points(-10., 0., 3.)))
+    assert c[30.0] == pytest.approx(6.7, abs=.3) and c[0.0] == pytest.approx(14.1, abs=.3)
+    assert all(a > b for a, b in zip(list(c.values())[:-1], list(c.values())[1:]))
