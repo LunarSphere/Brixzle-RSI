@@ -249,3 +249,49 @@ The four placements pass the "observed rate at least 95%" rule on a seed not use
 1. Pickup: trace the three "latched, arms open" failures; if it is the landing bounce, keep the open event from firing before the latch has set (in a heart cam the exit path is one-way), and look at the 7 to 11 mm hangs (the arms landed partly open).
 2. Torque sweep of the cam (T_Nm 0.3, 1, 3 mN m), now that the drive is only a transit force.
 3. The latch geometry in `g2_graph.py` with a dwell element and a spring-loaded link, if pickup passes.
+
+---
+
+# Iteration 28: tracing the pickup failures (user: "Yes, trace the pickup failures")
+
+Simulated, uncalibrated contact; ideal plunger, latch and cam. Traces by `station_pickup` with the confirm-9400 configuration (scratch scripts, not kept; the numbers below are read from them and from the run files).
+
+## What the traces show
+
+- **The three "latched, arms open" failures (confirm-9400, samples 2, 3 and 6 of the failing list) are the landing rebound, as hypothesised.** At first contact the sink overshoots to 2.35 to 2.45 mm and rebounds to 1.2 to 1.5 mm within about 30 ms. That is r < r_open = 2.0, so the cam's **open** event fires and the drive opens the arms to 45 deg before the 0.2 s dwell has latched anything. About 0.25 s later the dwell completes and the latch sets (rest 2.3), but the arms are open and nothing closes them: the close event needs r to fall below r_close (0.6) and rise again, and the latched plunger never falls that far. Evidence: sample dx 14.9, dy -13.7: close event at 1.17 s, arms to -12.5 deg at 1.20 s, open event at 1.22 s (sink 1.24), arms 46 deg at 1.26 s, latch at 1.436 s.
+- **Fix, `open_after_unlatch`:** the open drive fires only after a press that unlatched the plunger (an exit-path rule: in a heart cam the open drive sits on the exit path). A rebound before the latch has set can then not open the arms. Pickup on the same 48 samples of seed 9400: **46/48** (was 42/48; `runs/gripper2-20261216T213007Z-pk-openafter-9400`). This seed was used for the diagnosis, so it is not a test.
+- **The other failures** (both runs): tilted landings (pitch -3 to -4.6 deg, three of them at the window corners dy about -25 or +17 to +24). The arms are still 9 to 15 deg open after the 0.5 s rest although the cam drives them at 3 mN m; the closed fingers presumably catch the wing rim at that tilt. Two more (seed 9500) land at sink 1.85 and 1.98 mm, just under the 2.0 mm stop, so the plunger is barely pressed (rest 0.0 at the end, brick lifted but hanging 16 mm and 15 deg off). I did not trace these further.
+
+## Fresh seed 9500, 48 per case (`runs/gripper2-20261216T213126Z-confirm-9500`, copy in `results/confirm-9500.json`)
+
+Same configuration as confirm-9400 plus `open_after_unlatch`.
+
+| Case | Result | Wilson 95% |
+|---|---|---|
+| Pickup | 43/48 (89.6%) | [0.778, 0.955] |
+| Stack | 45/48 (93.8%) | [0.832, 0.979] |
+| Overhang 1 | 45/48 (93.8%) | [0.832, 0.979] |
+| Overhang 2 | 44/48 (91.7%) | [0.804, 0.967] |
+| Overhang 3 | 44/48 (91.7%) | [0.804, 0.967] |
+
+**No case reaches 95% on this seed**, although four did on seed 9400 (stack 47, overhangs 46, 46, 48). The placement misses on 9500 are mostly the window corners (|dx| about 28 with |dy| about 25 to 28 and tilt 4 to 5 deg; the same three or four samples fail on every overhang), "kept (not released)" with no unload press (never seated in six tries) and one "fell".
+
+## Pooled over seeds 9400 and 9500 (96 per case)
+
+Placements pool the 9400 run (before `open_after_unlatch`, which only acts after an unlatching press, so I expect the same behaviour but did not re-run it) with the 9500 run; pickup pools the 9400 re-run (46/48) with 9500 (43/48).
+
+| Case | Pooled | Wilson 95% |
+|---|---|---|
+| Pickup | 89/96 (92.7%) | [0.857, 0.964] |
+| Stack | 92/96 (95.8%) | [0.898, 0.984] |
+| Overhang 1 | 91/96 (94.8%) | [0.884, 0.978] |
+| Overhang 2 | 90/96 (93.8%) | [0.870, 0.971] |
+| Overhang 3 | 92/96 (95.8%) | [0.898, 0.984] |
+
+So the honest summary: stack and overhang 3 are at about 96%, overhangs 1 and 2 at 94 to 95%, pickup at 93%, and the seed-to-seed spread is about plus or minus 3 of 48. Whether the targets "pass" depends on the seed; none of the cases is clearly above the bar, and the lower Wilson bounds are 0.86 to 0.90.
+
+## Next
+
+1. The corner samples (|dx| about 28 with large |dy| and tilt) fail on every overhang and on pickup with tilt; gripper 1 itself is at 22 to 23 of 24 there (`results/baseline-g1-tilt-seed7000.json`), so part of this is the brick's own window, not the plunger.
+2. Pickup on tilted landings: the arms do not close within 0.5 s (10 to 14 deg open). Try a longer rest on the station, or the stop slightly lower so a 1.85 to 1.98 mm landing still presses.
+3. Cam torque sweep (T_Nm), then the latch geometry in `g2_graph.py`.

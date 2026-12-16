@@ -42,6 +42,7 @@ class Plunger:
     free_closed_deg: float = -1.   # >= 0: the slot's play: once both arms are within this angle of closed (and the cam says closed) the cam puts no torque on them, so the nuts and the weight lock act alone
     drive_until: bool = False   # a real lost-motion slot: after a cam event the cam drives the arms only until they reach the target (closed within 1.5 deg, or the open stop); after that it puts no force on them
     hold_Nm: float = 0.     # with drive_until: the largest torque the (spring-loaded) cam link puts on an arm once it has reached its target; enough to hold the arms against the nuts' opening moment, soft enough that the brick can turn them while it settles
+    open_after_unlatch: bool = False   # the cam's open drive sits on the exit path: it fires (on r falling through r_open) only after a press that unlatched the plunger, so a rebound at pickup cannot open the arms
     dwell_s: float = 0.     # the press gate: the latch toggles only after the plunger has been held at its stop this long (a dashpot or slow pawl in a real latch); a settle spike is shorter than the unload press
     rearm_h: float = -1.    # >= 0 (with `rearm` set it applies to the latched state only): armed again only once the press has been released by this much, measured on the sink (sink - c < B - rearm_h), so a rebound of the drone cannot toggle twice; the latch needs a lockout for that
     rearm: float = -1.      # >= 0: the push-push is armed again only once r is back within `rearm` of its new rest (extended) or below the midpoint of the latch step (latched): a bounce cannot toggle twice. < 0: armed once r < B - 1
@@ -49,7 +50,7 @@ class Plunger:
 
 class PlungerSim(TabSim):
     def __init__(self, plunger=Plunger(), **kw):
-        self.pl = plunger; self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []; self.sink_max = {}; self.driving = False; self.press_t0 = None
+        self.pl = plunger; self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []; self.sink_max = {}; self.driving = False; self.press_t0 = None; self.armed_open = False
         super().__init__(Tab(depth=0), **kw)
 
     def r_now(self):
@@ -67,14 +68,14 @@ class PlungerSim(TabSim):
         elif self.press_t0 is None:
             self.press_t0 = d.time
         if not self.pressed and r >= p.B - 1e-6 and d.time - self.press_t0 >= p.dwell_s - 1e-9:
-            self.pressed = True; self.rest = 0. if self.rest > 0 else p.latch; self.log.append((round(d.time, 3), "latched" if self.rest > 0 else "extended", round(self.sink_rel(), 2)))
+            self.pressed = True; self.rest = 0. if self.rest > 0 else p.latch; self.armed_open = self.rest == 0.; self.log.append((round(d.time, 3), "latched" if self.rest > 0 else "extended", round(self.sink_rel(), 2)))
         elif self.pressed and (self.sink_rel() - p.c < p.B - p.rearm_h if p.rearm_h >= 0 and (p.rearm < 0 or self.rest > 0) else r < (p.B - 1.0 if p.rearm < 0 else p.rearm if self.rest <= 0 else p.B - .5*(p.B - p.latch))):
             self.pressed = False
         if p.lost_motion:
             if r > self.last_r and self.last_r < p.r_close <= r:
                 self.cmd = True; self.driving = True
-            elif r < self.last_r and self.last_r > p.r_open >= r:
-                self.cmd = False; self.driving = True
+            elif r < self.last_r and self.last_r > p.r_open >= r and (self.armed_open or not p.open_after_unlatch):
+                self.cmd = False; self.driving = True; self.armed_open = False
             self.last_r = r
             th = 0. if self.cmd else np.radians(p.open_deg)
         else:
