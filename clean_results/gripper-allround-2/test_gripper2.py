@@ -118,3 +118,13 @@ def test_ideal_plunger_latch_and_lost_motion_cam_pick_up_and_place_at_no_error()
     assert r["lifted_mm"] > 30 and r["hang_off_mm"] < 6 and r["hang_deg"] < 8
     q = P.PlungerSim(P.Plunger(start_latched=True, **cfg), where="stack").place(t_max=14, fl=Flight(unload_s=.5))
     assert q["outcome"] == "seated" and q["away_mm"] > 100
+
+
+def test_station_with_ideal_plunger_picks_up_30_mm_off():
+    """Simulated, uncalibrated contact, ideal plunger, latch and cam, a stiffer attitude loop (a guess): gripper 1's station centres the drone
+    and the plunger closes the arms; the brick is lifted and hangs near where the fingers carry it."""
+    import g2_plunger as P
+    import g2_sim as G
+    s = P.PlungerSim(P.Plunger(c=-.5, B=3.5, latch=3., r_close=.8, r_open=2.5), where="station", station=G.S.StationParams(down=-8.), drone=G.Drone(att=(.2, 4e-3)))
+    r = P.station_pickup(s, dx=-30)
+    assert r["ok"] and r["hang_off_mm"] < 3 and r["rest"] == 3.0

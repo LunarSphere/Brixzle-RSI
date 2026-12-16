@@ -124,3 +124,45 @@ class TipSim(PlungerSim):
         q = d.qpos[self.pq]; rest = self.rest*MM
         d.qfrc_applied[self.pd] = -(t.preload_N + t.spring_Nm*q) if q >= rest else t.latch_Nm*(rest - q)
         super()._step(frames, i, phase)
+
+
+def station_pickup(sim, dx=0., dy=0., yaw=0., roll=0., pitch=0., climb=.15, t_max=12., rest_s=.5, frames=None):
+    """Land on gripper 1's station (funnel, ledges, nest; its levers are inert here) with `sim` (a PlungerSim or TipSim built with where="station"),
+    stand there with the motors off, then climb, as `Sim.pickup` does but without its "caught, back off" loop (the plunger's stop may hold
+    the gripper higher than the ledges). Succeeds if the brick hangs within 6 mm and 8 deg and has gone up more than 100 mm."""
+    import math
+    import mujoco
+    from scipy.spatial.transform import Rotation as R
+    import g2_sim as G
+    self = sim; m, d = self.m, self.d; mujoco.mj_resetData(m, d)
+    pos, quat = G.F.seat_pose(G.B0, self.target); pos = np.asarray(pos, float)
+    G.activate(m, d, self.info, self.j, pos + [0, 0, .2], quat)
+    land = pos + self.to_drone(self.st.down); rz = R.from_euler("z", yaw, degrees=True); tilt = R.from_euler("xy", [roll, pitch], degrees=True)
+    self.set_drone(land + [dx, dy, 35. + (self.st.capture + 5)*math.tan(math.radians(self.st.slope))], rz*tilt, self.p.open_deg)
+    tgt = d.qpos[self.q:self.q+3].copy(); dt = m.opt.timestep; phase, t0, still, t, yr = "land", 0., 0., 0., math.radians(yaw); self.err = np.zeros(3); out = {}; n = 0
+    for i in range(int(t_max/dt)):
+        t = i*dt; vel = np.zeros(3); mass = self.mg
+        if phase == "land":
+            vel[2] = -.12; tgt[2] = max(tgt[2] - .12*dt, d.qpos[self.q+2] - .2)
+            still = still + dt if abs(d.qvel[self.v+2]) < .02 and t - t0 > .4 else 0.
+            if still > .15:
+                phase, t0 = "rest", t
+        elif phase == "back off":
+            vel[2] = .12; tgt[2] += .12*dt
+            if t - t0 > .4:
+                phase, t0 = "land", t
+        elif phase == "rest":
+            mass = 0.; tgt = d.qpos[self.q:self.q+3].copy(); tgt[2] -= .02
+            if t - t0 > rest_s and self.sink_rel() < -2. and n < 6:      # caught on the funnel, not down: back off, turn a little, try again
+                n += 1; phase, t0, still = "back off", t, 0.; yr = math.radians(yaw + (4, -4, 0)[n % 3]); tgt = d.qpos[self.q:self.q+3].copy()
+            elif t - t0 > rest_s:
+                out["landed_sink_mm"] = round(self.sink_rel(), 2); out["arms_landed_deg"] = np.degrees(d.qpos[self.arms]).round(1).tolist(); phase, t0 = "climb", t; tgt = d.qpos[self.q:self.q+3].copy()
+        else:
+            mass = self.mg + self.mb*min(1., (t - t0)/.1); vel[2] = climb; tgt[2] += climb*dt
+            if t - t0 > max(1.2, .18/climb):
+                break
+        self.control(tgt, vel, mass, yr if phase in ("land", "back off") else 0., tilt=tilt if phase in ("land", "back off") else None); self._step(frames, i, phase)
+    out["back_offs"] = n
+    off, ang = self.hangs(); lift = float(G.body_pose(d, self.info, self.j)[0][2] - pos[2])
+    out.update(ok=bool(off < 6 and ang < 8 and lift > 100), lifted_mm=round(lift, 1), hang_off_mm=round(off, 1), hang_deg=round(ang, 1), arms_deg=np.degrees(d.qpos[self.arms]).round(1).tolist(), latch_log=list(self.log), rest=self.rest)
+    return out
