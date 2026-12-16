@@ -71,6 +71,7 @@ class Flight:
     climb: float = .25              # m/s
     creep: float = 0.               # m/s, the first creep_s of the climb after a release (gripper 2: lets the cam open the arms before the hooks take the weight); 0 = none
     creep_s: float = 0.
+    lead: float = .15               # m, how far below the brick the drone's target may run while it descends or settles (a smaller lead pushes the brick with less force)
 
 
 class Sim:
@@ -219,7 +220,7 @@ class Sim:
                 if t > .4:
                     phase, t0 = "descend", t; out["held"] = self.hangs()[0] < 6
             elif phase in ("descend", "settle"):
-                vel[2] = -fl.descend; tgt[2] = max(tgt[2] - fl.descend*dt, d.qpos[self.q+2] - .15)
+                vel[2] = -fl.descend; tgt[2] = max(tgt[2] - fl.descend*dt, d.qpos[self.q+2] - fl.lead)
                 still = still + dt if d.qvel[self.v+2] > -.25*fl.descend and t - t0 > .25 else 0.
                 if phase == "descend" and still > fl.stall:
                     phase, t0 = "settle", t

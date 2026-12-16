@@ -136,3 +136,14 @@ def test_plunger_group_fits_the_mass_budget():
     assert 1.0 < t["extra_g"] < 3.5                      # a guessed part list, not a design: only the order of magnitude is checked
     assert t["gripper_g"] <= t["gripper_limit_g"] and t["total_g"] <= 40.0
 
+
+
+def test_confirm_9400_record_matches_its_summary():
+    """The recorded fresh-seed confirm (simulated, uncalibrated contact, ideal plunger): the summary counts equal the per-sample rows."""
+    r = json.loads((Path(__file__).parent/"results"/"confirm-9400.json").read_text())
+    assert r["seed"] == 9400 and r["n"] == 48 and "ideal" in r["label"]
+    for key, s in r["summary"].items():
+        task, where = key.split(":")
+        rows = [x for x in r["rows"] if x["task"] == task and x["where"] == where]
+        assert s["n"] == len(rows) == 48 and s["ok"] == sum(x["ok"] for x in rows)
+    assert [r["summary"][k]["ok"] for k in ("pickup:station", "place:stack", "place:overhang1", "place:overhang2", "place:overhang3")] == [42, 47, 46, 46, 48]

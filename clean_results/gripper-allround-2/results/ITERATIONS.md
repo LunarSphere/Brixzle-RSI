@@ -202,3 +202,50 @@ I did not re-run `--kind tip`. The brick's top has no flat area to put a foot on
 2. A flight that seats before the plunger can press (a gentler settle push, or a gate on the press), because the stop height cannot separate settle from unload.
 3. A torque sweep of the cam servo (T_Nm 0.3, 1, 3 mN m) to check that the press can drive the arms.
 4. Only then the heart-cam latch in `g2_graph.py`.
+
+---
+
+# Iterations 22 to 27: the damped stop and the press gate (user: "Go on with the damped stop and the press gate")
+
+Simulated, uncalibrated contact; plunger, latch and cam still **ideal**; drone attitude gains (0.2, 4e-3) still a guess. Tuning on seed 9200 (24 per case), confirm on seed 9400 (48 per case, not used before).
+
+| # | Change | Check (seed 9200, 24 per case) | Run |
+|---|---|---|---|
+| 22 | **Damped stop** `b_stop`: force k·over + b·(downward speed), never pulling the drone down (a TPU stop) | pickup, last config (rearm 0.3, lockout 1.5): 11/24 undamped, **23/24 at b = 10 N s/m**, 22/24 at b = 30 | `...203302Z-stopb10`, `...203413Z-stopb30` |
+| 23 | Gentler settle: the drone's target may run only 30 mm below the brick (`Flight.lead`, was 150 mm) | worse: stack 18, overhangs 21, 20, 22 (b = 10 with lead 0.15: 23, 21, 22, 22) | `...203955Z-b10-lead0.03`, `...203550Z-b10-lead0.15` |
+| 24 | Stop height 2.25 and 2.35 mm (c -0.25, -0.15) | identical counts to 2.0 mm | `...204600Z-b10-c-0.25`, `...205009Z-b10-c-0.15` |
+| 25 | **Cam as a real lost-motion slot** (`drive_until`): the cam drives an arm only after an event and until the arms reach their target | ablation on three failing overhang samples: with the cam torque off or `drive_until` on, (25, -23) and (5, 24) seat like gripper 1; with the stiff always-on cam torque they jam or are kept. (dx -28) still kept | scratch ablation, not kept |
+| 26 | **Press gate** `dwell_s` = 0.2 s: the latch toggles only after the plunger has been held at its stop that long; unload lengthened from 0.5 to 0.8 s so the dwell fits | the dx -28 sample seats and releases (dwell 0.2 and 0.3). Full run: stack 23, overhangs 22, 24, 24, **pickup 0/24** | `...210624Z-du-dwell.2` |
+| 27 | **Soft hold** `hold_Nm` = 0.5 mN m: after the arms reach their target the cam link holds them with at most this torque (a spring-loaded link): enough against the nuts' opening moment (about 0.2 mN m per pair, `design.balance`), soft enough that the brick can turn the arms while it settles | pickup 21/24, stack 23, overhang 1/2/3 23, 23, 23 | `...211320Z-du-hold0.5` |
+
+What each step found:
+- **Why the settle press happened** (dx -28, overhang 1): in the settle phase the sink rises to 2.5 mm for about 0.15 s while the drone shakes the brick against the jammed seat, so any stop height up to 2.5 mm is reached and the latch toggles; the unload press is held for 0.3 s or more. A stop height cannot separate them (iteration 24); a dwell can. In a real latch the dwell is a dashpot or a slow pawl, which is **an assumption, not a design**.
+- **Why a stiff cam hurts seating**: the always-on servo held the arms closed with up to 3 mN m, so they could not turn with the brick as gripper 1's free arms do.
+- **Why the cam must still hold** (iteration 26 failure, trace): once the drive stopped at "arms closed" the arms overshot to -12 deg, the drive switched off, and the nuts opened them to 35 deg because no brick weight was on them yet. The hold torque stops that.
+
+## Fresh-seed confirm: seed 9400, 48 per case, Wilson 95% (`...211825Z-confirm-9400`, copy in `results/confirm-9400.json`, code diff in `results/confirm-9400-code.diff`)
+
+Config: c -0.5, B 2.5 (stop at 2.0 mm), latch 2.3, r_close 0.6, r_open 2.0, re-arm 0.3 (extended) and lockout 1.5 (latched), `b_stop` 10, `drive_until`, `dwell_s` 0.2, `hold_Nm` 0.0005; unload 0.8 s; creep 0.02 m/s for 0.3 s.
+
+| Case | Result | Wilson 95% | 95% bar |
+|---|---|---|---|
+| Pickup | 42/48 (87.5%) | [0.753, 0.941] | **fail** |
+| Stack | 47/48 (97.9%) | [0.891, 0.996] | pass |
+| Overhang 1 | 46/48 (95.8%) | [0.860, 0.988] | pass |
+| Overhang 2 | 46/48 (95.8%) | [0.860, 0.988] | pass |
+| Overhang 3 | 48/48 (100%) | [0.926, 1.000] | pass |
+
+The four placements pass the "observed rate at least 95%" rule on a seed not used for tuning (the lower Wilson bounds are 0.86 to 0.93). Pickup fails. Its six failures: three lift the brick but it hangs 7 to 11 mm off (limit 6 mm) with the arms 9 to 15 deg open at landing; three end latched with the arms open (30 deg) and the brick not lifted. I did not trace those three; my hypothesis is that the cam's open event fires in a landing bounce before the dwell is done, after which nothing closes the arms again (r must fall below r_close and rise again).
+
+## Caveats
+
+- The dwell, the damped stop (b = 10 N s/m, a number picked from two values) and the hold torque (0.5 mN m, one value) are model assumptions; no mechanism that provides them exists yet.
+- Unload 0.8 s is a flight choice (a longer wait seated on the brick).
+- The two overhang samples that still fail (and one stack) were not traced.
+- Tuning samples (seed 9200) and confirm samples (seed 9400) are different; seeds 9100, 9200 and 9300 were seen during tuning.
+
+## Next
+
+1. Pickup: trace the three "latched, arms open" failures; if it is the landing bounce, keep the open event from firing before the latch has set (in a heart cam the exit path is one-way), and look at the 7 to 11 mm hangs (the arms landed partly open).
+2. Torque sweep of the cam (T_Nm 0.3, 1, 3 mN m), now that the drive is only a transit force.
+3. The latch geometry in `g2_graph.py` with a dwell element and a spring-loaded link, if pickup passes.

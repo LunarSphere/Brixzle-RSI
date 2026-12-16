@@ -39,7 +39,7 @@ def _sim(kind, where, latched):
 
 
 def reset(s, latched):
-    s.rest = s.pl.latch if latched else 0.; s.pressed = False; s.cmd = latched; s.last_r = 0.; s.log = []; s.sink_max = {}
+    s.rest = s.pl.latch if latched else 0.; s.pressed = False; s.cmd = latched; s.last_r = 0.; s.log = []; s.sink_max = {}; s.driving = False; s.press_t0 = None
 
 
 def job(a):
