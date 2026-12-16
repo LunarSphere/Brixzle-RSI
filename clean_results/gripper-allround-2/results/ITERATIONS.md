@@ -429,7 +429,7 @@ Failures. Pickup: two with the arms still 10 to 15 deg open after the rest at pi
 
 - Overhangs 1 to 3 reach the 95% bar on seed 9700 (46/48 each) and match or beat gripper 1 on those samples; the earlier seeds were at 91.7 to 95.1% (mixed configurations), so the seed spread of about plus or minus 3 of 48 still decides the pass.
 - Stack 91.7% (44/48), the same as gripper 1 on those samples.
-- Pickup 93.8% on 9700; pooled with the station-height runs on 9500 and 9600 (47/48 each, other stop settings): 139/144 = 96.5% [0.922, 0.985].
+- Pickup 93.8% on 9700; pooled with the station-height runs on 9500 and 9600 (47/48 each, other stop settings): 139/144 = 96.5% [0.921, 0.985].
 - Gripper at most 15.3 g: predicted 13.85 g (guessed parts; an energy-store spring would add to it).
 - **The real latch is not designed.** Requirements from these runs: stroke 2.3 mm to a stop at about 1.8 mm of sink, latch step 0.5 mm, a dwell of 0.2 s before the toggle (a dashpot or slow pawl), a damped soft stop (300 N/m, 10 N s/m, overtravel about 1.5 mm), an exit-path open drive that fires only after an unlatching press, a spring-loaded link holding the arms with at most 0.5 mN m, an open drive of 1 to 2 mN m per hinge and an energy store to supply it.
 
