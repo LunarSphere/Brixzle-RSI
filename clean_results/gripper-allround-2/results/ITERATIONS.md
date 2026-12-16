@@ -349,3 +349,31 @@ Caveats: the three placement runs use different settings (9400: before `open_aft
 
 1. Run gripper 1 (no plunger) on seed 9600's placement samples with the same flight, to see how much of the miss rate is the window and how much the plunger.
 2. Cam torque sweep (T_Nm), then the latch geometry in `g2_graph.py` with the dwell element, the spring-loaded link, the damped soft stop (300 N/m, 10 N s/m) and the exit-path open drive as requirements.
+
+---
+
+# Iteration 30: gripper 1 on the same seed-9600 samples (user: "Yes, run the gripper 1 baseline")
+
+Simulated, uncalibrated contact. Gripper 1 (`Sim`, no plunger; its levers working at its own station for pickup) on exactly the samples of the gripper 2 confirm on seed 9600, with the same flight (unload 0.8 s, creep 0.02 m/s for 0.3 s) and the same drone (`att` (0.2, 4e-3), a guess). Code `g2_g1_baseline.py`; run `runs/gripper2-20261216T215919Z-g1-baseline-9600`, copy `results/g1-baseline-9600.json`. Gripper 1's own files are untouched.
+
+| Case | Gripper 1 | Wilson 95% | Gripper 2 (`confirm-9600`) |
+|---|---|---|---|
+| Pickup | 48/48 | [0.926, 1.000] | 46/48 |
+| Stack | 46/48 | [0.860, 0.988] | 44/48 |
+| Overhang 1 | 43/48 | [0.778, 0.955] | 44/48 |
+| Overhang 2 | 44/48 | [0.804, 0.967] | 44/48 |
+| Overhang 3 | 44/48 | [0.804, 0.967] | 45/48 |
+
+Overlap of the failing samples (same sample, same case): stack 2 shared (gripper 2 has 2 more), overhang 1 4 shared (gripper 1 has 1 more), overhang 2 all 4 shared, overhang 3 3 shared (gripper 1 has 1 more). Over all placements, gripper 2 fails at 5 distinct samples, gripper 1 at 6, and **4 are the same**. The window corners (|dx| about 19 to 29 with |dy| 12 to 27 and tilt 3 to 5 deg) fail for both grippers.
+
+What this says:
+- **Placement**: with this flight, gripper 1 is at 89.6 to 95.8% and gripper 2 at 91.7 to 93.8% on the same 48 samples; the counts differ by 1 or 2 per case, within the seed spread seen before. So the placement misses are mainly the window, not the plunger. The 95% bar is about where gripper 1 itself sits (only the stack reaches it, 46/48).
+- **Plunger-specific placement misses**: two stack samples (dx 11.4, dy -19.3 and dx 25.3, dy -6.6) end "caught: drone did not get away" with a release sink of only 2.03 to 2.06 mm, just over the 2.0 mm stop, so the dwell-gated press is marginal there. I did not run a fix.
+- **Pickup**: gripper 1 picks up 48/48 where gripper 2 fails two (the two station-centring samples at dy -25 and dy +28; dy -12 and 24 at seed 9500). Gripper 1's station has working levers; gripper 2's station runs them inert, which may matter for centring at large dy, but I did not test that.
+- Gripper 1 was not re-tuned for this flight (unload 0.8 s, creep), so this is a like-for-like comparison, not gripper 1's best.
+
+## Next
+
+1. Plunger-specific stack misses: release sink 2.0 to 2.06 mm against a 2.0 mm stop; try a stop at 1.8 mm with the dwell (placement only, 24 samples), then re-confirm.
+2. Pickup at large dy: try gripper 1's station with working levers under gripper 2 (they were made inert for the plunger test).
+3. Cam torque sweep, then the latch geometry in `g2_graph.py`.

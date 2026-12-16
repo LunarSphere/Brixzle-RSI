@@ -21,8 +21,10 @@ Everything gripper 2 created, so it can be scrapped on its own. Gripper 1 (`clea
 | `g2_toggle.py` | Over-centre (bistable) arm with a compression spring: torque profile |
 | `g2_plunger.py` | Ideal plunger, push-push latch and lost-motion cam (`PlungerSim`), and the plunger as a real body (`TipSim`) |
 | `g2_plunger_eval.py` | Seeded 48-case evaluation of the ideal plunger (`--cfg`, `--flight`, `--cases`, `--kind kin|tip`) |
+| `g2_g1_baseline.py` | Gripper 1 (no plunger) on the same seeded samples and flight as `g2_plunger_eval.py` (imports gripper 1's code read-only) |
 | `g2_weight.py` | Predicted mass of the plunger group from guessed part sizes |
-| `results/ITERATIONS.md` | Design iterations 1 to 29: what was run and what failed |
+| `results/ITERATIONS.md` | Design iterations 1 to 30: what was run and what failed |
+| `results/g1-baseline-9600.json` | Gripper 1 on the seed-9600 samples (copy of `runs/gripper2-20261216T215919Z-g1-baseline-9600/result.json`) |
 | `results/confirm-9600.json`, `results/confirm-9600-code.diff` | The fresh-seed 48-case confirm with the soft stop (copy of `runs/gripper2-20261216T214706Z-confirm-9600/`) |
 | `results/confirm-9500.json`, `results/confirm-9500-code.diff` | The fresh-seed 48-case confirm with `open_after_unlatch` (copy of `runs/gripper2-20261216T213126Z-confirm-9500/`) |
 | `results/confirm-9400.json`, `results/confirm-9400-code.diff` | The fresh-seed 48-case confirm after the damped stop and the press gate (copy of `runs/gripper2-20261216T211825Z-confirm-9400/`) |
