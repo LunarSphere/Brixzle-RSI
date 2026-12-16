@@ -377,3 +377,64 @@ What this says:
 1. Plunger-specific stack misses: release sink 2.0 to 2.06 mm against a 2.0 mm stop; try a stop at 1.8 mm with the dwell (placement only, 24 samples), then re-confirm.
 2. Pickup at large dy: try gripper 1's station with working levers under gripper 2 (they were made inert for the plunger test).
 3. Cam torque sweep, then the latch geometry in `g2_graph.py`.
+
+---
+
+# Iterations 31 to 34: the stop at 1.8 mm, the station, the cam torque (user: "run through the next 3 steps")
+
+Simulated, uncalibrated contact; plunger, latch and cam still **ideal**. Scratch scripts for the ablations are not kept; numbers are read from the run files named.
+
+## Step 1: stop at 1.8 mm (B 2.3, latch 2.1, r_open 1.8)
+
+Seed 9600, 48 per case, stack and overhang 1 (`runs/gripper2-20261216T221640Z-stop1.8-9600`): stack **45/48** (was 44 at the 2.0 mm stop), overhang 1 44/48 (was 44). One of the two marginal stack samples (release sink 2.03 to 2.06 mm against a 2.0 mm stop) is fixed; the other still ends "caught". Small gain, kept. It was run on the seed that showed the problem, so it is not a test.
+
+## Step 2: the station (pickup at large dy and tilt)
+
+- **Levers**: gripper 2's arms have no lifting stubs (`g2_tabs.py` switches their collision off), so the station's see-saw levers cannot act. Re-enabling the stubs (a gripper 1 feature) lifted 1 of the 4 missed samples (seeds 9500 and 9600); the other three hang in the same wrong posture (15.7 to 16.0 mm, 14.5 deg) with or without stubs. So the levers are not the cause; I did not adopt them.
+- **Station height**: gripper 2 had used `down` = -8 (so that the plunger's stop ends the sinking). With the soft stop, gripper 1's own height **down = -6** lets the gripper sink to 3.1 to 3.7 mm (the plunger over-travels 1 to 1.5 mm against the soft stop), where the fingers get under the wing. Ablation on the four missed samples: down -6 picked up 3 of 4 (down -7: 0 of 4; down -9: 1 of 4).
+- Pickup only, 48 samples, `station_down` -6: seed 9500 **47/48** (`runs/gripper2-20261216T221312Z-pk-down6-9500`), seed 9600 **47/48** (`...221427Z-pk-down6-9600`). The one miss in each landed at a sink of 1.3 mm (caught on the funnel, dy -21 / +24 mm, pitch 4.5 deg). Both seeds were used for diagnosis.
+
+## Step 3: the cam torque
+
+Seed 9200, 24 per case, stop 1.8 mm, down -6, `T_Nm` = the largest torque the cam can put on one arm hinge (a cap, not a measured need):
+
+| T_Nm | Pickup | Stack | Overhang 1 | Overhang 2 | Overhang 3 | Run |
+|---|---|---|---|---|---|---|
+| 3 mN m | 23/24 | 24/24 | 23/24 | 23/24 | 23/24 | `...222019Z-torque0.003` |
+| 2 mN m | not run | 24/24 | 23/24 | not run | not run | `...223609Z-torque0.002` |
+| 1 mN m | 24/24 | 16/24 | 11/24 | 11/24 | 12/24 | `...222431Z-torque0.001` |
+| 0.5 mN m | 24/24 | 15/24 | 10/24 | 10/24 | 10/24 | `...222846Z-torque0.0005` |
+
+At 1 mN m and below the cam still closes the arms (pickup 24/24) but cannot open them in time: nearly all placement failures are "caught: drone did not get away". **The opening drive needs between 1 and 2 mN m per arm hinge in this simulation; closing needs 0.5 mN m or less.**
+
+Predicted, quasi-static, hand estimate (not a run): opening two hinges 30 deg (0.52 rad) at 1 to 2 mN m is 1.0 to 2.1 mJ as an upper bound (the real need lies below the cap). The press that drives the cam is at most the brick's weight (24.7 g, 0.24 N) over the 2.3 mm stroke, 0.56 mJ, and the plunger spring and latch take part of it. So **a press-driven cam alone looks short by about a factor of two or more; the latch needs an energy store** (an over-centre or bistable spring charged during the closing press and released at the opening), as in the MIP and ICRA 2019 grippers. This is the main open design problem; I did not design it.
+
+Also tested: a latch step of 0.5 mm (B 2.3, latch 1.8, r_open 1.5), because 0.2 mm is finer than a printed notch: stack 24/24, overhang 1 23/24 (`...223921Z-step0.5`), the same as 0.2 mm. The final confirm uses the 0.5 mm step.
+
+## Fresh-seed confirm: seed 9700, 48 per case (`runs/gripper2-20261216T224216Z-confirm-9700`, copy `results/confirm-9700.json`) against gripper 1 on the same samples (`runs/gripper2-20261216T225020Z-g1-baseline-9700`, copy `results/g1-baseline-9700.json`)
+
+Config: c -0.5, B 2.3 (stop at 1.8 mm), latch 1.8 (step 0.5), r_close 0.6, r_open 1.5, re-arm 0.3 / lockout 1.5, `b_stop` 10, `k_stop` 300, `drive_until`, `dwell_s` 0.2, `hold_Nm` 0.0005, `open_after_unlatch`, `T_Nm` 3 mN m, station down -6; unload 0.8 s, creep 0.02 m/s for 0.3 s.
+
+| Case | Gripper 2 | Wilson 95% | Gripper 1 | Gripper 2 at 95%? |
+|---|---|---|---|---|
+| Pickup | 45/48 (93.8%) | [0.832, 0.979] | 48/48 | no |
+| Stack | 44/48 (91.7%) | [0.804, 0.967] | 44/48 | no |
+| Overhang 1 | 46/48 (95.8%) | [0.860, 0.988] | 43/48 | yes |
+| Overhang 2 | 46/48 (95.8%) | [0.860, 0.988] | 44/48 | yes |
+| Overhang 3 | 46/48 (95.8%) | [0.860, 0.988] | 46/48 | yes |
+
+Failures. Pickup: two with the arms still 10 to 15 deg open after the rest at pitch 4.6 to 4.7 deg, though the sink is deep (2.95 and 3.12 mm), one latched with the arms closed but the brick not lifted. Stack: two "wrong valley" (|dx| 27.5 and 27.8 mm, tilt 4 to 5 deg), one never seated, one "caught" with a release sink of 2.3 mm. The overhang misses are the window corners (dy -27.7 with pitch 4.8; dx 19, dy -21) that gripper 1 also misses.
+
+## Where this leaves the targets (all simulated, uncalibrated contact, ideal plunger)
+
+- Overhangs 1 to 3 reach the 95% bar on seed 9700 (46/48 each) and match or beat gripper 1 on those samples; the earlier seeds were at 91.7 to 95.1% (mixed configurations), so the seed spread of about plus or minus 3 of 48 still decides the pass.
+- Stack 91.7% (44/48), the same as gripper 1 on those samples.
+- Pickup 93.8% on 9700; pooled with the station-height runs on 9500 and 9600 (47/48 each, other stop settings): 139/144 = 96.5% [0.922, 0.985].
+- Gripper at most 15.3 g: predicted 13.85 g (guessed parts; an energy-store spring would add to it).
+- **The real latch is not designed.** Requirements from these runs: stroke 2.3 mm to a stop at about 1.8 mm of sink, latch step 0.5 mm, a dwell of 0.2 s before the toggle (a dashpot or slow pawl), a damped soft stop (300 N/m, 10 N s/m, overtravel about 1.5 mm), an exit-path open drive that fires only after an unlatching press, a spring-loaded link holding the arms with at most 0.5 mN m, an open drive of 1 to 2 mN m per hinge and an energy store to supply it.
+
+## Next
+
+1. Design the energy store and the latch in `g2_graph.py` against the requirement list above (the energy shortfall is the first thing to settle, since without it the cam cannot open the arms).
+2. Pickup at pitch 4 to 5 deg: arms 10 to 15 deg open at rest on some tilted landings.
+3. Only if the latch design works: CAD, 3mf, ASSEMBLY, SHOPPING_LIST, BENCH_PLAN, REPORT and a video (step 5 of the goal).

@@ -33,8 +33,9 @@ def _sim(kind, where, latched):
     if key not in _cache:
         cls = P.TipSim if kind == "tip" else P.PlungerSim
         extra = {"stop": False} if kind == "tip" else {}
-        kw = dict(station=G.S.StationParams(down=-8.)) if where == "station" else {}
-        _cache[key] = cls(P.Plunger(start_latched=latched, **CFG, **extra), where=where, drone=G.Drone(**DRONE), **kw)
+        pcfg = {k: v for k, v in CFG.items() if k != "station_down"}                 # station_down is the station's, not the plunger's
+        kw = dict(station=G.S.StationParams(down=CFG.get("station_down", -8.))) if where == "station" else {}
+        _cache[key] = cls(P.Plunger(start_latched=latched, **pcfg, **extra), where=where, drone=G.Drone(**DRONE), **kw)
     return _cache[key]
 
 

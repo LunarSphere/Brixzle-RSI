@@ -177,3 +177,14 @@ def test_gripper1_baseline_9600_record_matches_its_summary():
         rows = [x for x in r["rows"] if x["task"] == task and x["where"] == where]
         assert s["n"] == len(rows) == 48 and s["ok"] == sum(x["ok"] for x in rows)
     assert [r["summary"][k]["ok"] for k in ("pickup:station", "place:stack", "place:overhang1", "place:overhang2", "place:overhang3")] == [48, 46, 43, 44, 44]
+
+
+def test_confirm_9700_and_its_gripper1_baseline_match_their_summaries():
+    for name, label, counts in (("confirm-9700.json", "ideal", [45, 44, 46, 46, 46]), ("g1-baseline-9700.json", "gripper 1", [48, 44, 43, 44, 46])):
+        r = json.loads((Path(__file__).parent/"results"/name).read_text())
+        assert r["seed"] == 9700 and r["n"] == 48 and label in r["label"]
+        for key, s in r["summary"].items():
+            task, where = key.split(":")
+            rows = [x for x in r["rows"] if x["task"] == task and x["where"] == where]
+            assert s["n"] == len(rows) == 48 and s["ok"] == sum(x["ok"] for x in rows)
+        assert [r["summary"][k]["ok"] for k in ("pickup:station", "place:stack", "place:overhang1", "place:overhang2", "place:overhang3")] == counts
