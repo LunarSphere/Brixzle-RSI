@@ -25,8 +25,11 @@ DRONE = dict(att=(.2, 4e-3))
 _cache = {}
 
 
+FLIGHT = dict(unload_s=.5, creep=.02, creep_s=.3)
+
+
 def _sim(kind, where, latched):
-    key = (kind, where, latched)
+    key = (kind, where, latched, json.dumps(CFG, sort_keys=True))
     if key not in _cache:
         cls = P.TipSim if kind == "tip" else P.PlungerSim
         extra = {"stop": False} if kind == "tip" else {}
@@ -36,26 +39,30 @@ def _sim(kind, where, latched):
 
 
 def reset(s, latched):
-    s.rest = s.pl.latch if latched else 0.; s.pressed = False; s.cmd = latched; s.last_r = 0.; s.log = []
+    s.rest = s.pl.latch if latched else 0.; s.pressed = False; s.cmd = latched; s.last_r = 0.; s.log = []; s.sink_max = {}
 
 
 def job(a):
-    kind, task, where, smp = a
+    kind, task, where, smp, cfg, flight = a
+    CFG.update(cfg); FLIGHT.update(flight)       # spawned workers import this module afresh: hand them the overrides
     s = _sim(kind, where, task == "place"); reset(s, task == "place")
     if task == "pickup":
         out = P.station_pickup(s, *smp[:3], roll=smp[4], pitch=smp[5]); out["outcome"] = "picked up" if out["ok"] else "failed"
     else:
-        out = s.place(*smp[:3], fl=Flight(unload_s=.5, creep=.02, creep_s=.3), roll=smp[4], pitch=smp[5]); out["ok"] = out["outcome"] == "seated" and out["released"]
-    out.pop("latch_log", None)
+        out = s.place(*smp[:3], fl=Flight(**FLIGHT), roll=smp[4], pitch=smp[5]); out["ok"] = out["outcome"] == "seated" and out["released"]
+    out.pop("latch_log", None); out["sink_max"] = {k: round(v, 2) for k, v in s.sink_max.items()}
     return {"task": task, "where": where, "sample": smp, **out}
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--n", type=int, default=48); ap.add_argument("--seed", type=int, default=9100)
-    ap.add_argument("--workers", type=int, default=8); ap.add_argument("--kind", default="kin"); a = ap.parse_args()
-    jobs = [(a.kind, "pickup", "station", s) for s in E.disc_samples(a.n, 30, seed=a.seed + 2)]
+    ap.add_argument("--workers", type=int, default=8); ap.add_argument("--kind", default="kin")
+    ap.add_argument("--cfg", default="{}", help="json overrides of CFG"); ap.add_argument("--flight", default="{}", help="json overrides of the Flight settings")
+    ap.add_argument("--cases", default="pickup,stack,overhang1,overhang2,overhang3"); a = ap.parse_args()
+    CFG.update(json.loads(a.cfg)); FLIGHT.update(json.loads(a.flight)); cases = a.cases.split(",")
+    jobs = [(a.kind, "pickup", "station", s, CFG, FLIGHT) for s in E.disc_samples(a.n, 30, seed=a.seed + 2)] if "pickup" in cases else []
     win = E.window_samples(a.n, seed=a.seed + 1)
-    jobs += [(a.kind, "place", w, s) for w in ("stack", "overhang1", "overhang2", "overhang3") for s in win]
+    jobs += [(a.kind, "place", w, s, CFG, FLIGHT) for w in ("stack", "overhang1", "overhang2", "overhang3") if w in cases for s in win]
     root = Path(__file__).resolve().parents[2]; out = root/"runs"/f"gripper2-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{a.name}"; out.mkdir(parents=True)
     git = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     diff = subprocess.run(["git", "-C", str(root), "diff", "HEAD"], capture_output=True, text=True).stdout
@@ -70,7 +77,7 @@ def main():
     summ = {f"{k[0]}:{k[1]}": {"ok": sum(r["ok"] for r in v), "n": len(v), "wilson95": E.wilson(sum(r["ok"] for r in v), len(v)),
                               "outcomes": {o: sum(r["outcome"] == o for r in v) for o in sorted({r["outcome"] for r in v})}} for k, v in by.items()}
     res = {"label": "simulated, uncalibrated contact; ideal plunger, latch and cam", "commit": git, "uncommitted_changes": bool(diff), "seed": a.seed, "n": a.n, "kind": a.kind,
-           "plunger": CFG, "drone": DRONE, "seconds": round(time.time() - t, 1), "summary": summ, "rows": rows}
+           "plunger": CFG, "flight": FLIGHT, "drone": DRONE, "seconds": round(time.time() - t, 1), "summary": summ, "rows": rows}
     (out/"result.json").write_text(json.dumps(res, indent=1, default=float, allow_nan=False))
     for k, v in summ.items():
         print(k, f"{v['ok']}/{v['n']}", v["wilson95"], v["outcomes"])

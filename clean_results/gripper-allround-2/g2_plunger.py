@@ -38,11 +38,13 @@ class Plunger:
     k_stop: float = 1500.   # N per m of overtravel past B
     stop: bool = True       # the stop at B holds the drone up (a force on the drone along z)
     start_latched: bool = False
+    free_closed_deg: float = -1.   # >= 0: the slot's play: once both arms are within this angle of closed (and the cam says closed) the cam puts no torque on them, so the nuts and the weight lock act alone
+    rearm: float = -1.      # >= 0: the push-push is armed again only once r is back within `rearm` of its new rest (extended) or below the midpoint of the latch step (latched): a bounce cannot toggle twice. < 0: armed once r < B - 1
 
 
 class PlungerSim(TabSim):
     def __init__(self, plunger=Plunger(), **kw):
-        self.pl = plunger; self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []
+        self.pl = plunger; self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []; self.sink_max = {}
         super().__init__(Tab(depth=0), **kw)
 
     def r_now(self):
@@ -54,9 +56,10 @@ class PlungerSim(TabSim):
     def _step(self, frames, i, phase):
         p, m, d = self.pl, self.m, self.d
         r = self.r_now()
+        self.sink_max[phase] = max(self.sink_max.get(phase, -9.), self.sink_rel())
         if not self.pressed and r >= p.B - 1e-6:
             self.pressed = True; self.rest = 0. if self.rest > 0 else p.latch; self.log.append((round(d.time, 3), "latched" if self.rest > 0 else "extended", round(self.sink_rel(), 2)))
-        elif self.pressed and r < p.B - 1.0:
+        elif self.pressed and r < (p.B - 1.0 if p.rearm < 0 else p.rearm if self.rest <= 0 else p.B - .5*(p.B - p.latch)):
             self.pressed = False
         if p.lost_motion:
             if r > self.last_r and self.last_r < p.r_close <= r:
@@ -69,7 +72,8 @@ class PlungerSim(TabSim):
             th = self.theta_cmd(r)
         for j in "PM":
             a = m.jnt_dofadr[m.joint(j).id]; q = d.qpos[m.jnt_qposadr[m.joint(j).id]]
-            d.qfrc_applied[a] = float(np.clip(p.kp*(th - q) - p.kd*d.qvel[a], -p.T_Nm, p.T_Nm))
+            slack = self.cmd and p.free_closed_deg >= 0 and max(d.qpos[m.jnt_qposadr[m.joint(k).id]] for k in "PM") < np.radians(p.free_closed_deg)
+            d.qfrc_applied[a] = 0. if slack else float(np.clip(p.kp*(th - q) - p.kd*d.qvel[a], -p.T_Nm, p.T_Nm))
         over = (self.sink_rel() - p.c - p.B)/1000.
         if p.stop and over > 0:
             d.xfrc_applied[self.b, 2] += p.k_stop*over
