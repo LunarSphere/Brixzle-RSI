@@ -39,6 +39,7 @@ class Plunger:
     stop: bool = True       # the stop at B holds the drone up (a force on the drone along z)
     start_latched: bool = False
     free_closed_deg: float = -1.   # >= 0: the slot's play: once both arms are within this angle of closed (and the cam says closed) the cam puts no torque on them, so the nuts and the weight lock act alone
+    rearm_h: float = -1.    # >= 0 (with `rearm` set it applies to the latched state only): armed again only once the press has been released by this much, measured on the sink (sink - c < B - rearm_h), so a rebound of the drone cannot toggle twice; the latch needs a lockout for that
     rearm: float = -1.      # >= 0: the push-push is armed again only once r is back within `rearm` of its new rest (extended) or below the midpoint of the latch step (latched): a bounce cannot toggle twice. < 0: armed once r < B - 1
 
 
@@ -59,7 +60,7 @@ class PlungerSim(TabSim):
         self.sink_max[phase] = max(self.sink_max.get(phase, -9.), self.sink_rel())
         if not self.pressed and r >= p.B - 1e-6:
             self.pressed = True; self.rest = 0. if self.rest > 0 else p.latch; self.log.append((round(d.time, 3), "latched" if self.rest > 0 else "extended", round(self.sink_rel(), 2)))
-        elif self.pressed and r < (p.B - 1.0 if p.rearm < 0 else p.rearm if self.rest <= 0 else p.B - .5*(p.B - p.latch)):
+        elif self.pressed and (self.sink_rel() - p.c < p.B - p.rearm_h if p.rearm_h >= 0 and (p.rearm < 0 or self.rest > 0) else r < (p.B - 1.0 if p.rearm < 0 else p.rearm if self.rest <= 0 else p.B - .5*(p.B - p.latch))):
             self.pressed = False
         if p.lost_motion:
             if r > self.last_r and self.last_r < p.r_close <= r:

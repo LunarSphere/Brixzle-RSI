@@ -128,3 +128,11 @@ def test_station_with_ideal_plunger_picks_up_30_mm_off():
     s = P.PlungerSim(P.Plunger(c=-.5, B=3.5, latch=3., r_close=.8, r_open=2.5), where="station", station=G.S.StationParams(down=-8.), drone=G.Drone(att=(.2, 4e-3)))
     r = P.station_pickup(s, dx=-30)
     assert r["ok"] and r["hang_off_mm"] < 3 and r["rest"] == 3.0
+
+
+def test_plunger_group_fits_the_mass_budget():
+    import g2_weight as W
+    t = W.totals()
+    assert 1.0 < t["extra_g"] < 3.5                      # a guessed part list, not a design: only the order of magnitude is checked
+    assert t["gripper_g"] <= t["gripper_limit_g"] and t["total_g"] <= 40.0
+

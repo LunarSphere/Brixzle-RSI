@@ -20,7 +20,10 @@ Everything gripper 2 created, so it can be scrapped on its own. Gripper 1 (`clea
 | `g2_config.py` | Predicted, quasi-static 2D free configuration map of one arm against the brick section |
 | `g2_toggle.py` | Over-centre (bistable) arm with a compression spring: torque profile |
 | `g2_plunger.py` | Ideal plunger, push-push latch and lost-motion cam (`PlungerSim`), and the plunger as a real body (`TipSim`) |
-| `results/ITERATIONS.md` | Design iterations 1 to 13: what was run and what failed |
+| `g2_plunger_eval.py` | Seeded 48-case evaluation of the ideal plunger (`--cfg`, `--flight`, `--cases`, `--kind kin|tip`) |
+| `g2_weight.py` | Predicted mass of the plunger group from guessed part sizes |
+| `results/ITERATIONS.md` | Design iterations 1 to 21: what was run and what failed |
+| `results/confirm-9300-rearm0.3.json`, `results/confirm-9300-latchedlockout.json` | The two 48-case confirm runs on seed 9300 (copies of `runs/gripper2-20261216T195427Z-confirm-9300/result.json` and `...T200939Z-confirm-9300-latchedlockout/result.json`) |
 | `test_gripper2.py` | Tests |
 | `results/baseline-g1-tilt-seed7000.json` | Gripper 1 re-run with tilt (copy of `runs/gripper2-20261216T054608Z-baseline-g1-tilt/result.json`) |
 | `results/mip-check.json` | The MIP equation check: not reproduced |

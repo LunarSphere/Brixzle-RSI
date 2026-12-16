@@ -144,3 +144,61 @@ What the failures look like:
 - I cannot separate the effect of the slow climb from that of the new seed: the two runs differ in both, and run B is worse on the stack. I did not investigate the 12 mm lift.
 
 Result: **only pickup (run A) and overhang 3 (run A) reach the 95% bar; no run passes all targets.**
+
+---
+
+# Iterations 16 to 21: fixing the release of the ideal plunger (user's goal prompt, 2026-12-16)
+
+All MuJoCo numbers are **simulated, uncalibrated contact**; the plunger, latch and cam are still **ideal** (`g2_plunger.py`); the drone attitude gains (0.2, 4e-3) are still a guess. Every run directory is in `runs/gripper2-*` (git-ignored); the two 48-case confirm runs are copied to `results/`. The evaluation now takes `--cfg`, `--flight` and `--cases` (`g2_plunger_eval.py`). Pickup and place samples are the seeded ones of `g2_evaluate.py`; a pass means an observed rate of at least 95%.
+
+## What the stack failures were
+
+Traced one by one with the sink logged per phase (`sink_max` in each row of `result.json`).
+
+- **Stack "caught: drone did not get away"** (old stroke, c+B = 3.0 mm): `runs/gripper2-20261216T191130Z-sweep-base-stack24` (seed 9100, 24 samples) is 20/24. In every failure the gripper sank only 2.3 to 2.7 mm in the unload phase, below the stop at 3.0 mm, so the plunger never reached its stop, the latch never toggled and the arms stayed closed. Every success sank 3.0 to 3.4 mm. The "brick lifted 12 mm" cases are the same: arms closed, drone climbs with the brick.
+- **Fix 1, shorter stroke** (c -0.5, B 2.5, latch 2.3, r_close 0.6, r_open 2.0; stop at c+B = 2.0 mm): stack 23/24 on the same 24 samples (`...191312Z-sweep-B2.5-stack24` and `...191710Z-sweep-B2.5-ro2.0`; r_open 1.7 and 2.0 give the same 23/24; r_open 1.4 with r_close 0.8 gives 20/24, `...191446Z-sweep-B2.5-stack24`: it opens too late). The one miss never reaches the unload phase (the brick does not seat at dx -12, dy -16, yaw -4.5).
+- **The slow first climb (creep) is not the cause**: with the new stroke, seed 9200, the same 24 samples with creep 0.02 m/s for 0.3 s (`...192014Z-B2.5-creep`) and without (`...192425Z-B2.5-nocreep`) give identical counts: pickup 24/24, stack 23, overhang 1/2/3 19, 20, 20 of 24. So the earlier run B (worse stack) differed because of the seed, not the creep.
+- **A bounce toggles the latch twice** (overhang 1, sample dx 2.1, dy 2.5, trace of `...192014Z-B2.5-creep`): the first press unlatches and the arms start to open, the drone rebounds (sink 2.59 to 0.99 mm), and the second press latches the arms closed again. Fix 2, a re-arm rule (`rearm` 0.3 mm: armed again only once r is back within 0.3 mm of its rest): overhang 1/2/3 20, 22, 22 of 24, stack 23 (`...193348Z-B2.5-rearm0.3`, seed 9200, 24 samples).
+- **Pressing before the brick is seated**: with the stop at 2.0 mm, a few overhang samples (dx -28; dx +25, dy -24) press the plunger during the settle phase, when the drone pushes the brick into the seat (settle sink up to 2.6 mm), so the arms open early and the brick is not released at its seat (3 to 4 of 24 per overhang). Gripper 1 (no plunger, same drone, same flight) seats those samples. Raising the stop (c = 0.0 and 0.25, c+B 2.5 and 2.75) does not help: the stack then fails where the unload sink is only 2.2 to 2.3 mm (stack 22/24 and 21/24, `...194148Z-B2.5-c0.0`, `...194508Z-B2.5-c0.25`). The window between "pressed too early in settle" (up to 2.6 mm) and "not pressed in unload" (down to 1.8 mm) overlaps, so no single stop height removes both.
+- **Cam torque**: dropping the cam's torque once the arms are closed (`free_closed_deg` 1.5, so the nuts and the weight lock act alone, as a slot with play would) changed nothing outside noise (stack 22, overhang 1 21, overhang 3 23 of 24, `...194856Z-B2.5-free`). An ablation on one sample (dx 5.1, dy 24.2, yaw 4.0, overhang 1) seated or failed depending on small changes, so those edge samples are chaotic; I did not run a torque sweep (T_Nm), see "not done".
+
+## The fresh-seed confirm (seed 9300, 48 per case; Wilson 95%)
+
+| Case | `...195427Z-confirm-9300` (stop 2.0, re-arm 0.3) | `...200939Z-confirm-9300-latchedlockout` (+ lockout 1.5 when latched) |
+|---|---|---|
+| Pickup (station) | 1/48 [0.004, 0.109] | 22/48 [0.326, 0.597] |
+| Stack | 45/48 [0.832, 0.979] | 45/48 [0.832, 0.979] |
+| Overhang 1 | 44/48 [0.804, 0.967] | 42/48 [0.753, 0.941] |
+| Overhang 2 | 44/48 [0.804, 0.967] | 43/48 [0.778, 0.955] |
+| Overhang 3 | 44/48 [0.804, 0.967] | 42/48 [0.753, 0.941] |
+
+**Nothing reaches the 95% bar on the fresh seed (it needs 46 of 48).** Placement is 87.5 to 93.8%; pickup broke with the shorter stroke. The old stroke (B 3.5, run A, seed 9100) passed pickup (48/48) and overhang 3 but had stack 39/48.
+
+**Why pickup broke** (trace of one failure in the second run, pickup sample dx -4.3, dy 8.6): the first press latches at 1.061 s (sink 2.03 mm); the drone rebounds off the plunger's stop (sink 2.0 to 0.46 mm in 0.1 s; the ideal stop is a 1500 N/m spring) and presses again at 1.156 s, which toggles the latch back to extended and opens the arms. Of the 26 failures, 19 end with the plunger extended (rest 0) and the arms open at landing, 5 with it extended after closing at landing, 2 latched. The old stroke hid this: with the old rule a latched plunger could never be armed again, which a real push-push latch cannot do. A real latch toggles on every press, so **the stop must not bounce the drone**: a damped (TPU) stop, or a lockout that needs the plunger fully released (here a rebound of 1.6 mm already re-arms it at the lockout of 1.5 mm). I did not test either.
+
+## Weight (predicted from guessed part sizes, `g2_weight.py`, test `test_plunger_group_fits_the_mass_budget`)
+
+Plunger group on top of gripper 1's 11.76 g: 3 mm carbon rod 40 mm 0.44 g, ball foot 0.04 g, steel spring 0.15 g (guess), heart-cam plate 0.58 g, steel wire follower 0.04 g, yoke 0.24 g, housing on the spine 0.5 g (guess), arm slots and pins 0.1 g (guess): +2.09 g, gripper 13.85 g (limit 15.35 g), with the brick 38.50 g of 40 g. These sizes are placeholders: no latch exists, nothing was weighed.
+
+## Energy check for the cam (predicted, quasi-static; hand calculation, not in a file)
+
+Gripper 1's arm opening moment is about 20 g mm per pair near closed (`design.balance`), about 0.2 mN m. Swinging two pairs 30 deg (0.52 rad) against that alone is about 0.2 mJ, plus hinge friction (unknown). The drone's weight on the plunger, about 0.4 to 0.5 N over a 1 to 2 mm stroke, gives 0.4 to 1 mJ. So a mechanical cam is not excluded, but it has little margin and the ideal servo's 3 mN m cap is far above what the press can give. This was not tested in MuJoCo (no T_Nm sweep).
+
+## Step 2 (a physical plunger tip): not done, with one finding
+
+I did not re-run `--kind tip`. The brick's top has no flat area to put a foot on: a height map of the STL (1 mm grid, every cell within 0.15 mm/mm of level) found no patch of 12 cells or more. The pit is a V-groove along y (floor 5.9 mm at x = 20, rising about 1.1 mm per mm on both sides, 8 mm wide only in y). The carry clearance of a latched tip is about the latch height plus c, 2.1 to 2.3 mm here, which a 1.1 slope turns into about 2 mm of sideways play; the brick hangs 2 to 3 mm off in x. So a ball or a flat foot at x = 22 cannot clear in carry; a different carry position or a retracting tip would be needed.
+
+## Status against the targets (seed 9300, 48 per case, simulated, uncalibrated contact, ideal plunger)
+
+- Pickup: fails (22/48 with the best setting here; 48/48 with the old stroke on seed 9100).
+- Stack: 45/48 (93.8%), below 95%.
+- Overhang 1, 2, 3: 42 to 44 of 48 (87.5 to 91.7%).
+- Gripper at most 15.3 g: predicted 13.85 g with a guessed part list.
+- No physical plunger, latch or cam has been designed or simulated, so steps 4 and 5 (CAD, 3mf, ASSEMBLY, SHOPPING_LIST, BENCH_PLAN, REPORT, video) were not started.
+
+## Not done / next
+
+1. A damped stop (or a full-release lockout) so the landing rebound cannot toggle the latch twice; then pickup with the stroke of 2.5 mm.
+2. A flight that seats before the plunger can press (a gentler settle push, or a gate on the press), because the stop height cannot separate settle from unload.
+3. A torque sweep of the cam servo (T_Nm 0.3, 1, 3 mN m) to check that the press can drive the arms.
+4. Only then the heart-cam latch in `g2_graph.py`.
