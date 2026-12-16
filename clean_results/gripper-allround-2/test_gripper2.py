@@ -106,3 +106,15 @@ def test_toggle_torque_is_bistable_with_a_barrier_between_the_stops():
     p = T.profile(t)
     assert 15 < p["barrier_deg"] < 25 and p["closed_hold"] > 1 and p["open_hold"] > 1
     assert t.torque(5.) < 0 < t.torque(28.)                           # closes below the barrier, opens above it
+
+
+def test_ideal_plunger_latch_and_lost_motion_cam_pick_up_and_place_at_no_error():
+    """Simulated, uncalibrated contact, ideal plunger, latch and cam, no position error, one parameter set: it closes on the brick,
+    lifts it, and after the carried brick is set on the stack it opens and the drone flies away from a seated brick."""
+    import g2_plunger as P
+    from g2_tabs import Flight
+    cfg = dict(c=-.5, B=3.5, latch=3., r_close=.3, r_open=2.5)
+    r = P.PlungerSim(P.Plunger(**cfg)).pickup_seated(save=False, t_max=12)
+    assert r["lifted_mm"] > 30 and r["hang_off_mm"] < 6 and r["hang_deg"] < 8
+    q = P.PlungerSim(P.Plunger(start_latched=True, **cfg), where="stack").place(t_max=14, fl=Flight(unload_s=.5))
+    assert q["outcome"] == "seated" and q["away_mm"] > 100

@@ -68,3 +68,37 @@ C. **The brick hangs rolled with an idealised flip-flop**, so even a perfect tri
 1. Design the real push-push element (flat profiles, PLA or TPU plus one steel spring) and check it in `g2_graph.py` before MuJoCo, then replace the ideal `FlipFlop` with its geometry.
 2. First fix the roll and 7 mm offset with the ideal flip-flop (sweep the closing torque, finger_in, hinge stop stiffness), since a real latch will not be better than the ideal one.
 3. Only then spend CAD time.
+
+
+---
+
+# Iterations 10 to 13: the plunger, a push-push memory and a lost-motion cam (user: "Go on with the real push-push latch")
+
+Labels as above: MuJoCo numbers are **simulated, uncalibrated contact**, single runs. The plunger, the latch and the cam are **ideal** here
+(a kinematic function of the sink, or a plunger body with a latch stop, driving the arm hinges with a servo): no latch geometry exists yet.
+Code: `g2_plunger.py` (`PlungerSim`, `TipSim`); test `test_ideal_plunger_latch_and_lost_motion_cam_pick_up_and_place_at_no_error`.
+
+| # | Idea | Result |
+|---|---|---|
+| 10 | Ideal flip-flop, sweep of friction, closing torque and press depth | The hang offset of 4 to 8 mm and 4 to 5 deg is a real resting posture, not a swing (it is the same after 3 s of hover), and it changes with friction and torque. It is the same chaotic hooking of the fingers without a station, not a flaw of the trigger |
+| 11 | Plunger with a push-push memory: the tip presses the brick (retraction r), a press to the stop B toggles its rest position between extended (0) and latched (`latch`); a continuous cam maps r to the arm angle | Pickup closes and lifts (hang 2.5 mm and 2.4 deg at c = 0), but **release fails**: with a continuous cam the arms open only when r has fallen back to about 0.5 to 1 mm, which is where the hooks already carry the brick, so the brick comes up with the drone (problem (a) again) |
+| 12 | The sink limit: with the arms closed, the gripper cannot sink more than about 3.8 mm on the stack, because the closed fingers land on the wing of the brick below (`place`, contacts at the stall: P0_2 and P1_2 on brick0 and brick1) | The stroke of a plunger, c + B, must fit in about 3.5 mm. Gripper 1's "sink about 2 mm" is the same limit |
+| 13 | **Lost-motion cam**: a slot with play. The arms are driven closed when r rises through `r_close`, and driven open when r falls through `r_open` (> `r_close`); between the two nothing drives them (the nuts and the weight lock act) | **A full cycle closes, carries and releases, at no position error, in every one of 24 parameter sets** (c in -1, -0.5, 0; B in 3, 3.5; r_close 0.3, 0.8; r_open from B-1 to B-0.7; latch B-0.5). Pickup lifted 54 mm with the brick hanging 1.9 to 2.6 mm and 1.8 to 2.5 deg off (gripper 1: median 1.0 mm and 0.8 deg), and the placement on the stack seated at 0.0 mm error. The arm opening starts at the plunger's r_open, which is early enough in the rise, before the hooks take the weight |
+
+## What this changes in the picture
+
+- The memory plus the lost-motion cam is the mechanism that answers findings A and (a): the state is held by the latch, closing is driven on the way in, opening is driven on the way out, early in the rise, so no knife-edge and no waiting for the nuts.
+- **It only works if the plunger's sink reading is right to about 1 mm.** Two things break that with this brick.
+
+## Why it does not pass the pickup targets yet (the new findings)
+
+D. **No centring.** At pickup the drone is up to 30 mm off. With the ideal (kinematic) plunger, single runs with the arms driven, no latch geometry: dx 10, -10, 30, dy 10, -10, 30 and yaw +5 all failed (the brick was not lifted); yaw -5 lifted it hanging 10.8 mm and 7.5 deg off; roll +5, 8.8 mm and 7.4 deg; roll -5, 6.2 mm and 4.0 deg; pitch +5, hang 80.8 mm; pitch -5, 0.8 mm and 0.5 deg (the only one inside 6 mm and 8 deg). The fingers sit at the brick's peaks, where the brick's top changes about 1 mm per mm along x, and the finger tips need to be under the wings to within a few mm across. Gripper 1 gets that from its station; gripper 2 has nothing that centres it.
+E. **The brick has no flat top to sense the sink on.** At the pit (x = 22, y = 0) the brick falls about 1.1 mm per mm of x and 1.2 to 1.7 mm per mm of y (rays through the STL), and everywhere else it is a 45 degree slope. A plunger whose ball is 4 mm off in x (which is where the drone had drifted by the end of the descent) touches the slope 7 mm too high and presses the plunger. With the real plunger body (`TipSim`, spring 20 N/m, damping 0.15 N s/m, 2 mm ball) the arms closed 7 mm above the carrying height and landed on the wing top. In placement the brick hangs 2 mm off in x, which is a 2 mm error in the plunger reading, bigger than the 1 mm windows of the cam; the placement with the real plunger body did not toggle.
+
+So the push-push plus lost-motion cam is sound in the ideal case, but its trigger needs a sink reference that is not a slope of this brick, and the pickup needs a separate centring stage, as the station is for gripper 1.
+
+## Next, if continued (in order of value)
+
+1. Find a flat reference for the plunger: the wing tops under the finger, or a pin that enters the hook region (the sink signal can come from the hooks' own engagement), then redo E.
+2. Add a centring stage for pickup (a cone and the motors-off landing, as gripper 1 does at its station) and repeat D with 48 cases.
+3. Only then design the latch geometry (heart cam in a PLA plate, a steel wire follower) in `g2_graph.py` and go to CAD.

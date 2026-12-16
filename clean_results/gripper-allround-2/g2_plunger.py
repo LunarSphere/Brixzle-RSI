@@ -10,10 +10,15 @@ the gripper sinks (r passes r1..r2) and the latch holds them closed at L; a pres
 way up, when r falls through r2..r1, with the cam driving them (no waiting for the nuts).
 """
 from dataclasses import dataclass
+import xml.etree.ElementTree as ET
+
+import mujoco
+
 import numpy as np
 
 import g2_tabs as X
 from g2_tabs import TabSim, Tab, Flight
+from g2_sim import MM
 
 
 @dataclass(frozen=True)
@@ -69,3 +74,52 @@ class PlungerSim(TabSim):
         if p.stop and over > 0:
             d.xfrc_applied[self.b, 2] += p.k_stop*over
         TabSim.__bases__[0]._step(self, frames, i, phase)
+
+
+@dataclass(frozen=True)
+class Tip:
+    """The plunger as a real body in the scene: a rod with a ball tip that rides in the brick's pit at x = 22, y = 0 (the pit's
+    flat bottom is 8.9 mm up, 8 mm wide, and it rises about 1:1 to the peaks at x = -8 and 50)."""
+    x_brick: float = 22.0
+    bottom_z: float = 8.9         # the pit's lowest point in the brick frame
+    radius: float = 2.0
+    rod_r: float = .75
+    mass_g: float = .6            # carbon rod and ball
+    spring_Nm: float = 20.0       # N per m: the return spring (soft: the drone's weight is 100 times it)
+    latch_Nm: float = 400.0       # N per m: the latch's stop
+    damping: float = .15          # N s per m
+
+
+class TipSim(PlungerSim):
+    """PlungerSim with the plunger modelled in MuJoCo: a slide joint, the return spring, the latch stop, the stop at B, and a ball tip that
+    touches the brick, so the pit can centre the gripper."""
+    def __init__(self, plunger=Plunger(stop=False), tip=Tip(), **kw):
+        self.tip = tip; self._pl0 = plunger
+        super().__init__(plunger, **kw)
+        pb = self.m.body("plug").id                                  # like the arms: collides with the brick only, not with the gripper
+        for g in range(self.m.ngeom):
+            if self.m.geom_bodyid[g] == pb:
+                self.m.geom_contype[g], self.m.geom_conaffinity[g] = 2, 1
+        self.pj = self.m.joint("plug"); self.pq = self.m.jnt_qposadr[self.pj.id]; self.pd = self.m.jnt_dofadr[self.pj.id]
+
+    def _bodies(self, asset, world):
+        super()._bodies(asset, world)
+        d = next(b for b in world.iter("body") if b.get("name") == "drone"); t = self.tip
+        z_top = (t.bottom_z + t.radius + self._pl0.c) - (self.p.zp - self.p.pin_z)          # drone frame: ball centre at carrying height with the tip c above the pit floor
+        pl = ET.SubElement(d, "body", name="plug", pos=f"{(t.x_brick - self.xc)*MM} 0 {z_top*MM}")
+        ET.SubElement(pl, "inertial", mass=str(t.mass_g*1e-3), pos="0 0 .03", diaginertia="2e-8 2e-8 1e-9")
+        ET.SubElement(pl, "joint", name="plug", type="slide", axis="0 0 1", range=f"0 {self._pl0.B*MM}", limited="true", damping=str(t.damping))
+        ET.SubElement(pl, "geom", name="plug_ball", type="sphere", size=str(t.radius*MM), mass="0", group="3", rgba=".9 .9 .2 1", contype="1", conaffinity="1")
+        ET.SubElement(pl, "geom", name="plug_rod", type="capsule", fromto=f"0 0 0 0 0 {(self.p.zp - self.p.pin_z - (t.bottom_z + t.radius + self._pl0.c) + 14)*MM}", size=str(t.rod_r*MM), mass="0", group="3", rgba=".2 .2 .2 1", contype="1", conaffinity="1")
+
+    def set_drone(self, *a, **k):
+        super().set_drone(*a, **k); self.d.qpos[self.pq] = self.rest*MM; mujoco.mj_forward(self.m, self.d)
+
+    def r_now(self):
+        return float(self.d.qpos[self.pq]/MM)
+
+    def _step(self, frames, i, phase):
+        t, d = self.tip, self.d
+        q = d.qpos[self.pq]; rest = self.rest*MM
+        d.qfrc_applied[self.pd] = -t.spring_Nm*q if q >= rest else t.latch_Nm*(rest - q)
+        super()._step(frames, i, phase)

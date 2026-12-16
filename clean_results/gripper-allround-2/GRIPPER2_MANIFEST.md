@@ -19,7 +19,8 @@ Everything gripper 2 created, so it can be scrapped on its own. Gripper 1 (`clea
 | `g2_padkin.py` | Predicted, quasi-static 2D pad kinematics: sink at which a pad touches the brick against arm angle |
 | `g2_config.py` | Predicted, quasi-static 2D free configuration map of one arm against the brick section |
 | `g2_toggle.py` | Over-centre (bistable) arm with a compression spring: torque profile |
-| `results/ITERATIONS.md` | Four design iterations: what was run and what failed |
+| `g2_plunger.py` | Ideal plunger, push-push latch and lost-motion cam (`PlungerSim`), and the plunger as a real body (`TipSim`) |
+| `results/ITERATIONS.md` | Design iterations 1 to 13: what was run and what failed |
 | `test_gripper2.py` | Tests |
 | `results/baseline-g1-tilt-seed7000.json` | Gripper 1 re-run with tilt (copy of `runs/gripper2-20261216T054608Z-baseline-g1-tilt/result.json`) |
 | `results/mip-check.json` | The MIP equation check: not reproduced |
