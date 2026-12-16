@@ -37,7 +37,7 @@ class StationParams:
     nest_y: float = 11.0    # the nest carries the body only: the fingers need the room under the wings
     nest_gap: float = 5.0   # ...and only its flanks: without slots for the leaning teeth the brick lifts straight out
     lever_top: float = 70.5     # height of the see-saw's free end at rest
-    lever_x: tuple = (59.5, 90.0, 115.0)    # its free end, its pivot and the middle of its nuts
+    lever_x: tuple = (59.5, 105.0, 144.5)    # its free end, its pivot and the middle of its nuts
     lever_nuts: int = 2         # M4 nuts, one to a hole
     lever_y: float = 11.5       # its middle, and its width: an open arm's stub is at y = 10, a closed one's at 14.5
     lever_w: float = 13.0

@@ -28,15 +28,17 @@ def samples(n, radius, yaw=5.0, seed=0):
     return np.column_stack([r*np.cos(a), r*np.sin(a), yaw*(2*u[:, 2] - 1), 5 + 35*u[:, 3]]).round(3).tolist()
 
 
-def _sim(where, friction):
-    key = (where, friction)
+def _sim(where, friction, drone=()):
+    key = (where, friction, tuple(sorted(dict(drone).items())))
     if key not in _cache:
-        _cache[key] = M.Sim(where=where, friction=friction)
+        _cache[key] = M.Sim(where=where, friction=friction, drone=M.Drone(**dict(drone)))
     return _cache[key]
 
 
 def job(a):
-    kind, where, smp, kw = a; kw = dict(kw); friction = kw.pop("friction", .35)
+    kind, where, smp, kw = a; kw = dict(kw); friction = kw.pop("friction", .35); drone = kw.pop("drone", {})
+    if drone.get("noise_mm"):
+        kw["noise_seed"] = int(round(1000*(smp[0] + 50)))*1000 + int(round(1000*(smp[1] + 50))) % 1000
     if kind == "free":                                    # the repo's free drop at the same offsets
         key = ("free", where, friction)
         if key not in _cache:
@@ -46,13 +48,19 @@ def job(a):
         r = rig.drop(dict(dx=side*smp[0], dy=smp[1], yaw=smp[2], clear=smp[3], roll=0., pitch=0., vel=[0., 0., 0.]), trace=False)
         out = {"outcome": r["outcome"], "err_mm": r["err_mm"], "ok": r["outcome"] == "seated"}
     elif kind == "pickup":
-        out = _sim("station", friction).pickup(*smp[:3], **kw); out["outcome"] = "picked up" if out["ok"] else "failed"
+        out = _sim("station", friction, drone).pickup(*smp[:3], **kw); out["outcome"] = "picked up" if out["ok"] else "failed"
     elif kind == "carry":
         out = _sim("stack", friction).carry(*smp); out["outcome"] = "held" if out["ok"] else "let go"
     else:
-        fl = replace(M.Flight(), **kw.pop("flight", {})); out = _sim(where, friction).place(*smp[:3], fl=fl, **kw)
+        fl = replace(M.Flight(), **kw.pop("flight", {})); out = _sim(where, friction, drone).place(*smp[:3], fl=fl, **kw)
         out["ok"] = out["outcome"] == "seated" and out["released"]
     return {"kind": kind, "where": where, "sample": smp, "options": a[3], **out}
+
+
+# What the sim can vary about the drone itself, from the stock values in sim.Drone. All sizes are guesses.
+DISTURBED = {"attitude_gains_half": dict(att=(.01, 4e-4)), "attitude_gains_double": dict(att=(.04, 1.6e-3)),
+             "torque_half": dict(torque=(3e-3, 3e-3, 7.5e-4)), "thrust_80pct": dict(thrust_N=.942),
+             "noise_3mm": dict(noise_mm=(3., .5)), "noise_8mm": dict(noise_mm=(8., 1.5))}
 
 
 def sets(n, seed):
@@ -64,6 +72,8 @@ def sets(n, seed):
             "mu0.2": over("place", half, friction=.2), "mu0.5": over("place", half, friction=.5),
             "no_altitude_check": over("place", half, flight=dict(gate=0.)),
             "altitude+1mm": over("place", half, z_bias=1.), "altitude-1mm": over("place", half, z_bias=-1.),
+            **{name: [("pickup", "station", s, dict(drone=d)) for s in samples(n, 30, seed=seed + 4)] + over("place", half, drone=d)
+               for name, d in DISTURBED.items()},
             "carry": [("carry", "stack", [g, 0., 0.], {}) for g in (.1, .2, .5, 1., 1.5, 2., 3.)]
                      + [("carry", "stack", [1., sg, h], {}) for sg in (.1, .2, .3, .4) for h in (0., 90., 180., 270.)]}
 
@@ -78,7 +88,10 @@ def main():
     a = ap.parse_args(); allsets = sets(a.n, a.seed); chosen = a.sets.split(",")
     root = Path(__file__).resolve().parents[2]; out = root/"runs"/f"gripper-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{a.name}"; out.mkdir(parents=True)
     git = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    result = {"label": "simulated, uncalibrated contact", "commit": git, "seed": a.seed, "n": a.n, "settings": M.settings(), "sets": {}}
+    diff = subprocess.run(["git", "-C", str(root), "diff", "HEAD"], capture_output=True, text=True).stdout
+    if diff:                                              # the commit alone would not reproduce this run
+        (out/"uncommitted.diff").write_text(diff)
+    result = {"label": "simulated, uncalibrated contact", "uncommitted_changes": bool(diff), "commit": git, "seed": a.seed, "n": a.n, "settings": M.settings(), "sets": {}}
     with ProcessPoolExecutor(a.workers) as ex:
         for name in chosen:
             t = time.time(); rows = list(ex.map(job, allsets[name], chunksize=1)); by = {}

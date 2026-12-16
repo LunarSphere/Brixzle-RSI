@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 
 import mujoco
 import numpy as np
+from scipy.signal import lfilter
 from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation as R
 
@@ -35,6 +36,18 @@ class Drone:
     tilt: float = .25               # largest sideways force, as a share of the thrust (14 deg)
     torque: tuple = (6e-3, 6e-3, 1.5e-3)            # N m, roll and pitch, yaw (guesses; yaw below the 2 mN m predicted)
     att: tuple = (.02, 8e-4)        # N m/rad, N m s/rad (guesses)
+    noise_mm: tuple = (0., 0.)      # std of a slowly wandering position error the drone cannot see: (x and y each, z)
+    noise_s: float = .5             # its correlation time (guess)
+
+
+def position_noise(drone, seed, n, dt):
+    """(n, 3) mm: a seeded, first-order wandering error of the drone's own position estimate."""
+    std = np.array([drone.noise_mm[0], drone.noise_mm[0], drone.noise_mm[1]], float)
+    if not std.any():
+        return np.zeros((n, 3))
+    rng = np.random.default_rng(seed); a = math.exp(-dt/drone.noise_s); w = rng.standard_normal((n, 3))
+    w[1:] *= math.sqrt(1 - a*a)
+    return lfilter([1.], [1., -a], w, axis=0)*std
 
 
 @dataclass(frozen=True)
@@ -156,8 +169,10 @@ class Sim:
         pos, r = self.pose(); bp, bq = body_pose(self.d, self.info, self.j); br = R.from_quat(np.roll(bq, -1))
         e = r.inv().apply(bp - pos) + self.to_drone(); return float(np.linalg.norm(e)), float(math.degrees((r.inv()*br).magnitude()))
 
+    err = np.zeros(3)              # mm, the drone's position error right now
+
     def control(self, tgt, vel, mass, yaw=0., acc=(0., 0., 0.)):
-        d, c = self.d, self.drone; pos = d.qpos[self.q:self.q+3]; v = d.qvel[self.v:self.v+3]
+        d, c = self.d, self.drone; pos = d.qpos[self.q:self.q+3] + self.err*MM; v = d.qvel[self.v:self.v+3]
         f = np.array(c.kp)*(tgt - pos) + np.array(c.kd)*(np.asarray(vel) - v) + self.mg*np.asarray(acc); f[2] += mass*G0
         f[2] = np.clip(f[2], 0, c.thrust_N); f[:2] = np.clip(f[:2], -c.tilt*f[2], c.tilt*f[2])
         r = self.pose()[1]; e = (R.from_euler("z", yaw)*r.inv()).as_rotvec(); w = r.apply(d.qvel[self.v+3:self.v+6])
@@ -173,7 +188,7 @@ class Sim:
         return T.pose_error(F, B0, self.d, self.info, self.j, self.target, ref)
 
     # --- tests -------------------------------------------------------------------------------
-    def place(self, dx=0., dy=0., yaw=0., z_bias=0., fl=Flight(), frames=None, height=15., t_max=20.):
+    def place(self, dx=0., dy=0., yaw=0., z_bias=0., fl=Flight(), frames=None, height=15., t_max=20., noise_seed=0):
         """Carry the brick to the seat and put it down. dx, dy, yaw: the drone's constant error (mm, deg);
         z_bias: the error of its altitude (mm)."""
         m, d = self.m, self.d; mujoco.mj_resetData(m, d)
@@ -186,7 +201,9 @@ class Sim:
         z_seat = (pos[2] + self.to_drone()[2])*MM; tgt = o.copy(); dt = m.opt.timestep; yr = math.radians(yaw)
         phase, t0, still, n = "hold", 0., 0., 0; out = {"held": False, "released": False}
         ring = np.array([(0, 0), (8, 0), (-8, 0), (0, 8), (0, -8), (8, 8), (-8, -8)])*MM
+        noise = position_noise(self.drone, noise_seed, int(t_max/dt), dt)
         for i in range(int(t_max/dt)):
+            self.err = noise[i]
             t = i*dt; vel = np.zeros(3); acc = np.zeros(3); mass = self.mg + self.mb; yw = yr
             if phase == "hold":
                 if t > .4:
@@ -198,7 +215,7 @@ class Sim:
                     phase, t0 = "settle", t
                 if phase == "settle":
                     w = 2*math.pi*4*(t - t0); acc[:2] = fl.shake*math.sin(w), fl.shake*math.sin(.73*w); yw = yr + math.radians(4)*math.sin(w/2)
-                    at_seat = abs((d.qpos[self.q+2] - z_seat)/MM + z_bias) < fl.gate if fl.gate else True
+                    at_seat = abs((d.qpos[self.q+2] - z_seat)/MM + z_bias + self.err[2]) < fl.gate if fl.gate else True
                     if at_seat and t - t0 > .2:
                         out["before"] = np.round([*self.seat_error()[0], self.seat_error()[1]], 1).tolist()
                         phase, t0 = "unload", t; tgt = d.qpos[self.q:self.q+3].copy()
@@ -230,14 +247,16 @@ class Sim:
         fl = self.info["floor"]
         return any(fl in (c.geom1, c.geom2) and self.brick in (self.m.geom_bodyid[c.geom1], self.m.geom_bodyid[c.geom2]) for c in self.d.contact[:self.d.ncon])
 
-    def pickup(self, dx=0., dy=0., yaw=0., climb=.15, brick_off=(0., 0.), frames=None, t_max=25.):
+    def pickup(self, dx=0., dy=0., yaw=0., climb=.15, brick_off=(0., 0.), frames=None, t_max=25., noise_seed=0):
         """Land on the station (dx, dy, yaw off), then climb. Succeeds if the brick hangs where it should at the end."""
         m, d = self.m, self.d; mujoco.mj_resetData(m, d); pos, quat = F.seat_pose(B0, self.target); pos = np.asarray(pos, float)
         activate(m, d, self.info, self.j, pos + [brick_off[0], brick_off[1], .2 + 2*np.abs(brick_off).max()], quat)
         land = pos + self.to_drone(self.st.down); rz = R.from_euler("z", yaw, degrees=True)
         self.set_drone(land + [dx, dy, 35. + (self.st.capture + 5)*math.tan(math.radians(self.st.slope))], rz, self.p.open_deg); o = d.qpos[self.q:self.q+3].copy(); tgt = o.copy()
         dt = m.opt.timestep; phase, t0, still, n, empty = "land", 0., 0., 0, 0; yr = math.radians(yaw); out = {}
+        noise = position_noise(self.drone, noise_seed, int(t_max/dt), dt)
         for i in range(int(t_max/dt)):
+            self.err = noise[i]
             t = i*dt; vel = np.zeros(3)
             if phase == "land":
                 vel[2] = -.12; tgt[2] = max(tgt[2] - .12*dt, d.qpos[self.q+2] - .2); mass = self.mg
@@ -250,7 +269,7 @@ class Sim:
                     phase, t0 = "land", t
             elif phase == "rest":                         # motors off: it stands on the ledges
                 mass = 0.; tgt = d.qpos[self.q:self.q+3].copy(); tgt[2] -= .02
-                if t - t0 > .4 and (abs(self.pose()[0][2] - land[2]) > 1.2 or math.degrees(np.linalg.norm(self.pose()[1].as_rotvec()[:2])) > 3):
+                if t - t0 > .4 and (abs(self.pose()[0][2] - land[2] + self.err[2]) > 1.2 or math.degrees(np.linalg.norm(self.pose()[1].as_rotvec()[:2])) > 3):
                     # its altitude or tilt says it is caught: back off, level, try again
                     phase, t0 = "back off", t; n += 1; tgt = d.qpos[self.q:self.q+3].copy()
                     yr = math.radians((4, -4, 0)[n % 3])             # each try a little differently
@@ -273,7 +292,7 @@ class Sim:
     def carry(self, down_g, side_g, heading=0., seconds=.6):
         """Hold the drone still and turn gravity into what the brick feels in a manoeuvre: down_g along the drone's
         own down axis, side_g across it. 1, 0 is hover. Returns whether the brick still hangs."""
-        m, d = self.m, self.d; mujoco.mj_resetData(m, d); m.opt.gravity[:] = 0, 0, -G0
+        m, d = self.m, self.d; mujoco.mj_resetData(m, d); m.opt.gravity[:] = 0, 0, -G0; self.err = np.zeros(3)
         for k, b in enumerate(self.placed):
             activate(m, d, self.info, k, *F.seat_pose(B0, b))
         c = np.array([0., 0., 600.]); activate(m, d, self.info, self.j, c, [1, 0, 0, 0]); self.set_drone(c + self.to_drone()); o = d.qpos[self.q:self.q+7].copy()

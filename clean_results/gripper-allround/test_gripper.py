@@ -159,3 +159,21 @@ def test_printed_station_parts_stand_inside_their_pockets():
     for name in ("nest", "see-saw-stand"):
         b, q = parts[name][0].BoundingBox(), foot[name].bounds
         assert b.xmin >= q[0] - .01 and b.xmax <= q[2] + .01 and b.ymin >= q[1] - .01 and b.ymax <= q[3] + .01, name
+
+
+def test_a_rough_surface_pickup_that_used_to_jam_now_works():
+    """Seed 3000, friction 0.5: with the see-saw's pivot at x = 90 it tilted about 28 deg and one pair never closed."""
+    import sim as M
+    r = M.Sim(P, "station", friction=.5).pickup(14.301, -14.142, -.151, climb=.05)
+    assert r["ok"], r
+
+
+def test_position_noise_is_seeded_and_off_by_default():
+    import sim as M
+    assert M.Drone().noise_mm == (0.0, 0.0)
+    quiet = M.position_noise(M.Drone(), seed=1, n=5, dt=.1)
+    assert not quiet.any()
+    noisy = M.Drone(noise_mm=(5.0, 1.0))
+    a, b = M.position_noise(noisy, 1, 20000, .01), M.position_noise(noisy, 1, 20000, .01)
+    assert np.array_equal(a, b) and not np.array_equal(a, M.position_noise(noisy, 2, 20000, .01))
+    assert a.std(0) == pytest.approx([5.0, 5.0, 1.0], rel=.25)
