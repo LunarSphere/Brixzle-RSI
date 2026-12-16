@@ -157,3 +157,13 @@ def test_confirm_9500_record_matches_its_summary():
         rows = [x for x in r["rows"] if x["task"] == task and x["where"] == where]
         assert s["n"] == len(rows) == 48 and s["ok"] == sum(x["ok"] for x in rows)
     assert [r["summary"][k]["ok"] for k in ("pickup:station", "place:stack", "place:overhang1", "place:overhang2", "place:overhang3")] == [43, 45, 45, 44, 44]
+
+
+def test_confirm_9600_record_matches_its_summary():
+    r = json.loads((Path(__file__).parent/"results"/"confirm-9600.json").read_text())
+    assert r["seed"] == 9600 and r["n"] == 48 and r["plunger"]["k_stop"] == 300
+    for key, s in r["summary"].items():
+        task, where = key.split(":")
+        rows = [x for x in r["rows"] if x["task"] == task and x["where"] == where]
+        assert s["n"] == len(rows) == 48 and s["ok"] == sum(x["ok"] for x in rows)
+    assert [r["summary"][k]["ok"] for k in ("pickup:station", "place:stack", "place:overhang1", "place:overhang2", "place:overhang3")] == [46, 44, 44, 44, 45]

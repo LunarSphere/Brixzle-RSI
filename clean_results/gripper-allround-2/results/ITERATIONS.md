@@ -295,3 +295,57 @@ So the honest summary: stack and overhang 3 are at about 96%, overhangs 1 and 2 
 1. The corner samples (|dx| about 28 with large |dy| and tilt) fail on every overhang and on pickup with tilt; gripper 1 itself is at 22 to 23 of 24 there (`results/baseline-g1-tilt-seed7000.json`), so part of this is the brick's own window, not the plunger.
 2. Pickup on tilted landings: the arms do not close within 0.5 s (10 to 14 deg open). Try a longer rest on the station, or the stop slightly lower so a 1.85 to 1.98 mm landing still presses.
 3. Cam torque sweep (T_Nm), then the latch geometry in `g2_graph.py`.
+
+---
+
+# Iteration 29: the tilted pickups (user: "Yes, fix the tilted pickups")
+
+Simulated, uncalibrated contact; ideal plunger, latch and cam. Traces are scratch scripts; the numbers are read from them and from the run files.
+
+## Cause
+
+Trace of a seed 9500 failure (dx 7.5, dy 16.9, yaw -4.7, pitch -4.4): at the 0.5 s rest the arms sit at 10 and 14.5 deg under the full 3 mN m drive. A contact dump at that moment shows the fingers P and M touching the **brick's wing edge** (y = +-28 mm, z 59 to 61 mm), not swinging under it, with the brick hanging 6.8 mm off and the drone pitched -3 deg: the two finger pairs sit at different heights (about 1.5 mm for pitch 3 deg over the hub spacing, my estimate) and the plunger's stop (2.0 mm, nearly rigid at 1500 N/m) ends the sinking at about 2.3 mm, too shallow for the higher pair. With the old stop (3.0 mm, B 3.5) the same kind of pickup passed (48/48, seed 9100), but the placement needs the short stroke.
+
+## Fix: a softer stop
+
+`k_stop` (force per overtravel past the stop) 1500 -> **300 N/m**, damping unchanged (10 N s/m). The drone's weight on the plunger at pickup then sinks the gripper deeper; the lighter unload press still reaches the stop. Pickup only, seed 9500, 48 samples: k_stop 300 **46/48** (`runs/gripper2-20261216T214402Z-pk-kstop300`), 600 45/48 (`...214517Z-pk-kstop600`), 1500 43/48 (`...213126Z-confirm-9500`). Seed 9500 was the diagnosis seed.
+
+## Fresh seed 9600, 48 per case (`runs/gripper2-20261216T214706Z-confirm-9600`, copy in `results/confirm-9600.json`)
+
+Config: c -0.5, B 2.5, latch 2.3, r_close 0.6, r_open 2.0, re-arm 0.3 / lockout 1.5, `b_stop` 10, `k_stop` 300, `drive_until`, `dwell_s` 0.2, `hold_Nm` 0.0005, `open_after_unlatch`; unload 0.8 s.
+
+| Case | Result | Wilson 95% | 95% bar |
+|---|---|---|---|
+| Pickup | 46/48 (95.8%) | [0.860, 0.988] | pass |
+| Stack | 44/48 (91.7%) | [0.804, 0.967] | fail |
+| Overhang 1 | 44/48 (91.7%) | [0.804, 0.967] | fail |
+| Overhang 2 | 44/48 (91.7%) | [0.804, 0.967] | fail |
+| Overhang 3 | 45/48 (93.8%) | [0.832, 0.979] | fail |
+
+The two pickup failures are the same two samples as on seed 9500 (dy -12 with pitch 3.6, and dy 23.7 with pitch 4.5), with the arms closed and the brick lifted but hanging 16 mm and 15 deg off. A trace of the second shows the brick already hanging 11.9 mm and 6.1 deg off at the station (the nest did not centre the drone at dy 23.7 with 4.5 deg of pitch) and swinging to 15.9 mm and 14.5 deg on the lift. That is the station's centring limit, shared with gripper 1 (gripper 1 with tilt: 46/48, `results/baseline-g1-tilt-seed7000.json`), not a plunger problem.
+
+The placement misses are four or five window-corner samples that repeat across cases (|dx| 19 to 29 with |dy| 12 to 27 and tilt 3 to 5 deg): "fell" off the seat after the arms opened (release sink 2.3 to 3.8 mm), "kept" because the brick never seated, and "wrong valley". Gripper 1 misses the same kind of corners (23, 23, 23, 22 of 24).
+
+## Pooled results
+
+| Case | Seeds | n | Observed | Wilson 95% |
+|---|---|---|---|---|
+| Pickup | 9500 (k_stop 300 re-run) + 9600 | 96 | 92 (95.8%) | [0.898, 0.984] |
+| Stack | 9400 + 9500 + 9600 | 144 | 136 (94.4%) | [0.894, 0.972] |
+| Overhang 1 | same | 144 | 135 (93.8%) | [0.885, 0.967] |
+| Overhang 2 | same | 144 | 134 (93.1%) | [0.877, 0.962] |
+| Overhang 3 | same | 144 | 137 (95.1%) | [0.903, 0.976] |
+
+Caveats: the three placement runs use different settings (9400: before `open_after_unlatch` and with k_stop 1500; 9500: k_stop 1500; 9600: k_stop 300), so the pooled placement rate is a mixture; the pickup pool includes the seed used for diagnosis.
+
+## Status against the targets (simulated, uncalibrated contact, ideal plunger)
+
+- Pickup within 30 mm, 5 deg, 5 deg: 95.8% pooled, passes on the fresh seed 9600 (46/48) with the lower Wilson bound at 0.86.
+- Placements: 93 to 95% pooled, 91.7 to 93.8% on the fresh seed 9600; **below the 95% bar** on the fresh seed, at the bar pooled only for overhang 3.
+- The residual misses are mostly window corners where gripper 1 also fails, so a bar of 95% on the full window may be out of reach for any gripper with this brick and this flight; I did not check gripper 1 on these seeds with the current flight.
+- Weight: 13.85 g predicted of 15.3 (guessed parts). No physical plunger, latch or cam exists; steps 4 and 5 are not started.
+
+## Next
+
+1. Run gripper 1 (no plunger) on seed 9600's placement samples with the same flight, to see how much of the miss rate is the window and how much the plunger.
+2. Cam torque sweep (T_Nm), then the latch geometry in `g2_graph.py` with the dwell element, the spring-loaded link, the damped soft stop (300 N/m, 10 N s/m) and the exit-path open drive as requirements.
