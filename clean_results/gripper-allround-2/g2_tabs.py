@@ -91,7 +91,7 @@ class TabSim(G.Sim):
                 self.d.qfrc_applied[self.m.jnt_dofadr[self.m.joint(j).id]] = -f.close_Nm if self.ff_closed else f.open_Nm
         super()._step(frames, i, phase)
 
-    def pickup_seated(self, dx=0., dy=0., yaw=0., roll=0., pitch=0., fl=Flight(), t_max=12., max_sink=25., frames=None, save=True, tag="tabs", creep=None, creep_mm=0., land_s=0., hover_s=.6):
+    def pickup_seated(self, dx=0., dy=0., yaw=0., roll=0., pitch=0., fl=Flight(), t_max=12., max_sink=25., frames=None, save=True, tag="tabs", creep=None, creep_mm=0., land_s=0., hover_s=.6, settle_s=0., soft_N=0.):
         """Land the open gripper on the brick seated in its base (drone dx, dy mm and yaw, roll, pitch deg off), then climb."""
         m, d = self.m, self.d; mujoco.mj_resetData(m, d)
         for k, b in enumerate(self.placed):
@@ -105,7 +105,11 @@ class TabSim(G.Sim):
         phase, t0, still, z_stall, out, t = "descend", 0., 0., None, {"arms_climb_5_deg": None, "arms_climb_12_deg": None, "stalled": False}, 0.
         for i in range(int(t_max/dt)):
             t = i*dt; vel = np.zeros(3); mass = self.mg; qz = d.qpos[self.q+2]
-            if phase == "land":                                     # motors off: the gripper's weight is on the brick
+            if phase == "settle":                                   # thrust cut to leave soft_N of the weight on the brick: it lets the tip slide to the pit's centre
+                mass = max(self.mg - soft_N/9.81, 0.); tgt = d.qpos[self.q:self.q+3].copy(); tgt[2] -= .02
+                if t - t0 > settle_s:
+                    out["settled_sink_mm"] = round((z0 - qz)/MM, 2); phase, t0 = ("land" if land_s else "climb"), t; z_stall = qz; tgt = d.qpos[self.q:self.q+3].copy()
+            elif phase == "land":                                     # motors off: the gripper's weight is on the brick
                 mass = 0.; tgt = d.qpos[self.q:self.q+3].copy(); tgt[2] -= .02
                 if t - t0 > land_s:
                     out["arms_landed_deg"] = arms(); out["landed_sink_mm"] = round((z0 - qz)/MM, 2)
@@ -115,7 +119,7 @@ class TabSim(G.Sim):
                 still = still + dt if d.qvel[self.v+2] > -.25*fl.descend and t - t0 > .25 else 0.
                 if still > fl.stall or (z0 - qz)/MM > max_sink:
                     out["stalled"] = still > fl.stall; out["sink_mm"] = round((z0 - qz)/MM, 2); out["arms_stall_deg"] = arms()
-                    phase, t0, z_stall = ("land" if land_s else "climb"), t, qz; tgt = d.qpos[self.q:self.q+3].copy()
+                    phase, t0, z_stall = ("settle" if settle_s else "land" if land_s else "climb"), t, qz; tgt = d.qpos[self.q:self.q+3].copy()
             elif phase == "climb":
                 mass = self.mg + self.mb*min(1., (t - t0)/.1); v_up = creep if creep and (qz - z_stall)/MM < creep_mm else fl.climb; vel[2] = v_up; tgt[2] += v_up*dt
                 for mm_, key in ((5, "arms_climb_5_deg"), (12, "arms_climb_12_deg")):

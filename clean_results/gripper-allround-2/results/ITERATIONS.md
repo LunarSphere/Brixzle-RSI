@@ -102,3 +102,10 @@ So the push-push plus lost-motion cam is sound in the ideal case, but its trigge
 1. Find a flat reference for the plunger: the wing tops under the finger, or a pin that enters the hook region (the sink signal can come from the hooks' own engagement), then redo E.
 2. Add a centring stage for pickup (a cone and the motors-off landing, as gripper 1 does at its station) and repeat D with 48 cases.
 3. Only then design the latch geometry (heart cam in a PLA plate, a steel wire follower) in `g2_graph.py` and go to CAD.
+
+## Iteration 14: force-gated soft landing to centre the plunger tip (not working)
+
+Idea: a preloaded plunger (0.2 N, 50 N/m) does not compress while the drone leans on it with less than 0.2 N, so the drone lands with a thrust that leaves 0.12 N on the brick (`settle_s`, `soft_N` in `TabSim.pickup_seated`), lets the ball slide to the pit's centre, and then cuts the thrust (0.5 N, the weight), which presses the plunger.
+Simulated, uncalibrated contact, 6 single runs (dx 0, 10, -10, 30; dy 10, -20): **none lifted the brick** (dy 10 lifted 1.9 mm and hung 5.3 mm and 3.8 deg off, not carried).
+In all of them the gripper stopped at 1.4 mm sink with the plunger unpressed (r about 0). At dx = 0 the contacts at that moment were the ball at x = 20.6 on the slope and the **rod** against the bowl wall at x = 18.6 (z 13.4), with the drone pitched 5 deg. The sim's hover pitch is 2.5 deg in free air already (centre of mass of the gripper off the thrust line, soft attitude gains of `Drone`), which moves a ball 67 mm below by about 3 mm, so the rod leans on the bowl and holds the gripper off. Then the motors-off step pressed the plunger past B and closed the arms at the wrong place.
+So centring through the plunger is not shown to work. It needs the tilt dealt with (a shorter, stiffer or conical guide, or a stiffer attitude model, which is a statement about the drone, not the gripper) before it can be judged.

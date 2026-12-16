@@ -85,7 +85,8 @@ class Tip:
     radius: float = 2.0
     rod_r: float = .75
     mass_g: float = .6            # carbon rod and ball
-    spring_Nm: float = 20.0       # N per m: the return spring (soft: the drone's weight is 100 times it)
+    spring_Nm: float = 50.0       # N per m: the return spring
+    preload_N: float = 0.2        # N: it holds the plunger out until the drone leans more than this on it
     latch_Nm: float = 400.0       # N per m: the latch's stop
     damping: float = .15          # N s per m
 
@@ -121,5 +122,5 @@ class TipSim(PlungerSim):
     def _step(self, frames, i, phase):
         t, d = self.tip, self.d
         q = d.qpos[self.pq]; rest = self.rest*MM
-        d.qfrc_applied[self.pd] = -t.spring_Nm*q if q >= rest else t.latch_Nm*(rest - q)
+        d.qfrc_applied[self.pd] = -(t.preload_N + t.spring_Nm*q) if q >= rest else t.latch_Nm*(rest - q)
         super()._step(frames, i, phase)
