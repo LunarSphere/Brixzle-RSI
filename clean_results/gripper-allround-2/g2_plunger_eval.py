@@ -45,7 +45,7 @@ def job(a):
     if task == "pickup":
         out = P.station_pickup(s, *smp[:3], roll=smp[4], pitch=smp[5]); out["outcome"] = "picked up" if out["ok"] else "failed"
     else:
-        out = s.place(*smp[:3], fl=Flight(unload_s=.5), roll=smp[4], pitch=smp[5]); out["ok"] = out["outcome"] == "seated" and out["released"]
+        out = s.place(*smp[:3], fl=Flight(unload_s=.5, creep=.02, creep_s=.3), roll=smp[4], pitch=smp[5]); out["ok"] = out["outcome"] == "seated" and out["released"]
     out.pop("latch_log", None)
     return {"task": task, "where": where, "sample": smp, **out}
 
