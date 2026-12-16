@@ -55,7 +55,7 @@ def main():
     ap.add_argument("--workers", type=int, default=8); ap.add_argument("--kind", default="kin"); a = ap.parse_args()
     jobs = [(a.kind, "pickup", "station", s) for s in E.disc_samples(a.n, 30, seed=a.seed + 2)]
     win = E.window_samples(a.n, seed=a.seed + 1)
-    jobs += [(a.kind, "place", w, s) for w in G.PLACES for s in win]
+    jobs += [(a.kind, "place", w, s) for w in ("stack", "overhang1", "overhang2", "overhang3") for s in win]
     root = Path(__file__).resolve().parents[2]; out = root/"runs"/f"gripper2-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{a.name}"; out.mkdir(parents=True)
     git = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     diff = subprocess.run(["git", "-C", str(root), "diff", "HEAD"], capture_output=True, text=True).stdout
