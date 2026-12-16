@@ -121,3 +121,26 @@ Simulated, uncalibrated contact, single runs; the plunger, latch and cam are sti
 - **Placement with the ideal plunger** (stack, overhang 1, overhang 3, each the same six error samples of `window_samples(6, seed=7000)`, the stiffer drone, `place` with unload 0.5 s): **17 of 18 seated**; the failure was a stack sample (5.05 mm and 3.24 deg off; "caught, drone did not get away"). Not the 48-per-case evaluation, only 6 per case, no overhang 2.
 
 Status: pickup and release both work in simulation with an ideal plunger, latch and cam when the station does the centring; they depend on a drone attitude loop stiffer than the repo's default, and the physical plunger tip in the pit is marginal in carry. Neither 48-case Wilson intervals nor the real latch geometry exist yet.
+
+## Evaluation of the ideal plunger with the station (48 per case, Wilson 95%; `g2_plunger_eval.py`)
+
+Simulated, uncalibrated contact; ideal plunger, latch and cam (c -0.5, B 3.5, latch 3.0, r_close 0.8, r_open 2.5); drone attitude gains (0.2, 4e-3), a guess; pickup from the station with the drone off by up to 30 mm (disc), 5 deg yaw, 5 deg tilt; placement over the window (29 mm along, 28 mm across, 5 deg). A pass means an observed rate of at least 95%.
+
+| Case | Run A: seed 9100, climb 0.25 m/s after the release | Run B: seed 9200, 0.02 m/s for the first 0.3 s of the climb |
+|---|---|---|
+| Pickup | 48/48 [0.926, 1.000] pass | 45/48 [0.832, 0.979] |
+| Stack | 39/48 [0.681, 0.898] | 34/48 [0.568, 0.818] |
+| Overhang 1 | 45/48 [0.832, 0.979] | 45/48 [0.832, 0.979] |
+| Overhang 2 | 45/48 [0.832, 0.979] | 45/48 [0.832, 0.979] |
+| Overhang 3 | 46/48 [0.860, 0.988] pass (95.8%) | 45/48 [0.832, 0.979] |
+
+Run directories: `runs/gripper2-20261216T184445Z-plunger-station-kin` (A, commit 3856eaf) and `runs/gripper2-20261216T185436Z-plunger-station-kin-creep` (B, commit 44da067). Gripper 1 with tilt (seed 7000, 24 per case): pickup 46/48, placement 23, 23, 23, 22 of 24.
+
+What the failures look like:
+- Run A stack: 8 of 9 failures are "caught, drone did not get away": the brick went up with the drone (57 mm), the arms closed. One "wrong valley" (dx -29).
+- Run B stack: 11 "caught" with the brick lifted only about 12 mm, 2 "fell" (dy about +-27), 1 wrong valley. Overhangs: 3 "kept (not released)" in each, all at dx of about +-28 or -27.
+- Run B pickup: 3 failures, at dy -23 / dx -11, dx -21 / dy 18 and dy 18 / pitch 4.9 (two did not lift the brick, one hung 16 mm off).
+- Both runs use the same 3 or 4 extreme placement samples that fail on every overhang (dx near +-28).
+- I cannot separate the effect of the slow climb from that of the new seed: the two runs differ in both, and run B is worse on the stack. I did not investigate the 12 mm lift.
+
+Result: **only pickup (run A) and overhang 3 (run A) reach the 95% bar; no run passes all targets.**
