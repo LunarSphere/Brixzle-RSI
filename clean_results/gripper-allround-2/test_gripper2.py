@@ -1,0 +1,60 @@
+"""Tests of gripper 2 and of the tilted baseline run of gripper 1 (#249). Run: uv run pytest clean_results/gripper-allround-2 -q"""
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+
+def test_error_samples_stay_inside_the_brick_window_and_the_tilt_cone():
+    import g2_evaluate as E
+    s = np.array(E.window_samples(200, seed=3))
+    assert s.shape == (200, 6)
+    assert np.abs(s[:, 0]).max() <= 29 and np.abs(s[:, 1]).max() <= 28          # along, across (mm)
+    assert np.abs(s[:, 2]).max() <= 5                                            # yaw (deg)
+    assert 5 <= s[:, 3].min() and s[:, 3].max() <= 40                            # release height (mm)
+    assert np.hypot(s[:, 4], s[:, 5]).max() <= 5 + 1e-9                          # pitch and roll together (deg)
+    assert np.hypot(s[:, 4], s[:, 5]).max() > 4                                  # and it really reaches the edge
+    assert E.window_samples(5, seed=3) == E.window_samples(5, seed=3) != E.window_samples(5, seed=4)
+    d = np.array(E.disc_samples(200, 30, seed=3))
+    assert np.hypot(d[:, 0], d[:, 1]).max() <= 30 and np.hypot(d[:, 4], d[:, 5]).max() <= 5 + 1e-9
+
+
+def test_gripper_1_baseline_accepts_tilt_and_starts_the_drone_tilted():
+    import g2_sim as G
+    s = G.Sim(where="stack")
+    s.place(0., 0., 0., roll=5., pitch=0., t_max=.01)
+    assert np.degrees(np.linalg.norm(s.pose()[1].as_rotvec())) == pytest.approx(5., abs=.6)
+    p = G.Sim(where="station")
+    p.pickup(0., 0., 0., roll=0., pitch=4., t_max=.01)
+    assert np.degrees(np.linalg.norm(p.pose()[1].as_rotvec())) == pytest.approx(4., abs=.6)
+
+
+def test_the_mip_graph_is_a_connected_graph_with_the_papers_states():
+    import g2_mip as G
+    g = G.mip_graph()
+    assert g.states == ["open", "closed", "holding"] and len(g.transitions) == 3
+    assert {s.name for s in g.springs} == {"k_b", "k_theta", "k_s1", "k_s2"}
+    assert g.to_dict()["transitions"][0]["threshold_N"] == pytest.approx(.42)
+
+
+def test_eq_8_is_the_derivative_of_the_beam_and_tube_energy():
+    """The printed F_d (eq. 8) must be dE/dd of E_b + E_t (eqs. 2, 3): the one self-check the paper's equations allow."""
+    import g2_mip as G
+    d = np.linspace(0., 12e-3, 241); th0, gam, kb = np.radians(25.), .85, 800.
+    f = G.downward_force(d, kb, th0, gam)
+    de = np.gradient(G.beam_and_tube_energy(d, kb, th0, gam), d)
+    assert np.allclose(f[2:-2], de[2:-2], rtol=2e-3, atol=2e-3)
+
+
+def test_the_embedded_graph_solver_traces_a_slider_crank():
+    import g2_graph as GR
+    g = GR.Graph("crank", [GR.Joint("O", "ground"), GR.Joint("C", "revolute"), GR.Joint("P", "prismatic", slide=((0., 0.), (0., 1.)))],
+                 [GR.Link("crank", "O", "C", 10.), GR.Link("rod", "C", "P", 30.)]).validate()
+    e = GR.Embedding(g, {"O": (20., 0.), "C": (20., 10.), "P": (0., 10.)})
+    out = e.trace(lambda a: {"C": (20. + 10*np.sin(a), 10*np.cos(a))}, np.radians([0., 30., 60.]))
+    assert all(w < 1e-6 for _, w in out)
+    assert out[1][0]["P"][0] == pytest.approx(0., abs=1e-6)              # P stays on its guide
+    assert out[1][0]["P"][1] == pytest.approx(10*np.cos(np.radians(30.)) + np.sqrt(900 - (20 + 10*np.sin(np.radians(30.)))**2), abs=1e-4)

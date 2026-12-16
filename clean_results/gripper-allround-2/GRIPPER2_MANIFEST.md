@@ -1,0 +1,27 @@
+# Gripper 2 manifest (#249)
+
+Everything gripper 2 created, so it can be scrapped on its own. Gripper 1 (`clean_results/gripper-allround/`) is never edited.
+
+- Branch `249-passive-gripper`, issue #249, worktree `/Users/kevius/Repos/Brixzle-RSI-249`. Baseline commit of gripper 1: `c6a0d10`.
+- Scrap gripper 2 only: `git rm -r clean_results/gripper-allround-2 && git commit`, then `rm -rf runs/gripper2-*`.
+
+## Files (all in `clean_results/gripper-allround-2/`)
+
+| Path | What |
+|---|---|
+| `g2_sim.py` | Copy of gripper 1's MuJoCo sim with pitch and roll added to `place()` and `pickup()` (imports gripper 1's `design.py` and `station.py` read-only) |
+| `g2_evaluate.py` | Seeded evaluation: the brick's window (29 mm along, 28 mm across, yaw and tilt up to 5 deg) and the pickup disc |
+| `g2_graph.py` | Kinematic graph: joints, links, springs, contacts, states, transitions; an embedded planar solver |
+| `g2_mip.py` | The MIP gripper as a graph, and its printed equations (8), (2), (3) |
+| `g2_mip_check.py` | Checks the printed equations against the paper's published numbers |
+| `test_gripper2.py` | Tests |
+| `results/baseline-g1-tilt-seed7000.json` | Gripper 1 re-run with tilt (copy of `runs/gripper2-20261216T054608Z-baseline-g1-tilt/result.json`) |
+| `results/mip-check.json` | The MIP equation check: not reproduced |
+
+## Git-ignored outputs
+
+`runs/gripper2-*` in the worktree (deleted with it).
+
+## Dependencies and downloads
+
+None new. Papers read: the MIP paper and the ICRA 2019 bistable gripper paper (PDFs saved by the fetch tool under `~/.claude/projects/.../tool-results/`, outside the repo).
