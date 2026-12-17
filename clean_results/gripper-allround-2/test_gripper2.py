@@ -236,6 +236,17 @@ def test_recorded_toggle_runs_match_iterations_md(name, expect):
     assert "uncalibrated" in r["label"] and all("cam_work_mJ" in x for x in r["rows"])
 
 
+@pytest.mark.parametrize("name,expect", [
+    ("rt-tip-A", {"pickup:station": 0, "place:stack": 13, "place:overhang1": 16, "place:overhang2": 15, "place:overhang3": 16}),
+    ("rt-tip-K2d", {"pickup:station": 0, "place:stack": 11, "place:overhang1": 15, "place:overhang2": 11, "place:overhang3": 11}),
+    ("rt-tip-D1", {"pickup:station": 18, "place:stack": 13, "place:overhang1": 17, "place:overhang2": 14, "place:overhang3": 18}),
+])
+def test_recorded_release_toggle_runs_match_iterations_md(name, expect):
+    r = json.loads((R/f"{name}.json").read_text())
+    assert {k: v["ok"] for k, v in r["summary"].items()} == expect and all(v["n"] == 24 for v in r["summary"].values()) and r["seed"] == 9200
+    assert r["kind"] == "tip" and r["plunger"]["release_toggle"] is True and "uncalibrated" in r["label"]
+
+
 def test_the_press_limited_cam_run_used_the_caps_in_the_text():
     r = json.loads((R/"tg-K1-Tc2-To1.json").read_text())
     assert r["plunger"]["T_Nm"] == .002 and r["plunger"]["T_open_Nm"] == .001

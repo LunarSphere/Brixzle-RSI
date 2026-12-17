@@ -46,6 +46,10 @@ class Plunger:
     dwell_s: float = 0.     # the press gate: the latch toggles only after the plunger has been held at its stop this long (a dashpot or slow pawl in a real latch); a settle spike is shorter than the unload press
     rearm_h: float = -1.    # >= 0 (with `rearm` set it applies to the latched state only): armed again only once the press has been released by this much, measured on the sink (sink - c < B - rearm_h), so a rebound of the drone cannot toggle twice; the latch needs a lockout for that
     T_open_Nm: float = -1.  # >= 0: the largest cam torque for OPENING an arm (the press is the brick's weight 0.24 N on a 4 mm lever arm at a placement, about 1 mN m); T_Nm stays the closing cap (the landing presses with the drone's weight, about 2 mN m)
+    release_toggle: bool = False   # no latch: the arms' state is the memory. A press past r_arm arms the cam; when the plunger comes back down through r_fire (the drone lifts off) the cam toggles the arms (closed <-> open)
+    r_arm: float = 1.6
+    r_fire: float = 1.2
+    r_drop: float = 0.   # > 0: fire when r falls this far below its peak since arming (ignores r_fire)
     toggle: tuple = None    # (a_y, a_z, b_y, b_z, k N/mm, L0 mm): an over-centre steel spring on each arm hinge (g2_toggle.Toggle); its torque is added to the arms and stores the opening energy
     toggle_margin: float = 2.   # deg: with a toggle the cam drives only until the arm is this far past the barrier on the target side; the spring finishes the swing
     rearm: float = -1.      # >= 0: the push-push is armed again only once r is back within `rearm` of its new rest (extended) or below the midpoint of the latch step (latched): a bounce cannot toggle twice. < 0: armed once r < B - 1
@@ -57,7 +61,7 @@ class PlungerSim(TabSim):
         if plunger.toggle:
             from g2_toggle import Toggle
             self._tg = Toggle(*plunger.toggle); ths = np.linspace(0, plunger.open_deg, 301); self._tg_barrier = float(ths[int(np.argmax(self._tg.energy(ths)))])
-        self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []; self.sink_max = {}; self.driving = False; self.press_t0 = None; self.armed_open = False
+        self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []; self.sink_max = {}; self.driving = False; self.press_t0 = None; self.armed_open = False; self.armed = False; self._hold_t0 = None; self.peak = 0.
         super().__init__(Tab(depth=0), **kw)
 
     def r_now(self):
@@ -74,11 +78,34 @@ class PlungerSim(TabSim):
             self.press_t0 = None
         elif self.press_t0 is None:
             self.press_t0 = d.time
-        if not self.pressed and r >= p.B - 1e-6 and d.time - self.press_t0 >= p.dwell_s - 1e-9:
+        if p.release_toggle:
+            if r >= p.r_arm:
+                if self._hold_t0 is None:
+                    self._hold_t0 = d.time
+                if d.time - self._hold_t0 >= p.dwell_s - 1e-9:
+                    self.armed = True                       # the press has been held at its stop for the dwell: a settle spike is shorter
+            if p.r_drop > 0:
+                if self.armed:
+                    self.peak = max(self.peak, r)
+                    if r < self.peak - p.r_drop:
+                        self.cmd = not self.cmd; self.driving = True; self.armed = False; self._hold_t0 = None; self.log.append((round(d.time, 3), "closed" if self.cmd else "open", round(self.sink_rel(), 2)))
+                if not self.armed and r < p.r_arm:
+                    self._hold_t0 = None
+                if self.armed is False:
+                    self.peak = r
+            elif r <= p.r_fire:
+                if self.armed and r < self.last_r:          # the plunger comes back down: the cam toggles the arms
+                    self.cmd = not self.cmd; self.driving = True; self.armed = False; self.log.append((round(d.time, 3), "closed" if self.cmd else "open", round(self.sink_rel(), 2)))
+                self._hold_t0 = None
+            self.last_r = r
+            th = 0. if self.cmd else np.radians(p.open_deg)
+        elif not self.pressed and r >= p.B - 1e-6 and d.time - self.press_t0 >= p.dwell_s - 1e-9:
             self.pressed = True; self.rest = 0. if self.rest > 0 else p.latch; self.armed_open = self.rest == 0.; self.log.append((round(d.time, 3), "latched" if self.rest > 0 else "extended", round(self.sink_rel(), 2)))
         elif self.pressed and (self.sink_rel() - p.c < p.B - p.rearm_h if p.rearm_h >= 0 and (p.rearm < 0 or self.rest > 0) else r < (p.B - 1.0 if p.rearm < 0 else p.rearm if self.rest <= 0 else p.B - .5*(p.B - p.latch))):
             self.pressed = False
-        if p.lost_motion:
+        if p.release_toggle:
+            pass
+        elif p.lost_motion:
             if r > self.last_r and self.last_r < p.r_close <= r:
                 self.cmd = True; self.driving = True
             elif r < self.last_r and self.last_r > p.r_open >= r and (self.armed_open or not p.open_after_unlatch):
@@ -158,7 +185,7 @@ class TipSim(PlungerSim):
         super()._step(frames, i, phase)
 
 
-def station_pickup(sim, dx=0., dy=0., yaw=0., roll=0., pitch=0., climb=.15, t_max=12., rest_s=.5, frames=None):
+def station_pickup(sim, dx=0., dy=0., yaw=0., roll=0., pitch=0., climb=.15, t_max=12., rest_s=.5, frames=None, creep=0., creep_s=0.):
     """Land on gripper 1's station (funnel, ledges, nest; its levers are inert here) with `sim` (a PlungerSim or TipSim built with where="station"),
     stand there with the motors off, then climb, as `Sim.pickup` does but without its "caught, back off" loop (the plunger's stop may hold
     the gripper higher than the ledges). Succeeds if the brick hangs within 6 mm and 8 deg and has gone up more than 100 mm."""
@@ -190,8 +217,9 @@ def station_pickup(sim, dx=0., dy=0., yaw=0., roll=0., pitch=0., climb=.15, t_ma
             elif t - t0 > rest_s:
                 out["landed_sink_mm"] = round(self.sink_rel(), 2); out["arms_landed_deg"] = np.degrees(d.qpos[self.arms]).round(1).tolist(); phase, t0 = "climb", t; tgt = d.qpos[self.q:self.q+3].copy()
         else:
-            mass = self.mg + self.mb*min(1., (t - t0)/.1); vel[2] = climb; tgt[2] += climb*dt
-            if t - t0 > max(1.2, .18/climb):
+            v_up = creep if (creep and t - t0 < creep_s) else climb
+            mass = self.mg + self.mb*min(1., (t - t0)/.1); vel[2] = v_up; tgt[2] += v_up*dt
+            if t - t0 > max(1.2, .18/climb) + creep_s:
                 break
         self.control(tgt, vel, mass, yr if phase in ("land", "back off") else 0., tilt=tilt if phase in ("land", "back off") else None); self._step(frames, i, phase)
     out["back_offs"] = n

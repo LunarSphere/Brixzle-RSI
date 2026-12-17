@@ -480,3 +480,24 @@ The idea: each arm has a closing lobe on its tail side and an opening lobe on it
 - A heart-cam latch for a 2.3 mm stroke, with a 0.5 mm notch step and 0.8 mm printable features, does not fit; a 4:1 rocker to make the step 2 mm needs about 9 mm of travel in a column of about 10 mm between the pin and the mount plate (19 mm), next to a plunger rod that has to cross the pin line and the tie rods (the pin would have to be split). I did not design it, and I could not verify one by simulation: the sim's latch is a state machine.
 - Iterations used in this goal run: 5 (35 to 39), of the 15 allowed for step 2 and the 40 allowed in total.
 - **Decision (logged, not asked): the real latch is not made to work in this session, so the printable deliverable is gripper 1 with its station and a new rubber-band mount plate**, named `fallback-g1` and `gripper2-fallback-*`. The gripper 2 work stays in these files; the energy store, the budget and the no-memory result are its findings.
+
+## Iterations 40 to 45: a latch-free "release toggle" with the real plunger and tip (`Plunger.release_toggle`, `TipSim`; simulated, uncalibrated contact)
+
+Idea: drop the latch. The arms' own over-centre spring is the memory. A press that is held arms the cam; when the plunger comes back down (the drone lifts off) the cam toggles the arms (open to closed at a pickup, closed to open at a placement). The plunger's preload force stands in for the dwell. It needs no heart cam, but it needs a flight that presses and then lifts. All runs: 24 samples, seed 9200, `--kind tip` (the plunger body and the tip in the brick's pit, in the MuJoCo contact model), `unload_thrust` 0.5, a 0.02 m/s creep for the first 0.3 s of a lift. Copies in `results/rt-tip-*.json`.
+
+| Iteration | Run | Pickup | Stack | Overhang 1 / 2 / 3 | What changed |
+|---|---|---|---|---|---|
+| 40 | `rt-tip-A` | 0/24 | 13 | 16 / 15 / 16 | fire when r falls below 1.2 mm; closing cap 1 mN m, opening cap 3 |
+| 41 | `rt-tip-K2` | 3 | 11 | 16 / 15 / 15 | weaker open-side toggle (K2), pickup creep |
+| 42 | `rt-tip-K2c1` | 4 | 3 | 1 / 3 / 2 | c = 1 (the tip sits about 2.3 mm lower than assumed, so r never armed) |
+| 43 | `rt-tip-K2f` | 3 | 8 | 16 / 15 / 16 | r_arm 2.2, r_fire 2.0 |
+| 44 | `rt-tip-K2d` | 0/24 | 11 | 15 / 11 / 11 | 0.2 s dwell to arm; the closing cap of 1.2 mN m cannot close on the brick (the brick drops) |
+| 45 | `rt-tip-D1` | 18/24 | 13 | 17 / 14 / 18 | fire on a 1.0 mm drop below the press peak (`r_drop`), closing cap 3 mN m, opening cap 2 |
+
+Findings:
+
+- The tip's sink jitters by about 0.5 mm while the brick settles during the unload, so a fixed threshold fires too early (iterations 40, 41, 43). Arming only after a held dwell, and firing on a drop from the peak, fixes the timing at a pickup (trace in iteration 45: closes after 1.0 mm of lift, the fingers are still 3.5 mm under the wing).
+- A pickup needs a closing cap of about 3 mN m. That is 0.75 N on a 4 mm lever, **more than the 0.5 N that the drone's weight gives, and the sim's cam work at a pickup is 2.2 to 2.5 mJ against the 1.16 mJ available**. So the sim only passes because its cam servo is stronger than a press can be. With 1.2 mN m it drops the brick.
+- Placements stay at 13 to 18 of 24 (54 to 75%). The misses are "caught: drone did not get away" (4 to 8 of 24 per case) and "kept (not released)" (2 to 3): the opening on the lift-off is not always done before the fingers reach the wings.
+- **Result: no working gripper 2 in this session.** The best latch-free variant reaches 75% pickup and 54 to 75% placement in the sim, with a cam stronger than the press, so it does not close even in simulation. The ideal-latch sim result (iteration 33 and the seed 9700 confirm) is unchanged; the real mechanism is still the open problem.
+- Iterations used in this goal run: 11 (35 to 45) of the 15 allowed for step 2 and the 40 allowed in total.
