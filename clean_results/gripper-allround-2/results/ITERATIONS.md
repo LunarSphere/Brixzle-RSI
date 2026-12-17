@@ -550,3 +550,92 @@ One module, placed in gripper 1's pin frame between the hubs, with every pair of
 Checks (`results/latch/latch-checks.json`, produced by `g2_latch_cad.export`): **no overlap above 0.05 mm^3 in the open, half-closed, latched and pressed-closed states and with the plunger swept from 0 to 3 mm in 0.25 mm steps**; the one listed overlap, 0.71 mm^3 per rod, is the state with the plunger at the stop and the arms still open (the slot's lower face pushes the rod: the slot working, not a collision). Clearance to the held brick (sampled surface points): plate 1.5 mm, rocker 6.1, strip 7.1, spine 6.4, post rods 4.3 (the rod and ball are in the pit). **Predicted mass (CAD volumes, PLA 1.24, TPU 1.21 (a guess), carbon, steel): parts of the gripper 14.34 g, plus the rubber-band mount plate (1.95 g, `g2_mount.py`), the rubber bands (about 0.3 g, a guess) and the toggle springs (about 0.2 g, a guess, not modelled in CAD): about 16.8 g against 15.3 g allowed, so about 1.5 g over (the brick and gripper would be about 41.5 g against 40 g).** The nuts (4 x 0.73 g) are the lever: M3 nuts would save about 1.9 g and close the gap, but the sim has not been run without the M4 weights, so this is untested.
 
 Not checked and assumed (all go to BENCH_PLAN): the TPU strip's lateral stiffness (0.01 to 0.03 N/mm, a guess from E about 50 MPa); the floor steps as 3D contacts; the return spring (about 0.25 N at r 2.1) against the sim's 2 mN m opening cap; friction in the rocker and the slots; bench settle spikes below sink 2.3 mm; the CAD's r_close is 0.3 mm and the sim's was 0.4 mm; **the press-energy budget** (the cam's drive in the sim is stronger than a press can give, iterations 36 to 38).
+
+## Iterations 50 to 52: the over-centre spring as a buildable part (`g2_toggle_cad.py`, `g2_latch_cad.py`; heart gripper 2, 2026-12-17)
+
+**Finding (iteration 50, predicted, quasi-static 2D):** the sim's toggle K1 (`g2_energy.CHOSEN`: post A (8, 6) on the hub side, B (5, 3) on the arm, 10 mm free) was never in the CAD (the latch CAD and the 14.3 g / 16.8 g masses had no over-centre spring), and it cannot be built. Post A is at radius 10.0 mm from the pin, the arm pair's tie rod moves on a circle of radius 8.73 mm and passes A's angle at 13 deg of opening, so the rod hits the post; and the spring is squeezed to 4.17 mm, which is about the solid length of a 0.2 mm wire spring of 0.05 N/mm (2.95 mm by the textbook formula, plus the 1 mm the checks keep). `test_the_first_toggle_spring_could_not_be_built_and_the_chosen_one_can`.
+
+**Search (iteration 51):** `g2_toggle_cad.search` kept the toggle model and added the parts' constraints (clear of the tie rod and the spine bar, spring never within 1 mm of solid, post turn at most 28 deg). A first answer with a fixed post on the arm (A (14, 2), B (7, 0)) failed on a second look: the post fixed on the arm turns 56 deg against the spring (the arm turns 30 deg one way, the spring 27 deg the other), which a post inside a coil cannot follow. **The chosen design pivots the arm end on the tie rod itself** (`tie_pivot`): a free ring on the rod with a seat boss 2.2 mm from the rod's centre and a post toward the spring; the fixed end is a bracket under the top of the spine bar: **A = (15.5, 10.0) mm, 0.2 mm wire, 3.0 mm OD, 12 mm free, 0.05 N/mm.** Predicted, quasi-static 2D: barrier 9.0 deg, closed hold 0.55 mN m, open hold 0.92 mN m, spring 7.5 to 8.5 mm long (never within 1 mm of solid or 0.4 mm of free), post turn 24.9 deg, 0.20 mJ to close and 0.05 mJ to open per hinge (the first K1: 0.29 and 0.02). **The barrier is geometric: a spring rate of 0.04 to 0.06 N/mm and a free length of 11.5 to 14 mm all give 9 deg, with a closed hold of 0.39 to 0.98 mN m** (`test_the_chosen_toggle_still_toggles_with_a_30_percent_off_spring_rate_and_half_a_mm_off_free_length`). The rate is from a textbook formula (G = 70 GPa, mean diameter 2.8 mm): **not a catalogue value, to be measured** (BENCH_PLAN_HEART.md).
+
+**CAD:** a bracket on the spine bar for each spring (P at x 8, M at x 14, M mirrored in y), the ring, two collars, and the spring as a hollow tube; the closing and opening drives of the cam are now computed from the new barrier (`lobe_travel`: close drive 1.98 mm, open drive 1.17 mm; the stroke gives 2.7 mm and 2.1 mm). **No overlap (0.0 mm^3) at 0, 9, 15, 22 and 30 deg** (`toggle_interference`), latch states, the plunger sweep and the brick clearance as before (`results/latch/latch-checks.json`; spine 6.4 mm from the brick, heart plate 1.51 mm). Predicted mass, 100% infill, not weighed: the latch group and frame 14.96 g (was 14.34 g); with the plate (1.95 g) and the bands (0.3 g) **17.2 g against the 15.3 g limit, so 1.9 g over, and about 41.9 g with the 24.65 g brick against 40 g.** The spine alone is 3.10 g (gripper 1's is 1.69 g).
+
+**Sim (iteration 52, simulated, uncalibrated contact, 48 per case, the heart latch with the new spring, `toggle` [15.5, 10.0, 8.0, 3.5, 0.05, 14.2] where the last number is the free length plus the 2.2 mm seat; the ideal plunger as before):**
+
+| Run | Seed | Pickup | Stack | Overhang 1 | Overhang 2 | Overhang 3 |
+|---|---|---|---|---|---|---|
+| `heart-confirm-9810` (first toggle K1) | 9810 | 45 | 47 | 44 | 45 | 44 |
+| `toggle-tie-9810` (`results/toggle-tie-9810.json`, `runs/gripper2-20261217T192510Z-toggle-tie-9810`, 514 s) | 9810 (same samples) | 46 | 47 | 45 | 46 | 44 |
+| `toggle-tie-9920` (`results/toggle-tie-9920.json`, `runs/gripper2-20261217T193432Z-toggle-tie-9920`, 561 s) | 9920 (fresh) | 43 | 44 | 44 | 44 | 44 |
+
+On the same 48 samples the buildable spring does as well as K1 (+1 in four of five cases, within the seed noise of about +-3 of 48 seen before). On a fresh seed no case reaches 95% (43 to 44 of 48 is 89.6 to 91.7%), as with K1 on seeds 9810 and 9910 (91 to 91 of 96 pickup and stack). No gripper 1 baseline was run on seed 9920. The first attempt at a fixed-post toggle (A (14, 2), B (7, 0), run `toggle-c3-9810`) was stopped before it finished when its mounting turned out not to work; nothing is recorded from it.
+
+**Not changed by this, and still open:** the return spring (the sim's `kin` plunger has none; the CAD's 0.05 N/mm at a 2.2 mm stroke is about 0.25 N, as much as the press the brick's weight gives); the press-energy budget (the cam's own work in the sim is still stronger than a press); the TPU strip's stiffness; the weight; supports for the spine.
+
+## Iterations 53 to 55: the heart gripper without the steel nuts, the return spring's window, and print orientation (2026-12-17)
+
+**Weight (iteration 53).** With the buildable toggle spring the heart gripper was predicted at 17.2 g against 15.3 g (about 41.9 g with the brick against 40 g). Gripper 1's four M4 nuts (2.92 g) are what weight-lock its tongs and open its arms; the heart gripper's arms are driven by the cam and held by the toggle springs (hold 0.55 mN m against about 0.28 mN m from two nuts per pair). `G2_NUT_G=0` in the eval (gripper 1's `design.py` is not edited: `g2_plunger_eval.py` sets its constant before anything is cached) runs the sim with massless nuts, and the nut pockets stay in the arms empty. Simulated, uncalibrated contact, 48 per case, the heart latch with the buildable spring:
+
+| Run | Seed | Pickup | Stack | Overhang 1 | Overhang 2 | Overhang 3 |
+|---|---|---|---|---|---|---|
+| with nuts, `toggle-tie-9810` | 9810 | 46 | 47 | 45 | 46 | 44 |
+| **no nuts, `nonuts-9810`** (`results/nonuts-9810.json`, `runs/gripper2-20261217T195025Z-nonuts-9810`, 517 s) | 9810 (same samples) | 46 | 47 | 47 | 47 | 45 |
+| with nuts, `toggle-tie-9920` | 9920 | 43 | 44 | 44 | 44 | 44 |
+| **no nuts, `nonuts-9920`** (`results/nonuts-9920.json`, `runs/gripper2-20261217T200036Z-nonuts-9920`, 547 s) | 9920 (same samples) | 47 | 46 | 46 | 46 | 45 |
+| **no nuts, pooled 96** | | 93 (96.9%) | 93 (96.9%) | 93 (96.9%) | 93 (96.9%) | 90 (93.8%) |
+
+Without nuts it is as good or better on both seeds: four of five cases reach 95% observed when pooled, overhang 3 does not (93.8%). The decision to drop the nuts was taken after seeing seed 9810, so only seed 9920 is a clean confirm of it (nothing was tuned on 9920; it had been run with nuts first). With the nuts out the predicted mass is **12.04 g for the latch group and frame, 14.29 g with the mount plate and the 2 bands (limit 15.3 g) and 38.95 g with the 24.65 g brick (limit 40 g)** (CAD volumes at 100% infill, `latch-checks.json`, not weighed). If the 2.7 g Lighthouse deck counts against the payload it is 41.65 g, over, as for the fallback. No overlap in the rerun checks.
+
+**The return spring (iteration 54, `g2_energy.plunger_window`, predicted, quasi-static 2D).** It is both what drives the yoke's upper face against a closed arm on the way out and the load the press must beat on the way in. Breaking the toggle's closed hold (0.555 mN m per hinge) takes 2 x 0.555 / 6.5 mm = 0.171 N at the yoke (two lobes, 6.5 mm lever). With a preload of 0.07 N, the spring must give 1.3 times that at r 2.1 mm and at most 0.9 times the press at r 3.0 mm. Press: the brick's weight 0.242 N alone, or 0.494 N with half the drone's weight (0.252 N) leaning on the plunger as the sim's unload does. **Toggle at 0.05 N/mm (hold 0.555): brick weight alone, no spring works; with the lean 0.072 to 0.125 N/mm. Toggle at 0.04 N/mm (hold 0.44): no-lean none, with lean 0.05 to 0.125. Toggle at 0.03 N/mm (hold 0.33): no-lean 0.03 to 0.049 N/mm, with lean 0.03 to 0.125.** So the pair has to be found on the bench, and SHOPPING_LIST_BOTH.md buys the range (six toggle springs between 0.03 and 0.06 N/mm and four return springs between 0.03 and 0.12 N/mm). My first version of the shopping list said "the softest return spring": that was wrong, it would leave the arms closed on the way out.
+
+**Print orientation (iteration 55, `g2_heart_export.py`).** Each part lies in the axis-aligned orientation with the least overhang by a face-angle rule (faces steeper than 45 deg from the vertical, not a slicer): only the spine needs real support (328 mm^2 standing on its side, 60 x 38 x 50 mm), the yoke 40 mm^2, the rest under 10 mm^2 (`heart-g2/parts.json`).
+
+**Slicer (iteration 56, `g2_heart_3mf.py`, `heart-g2/heart-gripper.3mf`, `heart-g2/slice-summary.json`; Bambu Studio 02.09.02.65 command line, gripper 1's X2D PLA Basic profile, 100% infill, 3 walls, 0.16 mm layers, not printed).** The 18 PLA parts on one plate slice to **11.58 g without supports and 13.53 g with tree supports on the spine** (the CAD's 11.73 g at 100% infill and 1.24 g/cm^3 is within 1.3%, so the CAD masses were right for the printed parts); the supports (1.95 g, 239 support and 26 interface segments) come off after printing. Print time 1 h 3 min without and 1 h 13 min with supports (plus 5 min of preparation), and the two TPU strips 0.11 g, 1 min. The slicer used the PLA profile for the TPU plate too. This replaces my earlier guess that the spine "very likely needs supports": it does, and the slicer makes them.
+
+**Videos rebuilt (2026-12-17):** `gripper2-heart-assembly.mp4` now shows no nuts and the toggle rings, collars and springs (step 5b; the springs and the return spring are hidden while the mechanism moves, the rings turn with their arm pair without their own small turn); `gripper2-heart-simulation.mp4` is rebuilt from `results/nonuts-9810.json` with `G2_NUT_G=0`.
+
+## Iteration 57 - can the toggle use a stock spring? (predicted, quasi-static 2D; not simulated, not built)
+
+Stock Lee Spring CI 008BC 07M (0.008 in wire, OD 2.39 mm, 12.7 mm free, 1.017 lbf/in = 0.178 N/mm, solid 2.54 mm; published rate).
+Tie-pivot search, seat 2.2 mm, spring body clear of the tie bar by 1.6 mm, robust to rate x0.9/x1.1 and free length +-0.5 mm: 5 geometries, all with the fixed end at y 18-18.5 (the current bracket is at y 15.5, so the CAD would change).
+Best compromise A = (18.5, 10.5): barrier 6 deg, closed hold 0.62 mN.m (0.44-0.83 over tolerances), spring 10.3-11.6 mm.
+Verdict: usable as a fallback only. The hold is about the same as the custom spring's 0.555 and the spread is large, so the upper end (0.83) is above what the press window allows even with lean. Not adopted: the custom 0.05 N/mm spring stays the design, the Lee spring is the stock-part fallback if a custom quote fails, and either needs the bench (BENCH_PLAN_HEART.md test 1-3).
+
+
+## Iteration 58 - springs can be ordered
+
+McMaster made-to-order compression springs (302 stainless 9643N301, pack of 10; wire 0.008-0.035 in) are orderable online with the OD, length and coil spacing set by the buyer. Coil counts for the toggle (0.05 N/mm) and return springs (0.03-0.12 N/mm) are in SHOPPING_LIST_BOTH.md, predicted from k = G d^4 / (8 D^3 n). Price, lead time and whether the form accepts 0.008 in wire were not verified.
+
+## Iteration 59 - all-stock spring set check (predicted, quasi-static 2D; not built)
+
+`g2_energy.plunger_window` at the stock-Lee toggle's hold range, with lean: hold 0.44 mN.m -> return 0.050-0.125 N/mm; hold 0.62 -> 0.085-0.125; hold 0.83 -> 0.125 only (closed). Two Lee CI 008BC 07M in series give 0.089 N/mm, inside the window at the nominal hold and outside it at the top of the tolerance. So an all-stock set is marginal and would need the bracket moved to y 18.5 (not done). The McMaster made-to-order set remains the primary plan.
+
+
+## Iteration 60 - lighter print settings, 3mf for both grippers (Bambu Studio command-line slices, not printed or weighed)
+
+Sweep of the heart gripper's 18-part PLA plate, brim off: 100% zig-zag 3 walls 11.50 g; 15% gyroid 3 walls 11.21; 25% gyroid 3 walls 11.26; 15% gyroid 2 walls 10.87 (all parts); 2 walls plus 3 top and bottom layers 10.88. Infill barely matters because the parts are 2.3 to 3.7 mm thick, so walls and skins are nearly all of each part. Chosen (light profile, `g2_heart_3mf.py`): 15% gyroid with 2 walls on the spine, mount plate and heart plate (the thick parts), 15% gyroid with 3 walls on the arms, hubs and rocker, and the tiny parts and the yoke solid: 11.03 g without brim in the sweep, **11.11 g with the brim in the project (100% reference 11.58 g, saves 0.47 g)**; with the spine's tree supports 13.06 g (13.53 g before). Gripper 1's fallback plate (arms, hubs, spine, rubber-band mount plate; `g2_make_3mf.py`): 8.16 g against 8.31 g. Strength of the lighter walls is not tested: print and flex an arm and the spine on the bench first. A bigger saving needs a design change (the spine is 3.1 g of the 11.6 g), not print settings.
+
+## Iteration 61 - the heart latch redesigned around stock springs (2026-12-17; predicted, quasi-static 2D, and simulated, uncalibrated contact)
+
+**Why.** McMaster's made-to-order springs for iteration 58 cost $250 a pack of 10 (about $1000 for the four packs, before shipping and tax; the user's cart check). The latch was redesigned to use stock catalogue springs only.
+
+**Catalogue.** Lee Spring's stock compression catalogue (`compression-springs-lee-spring-us.pdf`, 187 pages, parsed to a table of 4473 rows; the parse reproduced CI 008BC 07's 1.02 lbf/in) has no 0.2 mm-wire spring softer than about 0.16 N/mm at 12 mm free length. Two product pages were read (2026-12-17): CI 008C 05 M (OD 0.102 in, free 0.5 in +-0.02 in, 0.907 lbf/in, $7.68 each for 1-19) and CI 008C 07 M (free 0.625 in, 0.718 lbf/in, $7.68 each).
+
+**Toggle.** A search over the fixed seat A for every stock CI spring (OD 2.2-3.2 mm, 9-20 mm free, rate to 0.25 N/mm), robust to rate +-10% and free length +-0.4 mm, found a geometry for all 23 candidates. Chosen: **CI 008C 05, A = (19.0, 10.0)** (pin frame): barrier **4.0 deg**, closed hold **0.36 mN m** (0.25-0.49 over Lee's free-length tolerance and a 10% rate), open hold 0.70 (0.22 at the short end of the tolerance), spring length 10.5-11.9 mm. Versus the custom spring: barrier 9.0 deg, hold 0.555, energy barrier 0.013 mJ against 0.20 mJ, so it holds with less margin (bench test 2).
+
+**Return spring.** `plunger_window` at the toggle's hold range, zero preload, with the drone leaning: 0.09-0.148 N/mm. **CI 008C 07 (0.126 N/mm, 15.88 mm free, solid 2.7 mm)** fits; the 11.3 mm gap the old spring had was too short, so the CAD gets 4.5 mm more gap: a 3 mm counterbore in the yoke's boss, a pocket in the spine bar (a boss round the plunger's axis widens the 4 mm bar), the spring slack 0.1 mm at rest.
+
+**CAD** (`g2_latch_cad.py`, `g2_toggle_cad.py`): bracket moved out to A (the spine is 44.6 mm wide in y, was 37.6), spring tube OD 2.59 / ID 2.19, pocket and counterbore. Rerun of the checks: **toggle interference [], sweep [], states clean except the known slot working (0.709 mm^3), brick clearance spine 6.36 mm, latch mass 12.022 g (was 12.039)**. Gripper predicted 14.27 g, 38.93 g with the brick (CAD, 100% infill, not weighed); about 0.47 g less with the light print profile (slicer).
+
+**Sim** (`results/stock-springs-*.json`; 48 per case, simulated, uncalibrated contact, G2_NUT_G=0, same flight settings as before):
+
+| Run | pickup | stack | ovh 1 | ovh 2 | ovh 3 |
+|---|---|---|---|---|---|
+| stock springs, cam drives the opening to barrier + 2 deg, seed 9810 | 46 | 44 | 42 | 43 | 42 |
+| the same, seed 9920 | 48 | 41 | 45 | 44 | 45 |
+| **stock springs, opening drive to 11 deg, seed 9810** | 46 | 47 | 47 | 47 | 47 |
+| **the same, seed 9920** | 48 | 45 | 45 | 45 | 47 |
+| the same, pooled 96 | 94 | 92 | 92 | 92 | 94 |
+
+With the barrier at 4 deg the spring has little torque 2 deg past it, so with the sim's margin of 2 deg the arms opened slowly and the brick was caught (3-5 'caught: drone did not get away' a case, 4 more on stack). Driving the opening to 11 deg (the same angle as the custom spring: 9 + 2) fixes it. That is a design change as well as a sim setting: `OPEN_MARGIN_DEG` = 7 in `g2_latch_cad.py` makes the yoke's open drive 1.17 mm, which the 2.1 mm of plunger fall allows. The 11 deg was chosen after seeing the seed 9810 failures, so seed 9920 is the clean confirm (it was run with margin 2 first and then with 7, nothing else changed). **Pooled open-drive-7: 97.9% pickup and overhang 3, 95.8% stack and overhangs 1 and 2 (observed; the no-nuts custom-spring pooled was 96.9/96.9/96.9/96.9/93.8).**
+
+**Not done / open for the bench:** the stock toggle holds with less margin (barrier 4 deg), the closing drive has 0.18 mm of the stroke to spare (2.52 mm of the 2.7 mm after the closing event), the spring rates and free lengths are the catalogue's, nothing is printed.

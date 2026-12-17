@@ -20,6 +20,12 @@ import g2_plunger as P
 import g2_sim as G
 from g2_tabs import Flight
 
+import os
+
+if os.environ.get("G2_NUT_G") is not None:           # a weight diet: run with the M4 nuts' mass set to this many grams each (0 = no nuts). Gripper 1's design.py is not edited:
+    import design as _D                              # its module constant is changed here, before anything is cached, and spawned workers inherit the variable
+    _D.NUT_G = float(os.environ["G2_NUT_G"])
+
 CFG = dict(c=-.5, B=3.5, latch=3., r_close=.8, r_open=2.5)
 DRONE = dict(att=(.2, 4e-3))
 _cache = {}

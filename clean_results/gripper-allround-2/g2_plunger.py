@@ -54,6 +54,7 @@ class Plunger:
     r_drop: float = 0.   # > 0: fire when r falls this far below its peak since arming (ignores r_fire)
     toggle: tuple = None    # (a_y, a_z, b_y, b_z, k N/mm, L0 mm): an over-centre steel spring on each arm hinge (g2_toggle.Toggle); its torque is added to the arms and stores the opening energy
     toggle_margin: float = 2.   # deg: with a toggle the cam drives only until the arm is this far past the barrier on the target side; the spring finishes the swing
+    toggle_margin_open: float = -1.   # deg: the same for opening only (< 0: use toggle_margin). A toggle with a small barrier (the stock spring's 4 deg) has almost no torque 2 deg past it, so the cam drives the opening further
     rearm: float = -1.      # >= 0: the push-push is armed again only once r is back within `rearm` of its new rest (extended) or below the midpoint of the latch step (latched): a bounce cannot toggle twice. < 0: armed once r < B - 1
 
 
@@ -132,7 +133,8 @@ class PlungerSim(TabSim):
         if p.drive_until and self.driving:
             qs = [d.qpos[m.jnt_qposadr[m.joint(k).id]] for k in "PM"]
             if self._tg is not None:
-                done = (max(qs) < np.radians(self._tg_barrier - p.toggle_margin)) if self.cmd else (min(qs) > np.radians(self._tg_barrier + p.toggle_margin))
+                mo = p.toggle_margin if p.toggle_margin_open < 0 else p.toggle_margin_open
+                done = (max(qs) < np.radians(self._tg_barrier - p.toggle_margin)) if self.cmd else (min(qs) > np.radians(self._tg_barrier + mo))
             else:
                 done = (max(qs) < np.radians(1.5)) if self.cmd else (min(qs) > np.radians(p.open_deg - 1.5))
             if done:

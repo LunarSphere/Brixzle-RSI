@@ -371,7 +371,7 @@ def test_the_lobe_slot_matches_the_cam_events():
     import g2_latch_cad as C
     lt = C.lobe_travel()
     assert C.slot_height() == pytest.approx(lt["full"] + 2.0 + C.R_CLOSE - C.R_OPEN)           # two rod radii plus the lost motion between the closing and opening events
-    assert lt["close_drive"] <= 3.0 - C.R_CLOSE - .2                                            # the stroke after the closing event (B 3.0) takes an open arm past the toggle barrier with 0.2 mm to spare
+    assert lt["close_drive"] <= 3.0 - C.R_CLOSE - .15                                           # the stroke after the closing event (B 3.0) takes an open arm past the toggle barrier with 0.15 mm to spare (0.18 mm with the stock Lee spring, whose barrier is only 4 deg; 0.72 mm with the custom one)
     assert lt["z_closed"] - lt["z_open"] == pytest.approx(lt["full"])
     y0, y1 = C.lobe_y_range()
     assert min(abs(y0), abs(y1)) - 1.2 - 1.15 >= 1.0                                            # at least 1 mm of yoke between a slot and the rod's bore
@@ -402,7 +402,7 @@ def test_recorded_latch_checks_have_no_collisions_and_the_weight_is_known():
     assert r["sweep"] == []
     assert min(v for k, v in r["brick_clearance_mm"].items()) >= 1.0
     assert r["lobe_clearance_mm"] >= .3 and "predicted" in r["label"] and "not weighed" in r["label"]
-    assert r["mass_total_g"] > 13.0
+    assert 11.5 < r["mass_total_g"] < 12.5                                                      # no steel nuts on the heart gripper (14.96 g with them; iteration 53)
 
 
 def test_the_latch_files_are_exported():
@@ -445,3 +445,186 @@ def test_the_heart_sim_video_clips_come_from_the_recorded_run():
     assert len(cl) == 6 and res["seed"] == 9810
     pk, ok1, bad1 = S.pick(res["rows"])
     assert pk["ok"] and ok1["ok"] and not bad1["ok"] and bad1["where"] == "overhang1"
+
+
+# --- the over-centre springs as buildable parts (g2_toggle_cad, g2_latch_cad; heart gripper 2 v2) -------------------------------------------
+
+def test_the_first_toggle_spring_could_not_be_built_and_the_chosen_one_can():
+    import g2_energy as EN
+    import g2_toggle_cad as T
+    k1 = EN.CHOSEN                                                                              # K1: A (8, 6), B (5, 3), 10 mm free: post A in the tie rod's path, spring at its solid length
+    assert T.evaluate(k1.a_y, k1.a_z, k1.b_y, k1.b_z, k1.k, k1.L0) is None
+    ay, az = T.CHOSEN["a"]
+    m = T.tie_pivot(ay, az, T.CHOSEN["k"], T.CHOSEN["L0"], solid=T.CHOSEN["solid"], od=T.CHOSEN["od"])
+    assert m is not None and 3.5 <= m["barrier"] <= 5.0 and 0.3 <= m["closed_hold"] <= 0.45 and m["open_hold"] >= 0.6 and m["to_close_mJ"] <= 0.4
+    assert m["min_len"] >= T.CHOSEN["solid"] + 1.0 and m["max_len"] <= T.CHOSEN["L0"] - 0.4 and m["swing"] <= 28.0
+    assert T.STOCK_TOGGLE["part"] == "CI 008C 05" and T.STOCK_TOGGLE["k"] == pytest.approx(0.159, abs=0.001) and T.STOCK_TOGGLE["L0"] == 12.7          # a Lee Spring stock part (catalogue row, 2026-12-17)
+
+
+def test_the_stock_toggle_still_toggles_over_the_catalogues_free_length_tolerance_and_a_10_percent_rate():
+    import itertools
+    import g2_toggle_cad as T
+    from g2_toggle import Toggle
+    ay, az = T.CHOSEN["a"]
+    for ks, dl in itertools.product((0.9, 1.0, 1.1), (-0.5, 0.0, 0.5)):                          # Lee's free length tolerance is +-0.02 in (0.5 mm); the rate's +-10% is a guess
+        t = Toggle(ay, az, *T.TIE, T.CHOSEN["k"]*ks, T.CHOSEN["L0"] + dl + T.SEAT); th = T.THS; E = t.energy(th); tau = t.torque(th)
+        assert 3.5 <= th[int(E.argmax())] <= 5.0 and 0.2 <= -tau[0] <= 0.55 and tau[-1] >= 0.2                 # still over-centre: it holds closed and pushes open (the open hold drops to 0.22 at the short end)
+
+
+def test_the_stock_return_spring_fits_the_press_window_at_the_toggles_hold_range():
+    import g2_energy as EN
+    import g2_latch_cad as C
+    k = C.RET["k"]
+    assert C.RET["part"] == "CI 008C 07" and k == pytest.approx(0.126, abs=0.001) and C.RET["L0"] == 15.88
+    for hold in (0.25, 0.36, 0.49):                                                                                     # the toggle's closed hold over its tolerances
+        lo, hi = EN.plunger_window(hold_Nmm=hold, preload_N=0.0)["lean"]["rate_range_N_per_mm"]
+        assert lo <= 0.9*k and 1.1*k <= hi                                                                      # with the rate +-10% (predicted, quasi-static 2D, the drone leaning half its weight)
+    gap = C.ret_top() - C.yoke_zc()
+    assert 0 <= C.RET["L0"] - gap <= 0.2 and gap - 3.0 > C.RET["solid"]
+
+
+def test_the_toggle_parts_exist_and_do_not_touch_anything_over_the_swing():
+    import g2_latch_cad as C
+    hits = C.toggle_interference(angles=(0.0, 9.0, 20.0, 30.0))
+    assert hits == []
+    names = {n for g in C.assembly2(deg=9.0).values() for n, _, _ in g}
+    assert {"toggle ring P", "toggle ring M", "toggle spring P", "toggle spring M"} <= names
+    sp, _ = C.spine_solid()
+    assert sp.isValid() and sp.BoundingBox().ymax > 21.0 and sp.BoundingBox().ymin < -21.0      # the brackets reach out to both springs' fixed ends
+
+
+def test_the_mass_table_counts_the_toggle_springs_rings_and_collars():
+    import g2_latch_cad as C
+    t = C.mass_table()
+    assert any("toggle spring" in k for k in t) and any("collar" in k for k in t)
+    assert sum(v for k, v in t.items() if "toggle" in k or "collar" in k) < 1.0               # grams: small parts
+
+
+def test_recorded_latch_checks_include_the_toggle_springs_with_no_overlaps():
+    r = json.loads((R/"latch"/"latch-checks.json").read_text())
+    t = r["toggle"]
+    assert t["interference"] == [] and t["angles_deg"] == [0.0, 9.0, 15.0, 22.0, 30.0] and "predicted" in t["label"]
+    assert t["geometry"]["a"] == [19.0, 10.0] and t["geometry"]["L0"] == 12.7 and t["metrics"]["barrier"] == pytest.approx(4.0)
+    assert 0.3 <= t["metrics"]["closed_hold"] <= 0.45 and t["metrics"]["open_hold"] >= 0.6
+    assert any("toggle spring" in k for k in r["mass_g"]) and 11.5 < r["mass_total_g"] < 12.5
+    for n in ("g2_toggle_ring", "g2_toggle_collar"):
+        assert (R/"latch"/f"{n}.stl").stat().st_size > 1000
+
+
+def test_the_new_toggle_run_on_the_old_seed_matches_iterations_md():
+    r = json.loads((R/"toggle-tie-9810.json").read_text())
+    assert r["seed"] == 9810 and r["plunger"]["toggle"] == [15.5, 10.0, 8.0, 3.5, 0.05, 14.2] and all(v["n"] == 48 for v in r["summary"].values()) and "uncalibrated" in r["label"]
+    assert {k: v["ok"] for k, v in r["summary"].items()} == {"pickup:station": 46, "place:stack": 47, "place:overhang1": 45, "place:overhang2": 46, "place:overhang3": 44}
+    old = json.loads((R/"heart-confirm-9810.json").read_text())                                        # same seed, same samples, the first (unbuildable) toggle
+    assert old["plunger"]["toggle"] == [8, 6, 5, 3, 0.05, 10.0]
+    assert "toggle-tie-9810" in (R/"ITERATIONS.md").read_text()
+
+
+def test_the_heart_parts_table_lists_every_printed_part_and_the_carbon_fits_one_rod():
+    t = json.loads((Path(__file__).parent/"heart-g2"/"parts.json").read_text())["parts"]
+    assert {"arm", "hub", "spine", "mount-plate", "heart-plate", "rocker", "yoke", "tip-ball", "tpu-strip", "toggle-ring", "toggle-collar"} == set(t)
+    assert t["arm"]["count"] == 4 and t["toggle-ring"]["count"] == 2 and t["toggle-collar"]["count"] == 4 and t["tpu-strip"]["material"] == "TPU"
+    for n, v in t.items():
+        assert (Path(__file__).parent/"heart-g2"/"stl"/f"{n}-x{v['count']}.stl").stat().st_size > 500
+    import g2_latch_cad as C                                                                           # puts gripper 1's folder on the path
+    import design as D
+    rods = sum(l for _, l in D.rods(D.Params())) + sum(l for _, l in C.lobe_rods()) + 2*(14.0)
+    assert rods < 1219                                                                                # one 48 in rod holds one gripper's rods several times over
+    text = (Path(__file__).parent/"SHOPPING_LIST_BOTH.md").read_text()
+    assert "680 mm" in text and "McMaster" in text and "DragonPlate" in text
+
+
+def test_the_eval_can_run_without_the_steel_nuts_through_an_environment_variable():
+    import os
+    import subprocess
+    code = "import g2_plunger_eval, design as D; print(D.mass_table(D.Params())['parts']['M4 nuts x4'])"
+    here = Path(__file__).parent
+    run = lambda env: float(subprocess.run([sys.executable, "-c", code], cwd=here, env={**os.environ, **env}, capture_output=True, text=True, check=True).stdout.split()[-1])
+    assert run({}) == pytest.approx(4*0.73)                                           # default: gripper 1's nuts
+    assert run({"G2_NUT_G": "0"}) == 0.0                                              # the run of the heart gripper without nuts (a weight diet: 2.92 g)
+
+
+def test_the_return_spring_window_needs_the_drone_to_lean_on_the_plunger():
+    import g2_energy as EN
+    w = EN.plunger_window(hold_Nmm=0.555)                                                       # the chosen toggle spring's closed hold, predicted, quasi-static 2D
+    assert w["open_force_N"] == pytest.approx(2*0.555/6.5, rel=1e-6)                           # two lobes, 6.5 mm horizontal lever at the closed end
+    assert w["no_lean"]["rate_range_N_per_mm"] is None                                         # with the brick's weight alone no spring both opens the arms and lets the press reach the stop
+    lo, hi = w["lean"]["rate_range_N_per_mm"]
+    assert 0.05 < lo < hi < 0.2                                                                  # with half the drone's weight on the plunger there is a window, at a preload of 0.07 N
+    soft = EN.plunger_window(hold_Nmm=0.44)                                                     # a 0.04 N/mm toggle spring: a softer hold, a smaller opening force
+    assert soft["open_force_N"] < w["open_force_N"]
+
+
+@pytest.mark.parametrize("name,seed,expect", [
+    ("nonuts-9810", 9810, {"pickup:station": 46, "place:stack": 47, "place:overhang1": 47, "place:overhang2": 47, "place:overhang3": 45}),
+    ("nonuts-9920", 9920, {"pickup:station": 47, "place:stack": 46, "place:overhang1": 46, "place:overhang2": 46, "place:overhang3": 45}),
+])
+def test_recorded_runs_without_the_steel_nuts_match_iterations_md(name, seed, expect):
+    r = json.loads((R/f"{name}.json").read_text())
+    assert r["seed"] == seed and {k: v["ok"] for k, v in r["summary"].items()} == expect and all(v["n"] == 48 for v in r["summary"].values()) and "uncalibrated" in r["label"]
+    assert r["plunger"]["toggle"] == [15.5, 10.0, 8.0, 3.5, 0.05, 14.2] and name in (R/"ITERATIONS.md").read_text()
+    pooled = [sum(json.loads((R/f"nonuts-{s_}.json").read_text())["summary"][k]["ok"] for s_ in (9810, 9920)) for k in expect]
+    assert pooled == [93, 93, 93, 93, 90]
+
+
+def test_the_parts_table_says_how_each_part_lies_and_only_the_spine_needs_real_support():
+    t = json.loads((Path(__file__).parent/"heart-g2"/"parts.json").read_text())["parts"]
+    assert all("orientation" in v and "overhang_area_mm2" in v and "NOT a slicer" in v["supports"] for v in t.values())
+    assert t["spine"]["overhang_area_mm2"] > 100 and all(v["overhang_area_mm2"] < 50 for n, v in t.items() if n != "spine")
+    import g2_latch_cad as C
+    assert C.HEART_NUTS == 0 and not any(n.startswith("nut") for g in C.assembly2().values() for n, _, _ in g)
+
+
+def test_the_slice_summary_agrees_with_the_cad_masses_and_the_project_file_exists():
+    h = Path(__file__).parent/"heart-g2"
+    r = json.loads((h/"slice-summary.json").read_text()); p1 = r["plate_1_pla_18_parts"]
+    assert "not printed" in r["label"] and "02.09.02.65" in r["label"]
+    assert p1["without_supports"]["support_features"] == 0 and p1["with_tree_supports_on_spine"]["support_features"] > 0
+    assert p1["without_supports"]["filament_g"] == pytest.approx(r["cad_printed_pla_g_at_100pct"], rel=0.03)        # the slicer's mass is within 3% of the CAD's at 100% infill
+    assert p1["with_tree_supports_on_spine"]["filament_g"] > p1["without_supports"]["filament_g"] + 1.0
+    assert (h/"heart-gripper.3mf").stat().st_size > 50000
+    lp = r["light_profile"]                                                                                         # the light print profile saves some PLA but only a little: the parts are thin
+    assert 0.2 < lp["saving_vs_100pct_without_supports_g"] < 1.0
+    assert lp["plate_1_pla_18_parts"]["without_supports"]["filament_g"] < p1["without_supports"]["filament_g"]
+
+
+def test_the_pivot_screw_is_an_m2_by_6_with_its_head_on_the_wall():
+    import g2_latch_cad as C
+    s, _ = C.parts()["pivot screw"]
+    bb = s.BoundingBox()
+    assert bb.ymin == pytest.approx(C.Y_WALL[0] - 1.6, abs=0.01) and bb.ymax == pytest.approx(C.Y_ROCK[1] + 1.3, abs=0.01)
+    assert C.Y_ROCK[1] + 1.3 - C.Y_WALL[0] == pytest.approx(5.6, abs=0.01) and C.Y_ROCK[1] + 1.3 - C.Y_WALL[0] <= 6.0       # shaft under the head: fits a 6 mm screw
+    assert not C.sweep(rs=(0.0, 1.5, 3.0))                                                                                  # the head touches no other latch part over the stroke
+
+
+# --- the stock-spring redesign (iteration 61) ----------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name, seed, margin, expect", [
+    ("stock-springs-9810", 9810, None, {"pickup:station": 46, "place:stack": 44, "place:overhang1": 42, "place:overhang2": 43, "place:overhang3": 42}),
+    ("stock-springs-9920", 9920, None, {"pickup:station": 48, "place:stack": 41, "place:overhang1": 45, "place:overhang2": 44, "place:overhang3": 45}),
+    ("stock-springs-open7-9810", 9810, 7.0, {"pickup:station": 46, "place:stack": 47, "place:overhang1": 47, "place:overhang2": 47, "place:overhang3": 47}),
+    ("stock-springs-open7-9920", 9920, 7.0, {"pickup:station": 48, "place:stack": 45, "place:overhang1": 45, "place:overhang2": 45, "place:overhang3": 47})])
+def test_recorded_stock_spring_runs_match_iterations_md(name, seed, margin, expect):
+    r = json.loads((R/f"{name}.json").read_text())
+    assert r["seed"] == seed and all(v["n"] == 48 for v in r["summary"].values()) and "uncalibrated" in r["label"]
+    assert r["plunger"]["toggle"] == pytest.approx([19.0, 10.0, 8.0, 3.5, 0.15937, 14.9]) and r["plunger"].get("toggle_margin_open") == margin
+    assert {k: v["ok"] for k, v in r["summary"].items()} == expect
+
+
+def test_driving_the_opening_further_is_what_the_small_barrier_needed():
+    short = [json.loads((R/f"stock-springs-{s}.json").read_text()) for s in (9810, 9920)]
+    long_ = [json.loads((R/f"stock-springs-open7-{s}.json").read_text()) for s in (9810, 9920)]
+    place = ("place:stack", "place:overhang1", "place:overhang2", "place:overhang3")
+    tot = lambda rs: sum(r["summary"][k]["ok"] for r in rs for k in place)
+    assert tot(long_) - tot(short) >= 15                                                     # 368 of 384 placements against 349
+    import g2_latch_cad as C
+    lt = C.lobe_travel()
+    assert lt["open_drive_to_deg"] == pytest.approx(lt["barrier_deg"] + C.OPEN_MARGIN_DEG) and lt["open_drive"] < C.R_OPEN - 0.5      # the plunger's fall (2.1 mm) allows the longer drive
+
+
+def test_the_return_spring_sits_in_a_counterbore_and_a_pocket_without_touching_anything():
+    import g2_latch_cad as C
+    sp, _ = C.spine_solid(); y, zc, _ = C.yoke_solid()
+    spring = C.parts(0.0, 0.0)["return spring"][0]
+    assert sp.intersect(spring).Volume() < 1e-3 and y.intersect(spring).Volume() < 1e-3                  # the tube sits in the pocket and the counterbore without cutting into either
+    assert C.ret_top() - zc == pytest.approx(C.RET["L0"] - C.RET_SLACK)

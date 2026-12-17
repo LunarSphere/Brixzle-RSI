@@ -37,7 +37,7 @@ from scipy.spatial.transform import Rotation as R  # noqa: E402
 from g2_tabs import Flight  # noqa: E402
 
 HERE = Path(__file__).parent
-RES = HERE/"results"/"heart-confirm-9810.json"
+RES = HERE/"results"/"stock-springs-open7-9810.json"          # the run with the stock Lee springs (toggle CI 008C 05, return CI 008C 07), no steel nuts, the opening drive to 11 deg; run this script with G2_NUT_G=0 so the sim here has no nuts either
 FPS, RECORD_S = 30, .008
 PANEL = (440, 500); TRK = 260
 VIEWS = (("wide", 210, -14, None), ("close-up", 35, -12, .16), ("latch, from +y", 270, -10, .13))

@@ -28,13 +28,16 @@ OUT = HERE/"fallback-g1"
 BED, STRIDE = 256.0, 256.0*1.2          # Bambu Studio lays plates out 1.2 beds apart, two to a row
 SOLID = {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag", "wall_loops": "3"}
 LIGHT = {"sparse_infill_density": "15%", "wall_loops": "3"}
+THIN = {"sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "wall_loops": "3"}          # the flown gripper's thin plates (changed 2026-12-17; before, every gripper part was SOLID)
+BULK = {"sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "wall_loops": "2"}
+GRIPPER_LIGHT = {"arm": THIN, "hub": THIN, "plate": BULK}                                              # the spine (50 x 13 x 4 mm) stays solid
 
 
 def parts(p=D.Params(), s=S.StationParams()):
     """{name: (mesh resting on z = 0 and centred in x and y, count, settings)}."""
     g, b = D.printed_parts(p), S.printed_parts(p, s)
     g = {**g, "plate": (MT.plate_solid(), 1)}
-    rows = {f"gripper-{n}": (x, k, SOLID) for n, (x, k) in g.items()}
+    rows = {f"gripper-{n}": (x, k, GRIPPER_LIGHT.get(n, SOLID)) for n, (x, k) in g.items()}
     rows |= {f"base-{n}": (x, k, SOLID if n == "see-saw" else LIGHT) for n, (x, k) in b.items()}
     rows["base-plate"] = (S.base_plate(p, s), 1, LIGHT); out = {}
     for n, (x, k, c) in rows.items():

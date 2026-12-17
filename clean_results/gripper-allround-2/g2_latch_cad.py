@@ -27,6 +27,7 @@ from shapely.ops import unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"gripper-allround"))
 import design as D  # noqa: E402
 import g2_heart as H  # noqa: E402
+import g2_toggle_cad as TG  # noqa: E402
 
 PLA, TPU, CARBON, STEEL = D.PLA, 1.21e-3, D.CARBON, 7.85e-3     # g/mm^3; TPU 95A about 1.21 g/cm^3 (a guess)
 XR = 22.0                      # the plunger: the brick's pit
@@ -38,6 +39,13 @@ POST_W, POST_S = 5.0, (5.0, 14.0)                  # the plate's two posts sit o
 Y_WALL, Y_ROCK, Y_PLATE = (10.0, 11.6), (12.0, 14.3), (14.6, 17.6)
 R_CLOSE, R_OPEN = 0.3, 2.1      # plunger retraction at which the slot's lower face meets an open arm's rod, and its upper face a closed arm's rod
 TIP_Z0 = -65.6                 # ball centre at r = 0 (pit floor 8.9 + radius 2 - 0.5, brick frame, minus the pin's 76)
+HEART_NUTS = 0                 # M4 nuts on the heart gripper's arms: none. 48-per-case sims without them did as well as with them (results/nonuts-9810.json, nonuts-9920.json); the nut pockets stay in the arms, empty
+TOG_X = {"P": 8.0, "M": 14.0}    # x of the two over-centre springs (the latch is at x 20 to 29; the hubs at -1.1 and 43.1)
+TOG_T, TOG_RING_R, TOG_BOSS_R, TOG_POST_R, TOG_POST_L = 4.0, TG.SEAT, 2.0, 0.7, 2.2          # x thickness of ring and boss; ring radius; seat boss; post radius and length (mm)
+TOG_BRACKET_Z = (11.8, 13.4)   # the fixed end's arm, level with the top of the spine bar (z 8 to 13.5): above the spring (its top flank at A is z 11.3), the ring (top 9.2 at 30 deg) and the tie rod, under the mount plate (z 19 to 21)
+RET = dict(part="CI 008C 07", od=2.59, wire=0.2, L0=15.88, k=0.72*0.175127, solid=2.7)   # the plunger's return spring: Lee Spring stock part (catalogue row CI 008C 07: OD 0.102 in, wire 0.008 in, 0.625 in free, 0.72 lbf/in, solid 0.106 in)
+OPEN_MARGIN_DEG = 7.0           # deg: the yoke drives an arm past the barrier by this much when it opens (11 deg with the 4 deg barrier, as the custom spring's 9 + 2): the stock spring has little torque just past its small barrier
+RET_SLACK, RET_BORE, RET_SEAT = 0.1, 1.5, 3.0   # mm: the gap at r = 0 is the spring's free length less this (a preload of 0.01 N); the counterbores' radius; the yoke boss's counterbore depth
 DEPTH = (0.6, 1.1, 1.6)        # floor depths of the track: left channel, top/pocket/right channel, bottom (a stair ramp joins them)
 
 
@@ -150,14 +158,26 @@ def polar_phi(phi_deg, w=0.0):
 # --- plunger, yoke, spine with a wall -------------------------------------------------------------------------------------------------------
 
 def lobe_travel(p=D.Params()):
-    """Vertical travel (mm) of the arm tab's hole between closed and open, and `close_drive`, the travel that takes an open arm to 3.9 deg (the toggle spring's barrier is at 5.9 deg)."""
+    """Vertical travel (mm) of the arm tab's hole between closed and open, `close_drive`, the travel that takes an open arm 2 deg short of the toggle spring's barrier (the
+    chosen spring's barrier is at 4.0 deg, `g2_toggle_cad`; the custom 0.05 N/mm one's was 9.0 and the first one's 5.9), and `open_drive`, the travel down from closed that takes a closed arm 2 deg past it."""
     z = lambda th: -LOBE_Y*math.sin(math.radians(th)) + LOBE_Z*math.cos(math.radians(th))
-    return {"full": z(0.) - z(p.open_deg), "close_drive": z(3.9) - z(p.open_deg), "z_closed": z(0.), "z_open": z(p.open_deg)}
+    b = TG.tie_pivot(*TG.CHOSEN["a"], TG.CHOSEN["k"], TG.CHOSEN["L0"], solid=TG.CHOSEN["solid"], od=TG.CHOSEN["od"])["barrier"]
+    return {"full": z(0.) - z(p.open_deg), "close_drive": z(b - 2.0) - z(p.open_deg), "open_drive": z(0.) - z(b + OPEN_MARGIN_DEG), "z_closed": z(0.), "z_open": z(p.open_deg), "barrier_deg": b, "open_drive_to_deg": b + OPEN_MARGIN_DEG}
 
 
 def slot_height(r_close=R_CLOSE, r_open=R_OPEN, rod_d=2.0, p=D.Params()):
     """Obround hole height in the yoke: 2 rod radii plus the lost motion, from the closing and opening events (see ITERATIONS.md)."""
     return lobe_travel(p)["full"] + rod_d + r_close - r_open
+
+
+def yoke_zc(p=D.Params()):
+    """z of the yoke's slot centre at r = 0 (the yoke's boss is zc +- 3)."""
+    lt = lobe_travel(p); return lt["z_open"] - 1.0 - R_CLOSE + slot_height(p=p)/2
+
+
+def ret_top(p=D.Params()):
+    """z of the return spring's upper seat (the pocket's ceiling in the spine bar): the spring's free length above the counterbore floor in the yoke's boss, less the slack."""
+    return yoke_zc(p) + RET["L0"] - RET_SLACK
 
 
 def lobe_y_range(p=D.Params()):
@@ -181,6 +201,7 @@ def yoke_solid(r_close=R_CLOSE, r_open=R_OPEN, p=D.Params()):
         ya, yb = sorted((sgn*(y0 - 1.2), sgn*(y1 + 1.2)))
         body = body.cut(yz(box(ya, zc - h/2, yb, zc + h/2), XR - 3, XR + 3))
     body = body.cut(cyl((XR, 0, zc - 4), (XR, 0, zc + 4), 1.15))                       # the rod's bore
+    body = body.cut(cyl((XR, 0, zc), (XR, 0, zc + RET_SEAT + 1.0), RET_BORE))          # the return spring's seat: a 3 mm counterbore in the boss's top, floor at zc
     lug = box(ymax - 0.7, PIV[1] - 1.5, Y_WALL[1] + 0.2, PIV[1] + 1.5)                  # out to the rocker through the wall's window; starts beyond the M slot (y < 7.7)
     body = body.fuse(yz(lug, XR - 1.0, XR + 1.0))
     pin = cyl((XR, Y_WALL[1], PIV[1]), (XR, Y_ROCK[0] + 1.8, PIV[1]), 0.6)               # 1.2 mm pin into the rocker's slot
@@ -198,12 +219,15 @@ def spine_solid(p=D.Params()):
     strut = box(XR + 2.3, pz - 4.0, XR + 6.7, 13.5)
     wall = slab(unary_union([strut, *beams, box(XR - 2.4, zear - 1.7, XR + 4.0, zear + 1.7)]), *Y_WALL)
     ear_s = cq.Workplane("XY").box(4.8, Y_WALL[0] + 1.9 + 0.01, 3.4, centered=False).translate((XR - 2.4, -1.9, zear - 1.7)).val()    # the ear reaches over to the rod
-    s = bar.fuse(fl).fuse(wall).fuse(ear_s)
+    s = bar.fuse(fl).fuse(wall).fuse(ear_s).fuse(cyl((XR, 0, 8.0), (XR, 0, ret_top(p) + 1.0), 2.5))       # a boss round the plunger's axis widens the 4 mm bar for the return spring's pocket
     s = s.cut(cyl((XR, 0, 6), (XR, 0, 16), 1.15)).cut(cyl((XR, 0, zear - 3), (XR, 0, zear + 3), 1.15))
+    s = s.cut(cyl((XR, 0, 7.0), (XR, 0, ret_top(p)), RET_BORE))                          # the return spring's upper seat: a pocket in the bar's underside, ceiling at ret_top
     s = s.cut(cyl((px, Y_WALL[0] - 1, pz), (px, Y_WALL[1] + 1, pz), 1.1))                # the pivot screw's hole
     s = s.cut(slab(box(XR - 1.5, pz - 1.5 - 0.4, XR + 1.5, pz + 1.5 + 3.0 + 0.4), Y_WALL[0] - 0.5, Y_WALL[1] + 0.5))     # the window for the yoke's lug (it rises 3 mm)
     for q in posts:
         s = s.cut(cyl((q[0], Y_WALL[0] - 1, q[1]), (q[0], Y_WALL[1] + 1, q[1]), 1.15))
+    for side in ("P", "M"):
+        s = s.fuse(toggle_bracket(side))
     return s, posts
 
 
@@ -225,11 +249,94 @@ def parts(phi_deg=0.0, r=0.0, p=D.Params()):
     out["plunger rod"] = (lift(cyl((XR, 0, TIP_Z0), (XR, 0, rod_top), 1.0), r), CARBON)
     ball = cq.Solid.makeSphere(2.0, cq.Vector(XR, 0, TIP_Z0), cq.Vector(0, 0, 1), -90, 90, 360).cut(cyl((XR, 0, TIP_Z0), (XR, 0, TIP_Z0 + 3), 1.05))
     out["tip ball"] = (lift(ball, r), PLA)
-    sp0, sp1 = zc + 3.0 + r, 8.0
-    out["return spring"] = (cyl((XR, 0, sp0), (XR, 0, sp1), 2.0).cut(cyl((XR, 0, sp0 - 1), (XR, 0, sp1 + 1), 1.5)), None)
-    out["pivot screw"] = (cq.Compound.makeCompound([cyl((PIV[0], 8.4, PIV[1]), (PIV[0], Y_ROCK[1] + 1.3, PIV[1]), 1.0), cyl((PIV[0], Y_ROCK[1], PIV[1]), (PIV[0], Y_ROCK[1] + 1.3, PIV[1]), 1.9)]), None)
+    sp0, sp1 = zc + r, ret_top(p)                                    # the spring runs from the counterbore floor in the yoke's boss to the pocket's ceiling in the bar
+    out["return spring"] = (cyl((XR, 0, sp0), (XR, 0, sp1), RET["od"]/2).cut(cyl((XR, 0, sp0 - 1), (XR, 0, sp1 + 1), RET["od"]/2 - RET["wire"])), None)
+    # an M2 x 6 mm pan head screw: the head (4.0 mm across, 1.6 mm high) sits on the wall's inner face (y 10), the 5.6 mm of shaft goes through the wall and the rocker into a thin M2 nut (1.3 mm)
+    out["pivot screw"] = (cq.Compound.makeCompound([cyl((PIV[0], Y_WALL[0] - 1.6, PIV[1]), (PIV[0], Y_WALL[0], PIV[1]), 2.0), cyl((PIV[0], Y_WALL[0], PIV[1]), (PIV[0], Y_ROCK[1] + 1.3, PIV[1]), 1.0),
+                                                    cyl((PIV[0], Y_ROCK[1], PIV[1]), (PIV[0], Y_ROCK[1] + 1.3, PIV[1]), 1.9)]), None)
     out["post rods"] = (cq.Compound.makeCompound([cyl((q[0], Y_WALL[0], q[1]), (q[0], Y_PLATE[1] - 0.4, q[1]), 1.0) for q in posts]), CARBON)
     return out
+
+
+# --- the over-centre springs (g2_toggle_cad): a bracket under the spine bar, a free ring on the tie rod, a collar each side, a steel spring ----------------------
+
+def _tog(deg, side="P"):
+    """P-frame geometry of one spring at arm angle deg: the ring's centre T (on the tie rod), A, the unit vector v from T to A and the spring's seat-to-seat length."""
+    ty, tz = D._r(D.Params().tie_y, D.Params().tie_z, deg); ay, az = TG.CHOSEN["a"]
+    d = np.array([ay - ty, az - tz]); L = float(np.hypot(*d))
+    return np.array([ty, tz]), np.array([ay, az]), d/L, L - TG.SEAT
+
+
+def _mirror_to(solid, side):
+    """A P-frame solid (y > 0) as the P or M spring's: the M side is the mirror in y, both are moved to the spring's x."""
+    if side == "M":
+        solid = solid.mirror("XZ")
+    return solid.translate(cq.Vector(TOG_X[side], 0, 0))
+
+
+def _line_cyl(p2d, q2d, r):
+    """Cylinder along the segment p to q in the (y, z) plane at x = 0."""
+    return cyl((0, p2d[0], p2d[1]), (0, q2d[0], q2d[1]), r)
+
+
+def toggle_bracket(side):
+    """The fixed end: an arm from the spine bar out above the spring, a web down to a seat boss that starts at A, and a post along toward the ring."""
+    T15, A, v, _ = _tog(15.0); ay, az = A
+    arm = cq.Workplane("XY").box(TOG_T, ay + 3.3 - 0.5, TOG_BRACKET_Z[1] - TOG_BRACKET_Z[0], centered=False).translate((-TOG_T/2, 0.5, TOG_BRACKET_Z[0])).val()
+    web = cq.Workplane("XY").box(TOG_T, 2.0, TOG_BRACKET_Z[1] - 9.0, centered=False).translate((-TOG_T/2, ay + 1.3, 9.0)).val()
+    boss = _line_cyl(A, A + v*2.0, TOG_BOSS_R)                      # the seat face is at A; v points from the ring to A, so the boss lies behind it
+    post = _line_cyl(A, A - v*TOG_POST_L, TOG_POST_R)                # toward the ring, into the spring
+    return _mirror_to(arm.fuse(web).fuse(boss).fuse(post), side)
+
+
+def toggle_ring(deg, side):
+    """The free ring on the tie rod, turned to line up with the spring: a ring (r 2.2, 4 mm long, 2.15 mm bore), a seat boss to 2.2 mm from the rod's centre, a post toward A."""
+    T, A, v, _ = _tog(deg)
+    ring = cq.Solid.makeCylinder(TOG_RING_R, TOG_T, cq.Vector(-TOG_T/2, T[0], T[1]), cq.Vector(1, 0, 0))
+    boss = _line_cyl(T, T + v*TG.SEAT, TOG_BOSS_R)
+    post = _line_cyl(T + v*TG.SEAT, T + v*(TG.SEAT + TOG_POST_L), TOG_POST_R)
+    body = ring.fuse(boss).fuse(post).cut(cq.Solid.makeCylinder(1.075, TOG_T + 2, cq.Vector(-TOG_T/2 - 1, T[0], T[1]), cq.Vector(1, 0, 0)))
+    return _mirror_to(body, side)
+
+
+def toggle_collars(deg, side):
+    """Two collars on the tie rod (2.0 mm bore, glued), 0.2 mm from the ring each side, 1.2 mm thick, radius 2.0 (they rotate with the arm: placed at the rod's position at deg)."""
+    T, _, _, _ = _tog(deg); out = []
+    for sgn in (-1, 1):
+        x0 = sgn*(TOG_T/2 + 0.2) - (1.2 if sgn < 0 else 0.0)
+        c = cq.Solid.makeCylinder(2.0, 1.2, cq.Vector(x0, T[0], T[1]), cq.Vector(1, 0, 0)).cut(cq.Solid.makeCylinder(1.0, 3.0, cq.Vector(x0 - 1, T[0], T[1]), cq.Vector(1, 0, 0)))
+        out.append(_mirror_to(c, side))
+    return out
+
+
+def toggle_spring(deg, side):
+    """The steel spring as a tube (the stock spring's OD 2.59, ID 2.19) from the ring's seat face to the fixed seat, 0.4 mm short of it: the fixed boss's face is square to the spring's mean
+    direction (arm at 15 deg), the spring tilts up to 12 deg either side and rests on the rim of its end coil, which the rigid tube would otherwise cut into by 1.5 sin 12 = 0.3 mm."""
+    T, A, v, L = _tog(deg)
+    od = TG.CHOSEN["od"]; tube = _line_cyl(T + v*TG.SEAT, A - v*0.4, od/2).cut(_line_cyl(T + v*(TG.SEAT - 1), A + v, od/2 - TG.STOCK_TOGGLE["wire"]))
+    return _mirror_to(tube, side)
+
+
+TOGGLE_NAMES = ("toggle ring P", "toggle ring M", "toggle spring P", "toggle spring M", "toggle collar P0", "toggle collar P1", "toggle collar M0", "toggle collar M1")
+
+
+def toggle_interference(p=D.Params(), angles=(0.0, 5.0, 9.0, 15.0, 22.0, 30.0), tol=0.02):
+    """Overlap volumes (mm^3 > tol) between each toggle part and every other solid of the assembly (latch at rest), at several arm angles: [(angle, a, b, v)]."""
+    hits = []
+    for th in angles:
+        a = assembly2(p, th, 0.0, 0.0); items = [(g, n, s) for g, lst in a.items() for n, s, _ in lst]
+        for i, (gi, ni, si) in enumerate(items):
+            for gj, nj, sj in items[i + 1:]:
+                if not (ni.startswith("toggle") or nj.startswith("toggle")) or ni.startswith("toggle") and nj.startswith("toggle") and ni[-1] != nj[-1] and False:
+                    continue
+                if gi == gj and gi in ("P", "M"):
+                    continue
+                if not _bb_overlap(si, sj):
+                    continue
+                v = si.intersect(sj).Volume()
+                if v > tol:
+                    hits.append((float(th), f"{gi}/{ni}", f"{gj}/{nj}", round(v, 3)))
+    return hits
 
 
 # --- the whole gripper 2 in the pin frame, and its checks ---------------------------------------------------------------------------------------
@@ -270,13 +377,18 @@ def assembly2(p=D.Params(), deg=0.0, phi_deg=0.0, r=0.0):
                       ("stub", cyl((p.stub_x - n, sg*py, pz), (p.stub_x, sg*py, pz), p.rod_d/2), D.CARBON)]
         ly, lz = D._r(-sg*LOBE_Y*0 - LOBE_Y, LOBE_Z, deg); L2 = dict(lobe_rods(p))[f"lobe {side}"]
         out[side].append(("lobe rod", cyl((st[side][0] - p.arm_t/2, sg*ly, lz), (st[side][0] - p.arm_t/2 + L2, sg*ly, lz), p.rod_d/2), D.CARBON))
-        for i, x in enumerate(st[side]):
+        for i, x in enumerate(st[side] if HEART_NUTS else ()):          # no steel nuts on the heart gripper (HEART_NUTS = 0): its arms are driven by the cam and held by the toggle springs
             vol = math.pi*(3.5**2 - 1.65**2)*D.NUT_T*p.nuts
             nut = cq.Solid.makeCylinder(3.5, D.NUT_T*p.nuts, cq.Vector(x - D.NUT_T*p.nuts/2, sg*ny, nz), cq.Vector(1, 0, 0))
             out[side].append((f"nut{i}", nut.cut(cq.Solid.makeCylinder(1.65, 20, cq.Vector(x - 10, sg*ny, nz), cq.Vector(1, 0, 0))), D.NUT_G*p.nuts/vol))
     for n, (s, rho) in parts(phi_deg, r, p).items():
         if n != "spine":
             out["latch"].append((n, s, rho))
+    for side in ("P", "M"):                                      # the over-centre springs follow the arm angle (the M arms turn with the P arms)
+        out["latch"].append((f"toggle ring {side}", toggle_ring(deg, side), PLA))
+        out["latch"].append((f"toggle spring {side}", toggle_spring(deg, side), None))
+        for i, c in enumerate(toggle_collars(deg, side)):
+            out["latch"].append((f"toggle collar {side}{i}", c, PLA))
     return out
 
 
@@ -284,15 +396,24 @@ def phi_of_r(r):
     return math.degrees(math.atan(r/A_IN))
 
 
+def spring_mass_g(k, od, wire, g_mpa=70000.0, rho=7.9e-3):
+    """Mass of a closed-and-ground compression spring of rate k (N/mm), outside diameter od and wire (mm): (n + 2) coils, n = G d^4 / (8 D^3 k) from the textbook formula (the rate is the
+    catalogue's, the coil count a prediction; the formula reproduced Lee's CI 008BC 07 within 4%)."""
+    D_ = od - wire; n = g_mpa*wire**4/(8*D_**3*k)
+    return (n + 2)*math.pi*D_*math.pi*(wire/2)**2*rho
+
+
 def mass_table(p=D.Params()):
     a = assembly2(p); rows = {}
     for g, lst in a.items():
         for n, s, rho in lst:
             rows[f"{g}/{n}"] = s.Volume()*rho if rho else 0.
-    rows["latch/return spring (steel compression spring, OD 4, 0.25 wire, 0.05 N/mm, a catalogue part)"] = 0.05
+    rows[f"latch/return spring (Lee Spring {RET['part']}: steel, OD {RET['od']}, wire {RET['wire']}, free {RET['L0']}, a stock part)"] = spring_mass_g(RET["k"], RET["od"], RET["wire"])
     rows["latch/M2 screw + nut (pivot)"] = 0.15
     rows["latch/steel tip pin 0.6 x 3.5"] = 0.007
     rows["latch/shim follower strip"] = 0.
+    for side in ("P", "M"):
+        rows[f"latch/toggle spring {side} (Lee Spring {TG.STOCK_TOGGLE['part']}: steel, OD {TG.STOCK_TOGGLE['od']}, wire {TG.STOCK_TOGGLE['wire']}, free {TG.STOCK_TOGGLE['L0']}, a stock part)"] = spring_mass_g(TG.CHOSEN["k"], TG.STOCK_TOGGLE["od"], TG.STOCK_TOGGLE["wire"])
     return rows
 
 
@@ -374,7 +495,8 @@ def export(outdir, p=D.Params(), big=False):
     import json
     outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
     ps = parts(0.0, 0.0, p); sp, _ = spine_solid(p)
-    printed = {"g2_spine": sp, "g2_heart_plate": ps["heart plate"][0], "g2_rocker": ps["rocker"][0], "g2_tpu_strip": ps["TPU strip"][0], "g2_yoke": ps["yoke"][0], "g2_tip_ball": ps["tip ball"][0]}
+    printed = {"g2_spine": sp, "g2_heart_plate": ps["heart plate"][0], "g2_rocker": ps["rocker"][0], "g2_tpu_strip": ps["TPU strip"][0], "g2_yoke": ps["yoke"][0], "g2_tip_ball": ps["tip ball"][0],
+               "g2_toggle_ring": toggle_ring(15.0, "P"), "g2_toggle_collar": toggle_collars(0.0, "P")[0]}
     for n, s in printed.items():
         cq.exporters.export(cq.Workplane("XY").add(s), str(outdir/f"{n}.stl"))
         if big or n != "g2_heart_plate":
@@ -383,7 +505,10 @@ def export(outdir, p=D.Params(), big=False):
         asm = cq.Compound.makeCompound([s for g in assembly2(p, 0.0, phi_of_r(2.2), 2.2).values() for _, s, _ in g])
         cq.exporters.export(cq.Workplane("XY").add(asm), str(outdir/"g2_latch_assembly.step"))
     t = mass_table(p)
-    rec = {"label": "predicted from CAD volumes (PLA 1.24, TPU 1.21 (a guess), carbon, steel g/cm^3), not weighed", "interference": interference(p, tol=0.05), "sweep": sweep(p), "brick_clearance_mm": brick_clearance(p),
+    ay, az = TG.CHOSEN["a"]
+    tog = {"geometry": {**TG.CHOSEN, "seat_mm": TG.SEAT, "x_mm": TOG_X}, "label": "predicted, quasi-static 2D (toggle) and CAD overlaps over the swing (angles listed)", "angles_deg": [0.0, 9.0, 15.0, 22.0, 30.0],
+           "metrics": TG.tie_pivot(ay, az, TG.CHOSEN["k"], TG.CHOSEN["L0"], solid=TG.CHOSEN["solid"], od=TG.CHOSEN["od"]), "interference": toggle_interference(p, angles=(0.0, 9.0, 15.0, 22.0, 30.0), tol=0.0)}
+    rec = {"toggle": tog, "label": "predicted from CAD volumes (PLA 1.24, TPU 1.21 (a guess), carbon, steel g/cm^3), not weighed", "interference": interference(p, tol=0.05), "sweep": sweep(p), "brick_clearance_mm": brick_clearance(p),
            "lobe_clearance_mm": round(lobe_clearance(p), 2), "lobe_travel": lobe_travel(p), "slot_height_mm": round(slot_height(p=p), 3), "lobe_y_range": lobe_y_range(p), "mass_g": {k: round(v, 3) for k, v in t.items()},
            "mass_total_g": round(sum(t.values()), 3), "heart_track": H.printed(), "heart_clearances": H.clearances()}
     (outdir/"latch-checks.json").write_text(json.dumps(rec, indent=1, default=float))

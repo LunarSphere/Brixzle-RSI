@@ -52,6 +52,21 @@ def search(hold=(.3, .6), barrier_deg=(6., 15.), min_len=4.):
     return out
 
 
+def plunger_window(hold_Nmm=0.555, y_lever_mm=6.5, preload_N=0.07, r_open=2.1, r_stop=3.0, margin_open=1.3, margin_press=0.9, lean_fraction=0.5):
+    """The return spring's force window (predicted, quasi-static 2D; nothing measured). On the way out the return spring is what drives the yoke's upper face against a closed
+    arm, so at the opening event (retraction r_open) it must give `margin_open` times the force that breaks the toggle's closed hold (two lobes at the closed end's horizontal lever
+    `y_lever_mm`: 2 hold / lever). On the way in the press must reach the stop: the spring's force there times 1 / `margin_press` must not exceed what is pressing, which is the
+    brick's weight, or with the drone leaning `lean_fraction` of its own weight (drone and gripper) on the plunger as the sim's unload does, that plus the lean.
+    Returns the opening force and, for each case, the spring-rate range (N/mm) at the given preload where both hold, or None."""
+    open_N = 2*hold_Nmm/y_lever_mm; brick_N = BRICK_G*1e-3*G; lean_N = lean_fraction*(DRONE_G + GRIPPER_G)*1e-3*G
+    need = margin_open*open_N - preload_N                  # spring part of the force at r_open
+    out = {"open_force_N": open_N, "preload_N": preload_N}
+    for name, press in (("no_lean", brick_N), ("lean", brick_N + lean_N)):
+        lo = need/r_open; hi = (margin_press*press - preload_N)/r_stop
+        out[name] = {"press_N": press, "rate_range_N_per_mm": (lo, hi) if lo < hi else None}
+    return out
+
+
 if __name__ == "__main__":
     for k, v in press_work_mJ().items():
         print(f"press: {k}: {v['force_N']} N over {STROKE_MM} mm = {v['work_mJ']} mJ")

@@ -32,16 +32,18 @@ PIN_Z = P.pin_z
 STEPS = [  # (title, matcher on (group, name), the offset in mm that the part flies in from)
     ("1. Spine (with its wall) and the two hubs", lambda g, n: g == "frame" and (n == "spine" or n.startswith("hub")), (0, 0, 40)),
     ("2. Mount plate onto the spine's tab (pads face up)", lambda g, n: n == "mount plate", (0, 0, 40)),
-    ("3. Four arms, each with a lobe tab; a nut pressed into each tail", lambda g, n: g in ("P", "M") and (n.startswith("arm") or n.startswith("nut")), (0, 0, -45)),
+    ("3. Four arms, each with a lobe tab (no steel nuts on this gripper)", lambda g, n: g in ("P", "M") and (n.startswith("arm") or n.startswith("nut")), (0, 0, -45)),
     ("4. Split pin: one carbon rod each side of the hubs", lambda g, n: n.startswith("pin"), (-60, 0, 0)),
     ("5. Tie rods and stub rods", lambda g, n: n in ("tie", "stub"), (0, 0, -40)),
+    ("5b. Over-centre springs: ring and collars on each tie rod, spring to the bracket", lambda g, n: n.startswith("toggle"), (0, 0, -40)),
     ("6. Lobe rods through the tabs", lambda g, n: n == "lobe rod", (0, 0, -40)),
     ("7. Plunger: ball tip, carbon rod, yoke (slots round the lobe rods), return spring", lambda g, n: n in ("plunger rod", "tip ball", "yoke", "return spring"), (0, 0, -50)),
     ("8. Rocker on its M2 screw, TPU strip in its socket", lambda g, n: n in ("rocker", "TPU strip", "pivot screw"), (0, 40, 0)),
     ("9. Heart plate on two carbon posts", lambda g, n: n in ("heart plate", "post rods"), (0, 40, 0)),
     ("10. Onto the Crazyflie, held by two rubber bands", lambda g, n: g == "__drone", (0, 0, 45)),
 ]
-COL = {"arm": (.86, .22, .2, 1), "nut": (.75, .76, .78, 1), "pin": (.1, .1, .1, 1), "tie": (.1, .1, .1, 1), "stub": (.1, .1, .1, 1), "lobe rod": (.1, .1, .1, 1), "hub": (.96, .62, .16, 1),
+COL = {"toggle ring P": (.95, .8, .2, 1), "toggle ring M": (.95, .8, .2, 1), "toggle collar P": (.95, .8, .2, 1), "toggle collar M": (.95, .8, .2, 1), "toggle spring P": (.7, .72, .76, 1), "toggle spring M": (.7, .72, .76, 1),
+       "arm": (.86, .22, .2, 1), "nut": (.75, .76, .78, 1), "pin": (.1, .1, .1, 1), "tie": (.1, .1, .1, 1), "stub": (.1, .1, .1, 1), "lobe rod": (.1, .1, .1, 1), "hub": (.96, .62, .16, 1),
        "spine": (.96, .62, .16, 1), "mount plate": (.3, .55, .9, 1), "yoke": (.3, .75, .45, 1), "plunger rod": (.1, .1, .1, 1), "tip ball": (.3, .75, .45, 1), "return spring": (.7, .72, .76, 1),
        "rocker": (.55, .4, .85, 1), "TPU strip": (.98, .45, .12, 1), "pivot screw": (.7, .72, .76, 1), "heart plate": (.55, .6, .65, 1), "post rods": (.1, .1, .1, 1)}
 
@@ -123,8 +125,8 @@ def arm_push_deg(r, closing):
 
 
 def press_profile():
-    """[(r, arm deg, label)] over time: press to the stop (the slot closes the arms, the toggle spring finishes past 3.9 deg), rest in the pocket (latched), press again and let go
-    (the slot opens the arms, the toggle spring finishes past 5.9 deg), return."""
+    """[(r, arm deg, label)] over time: press to the stop (the slot closes the arms, the toggle spring finishes 2 deg short of its barrier), rest in the pocket (latched), press again and let go
+    (the slot opens the arms, the toggle spring finishes past its barrier), return."""
     rs = []
     def ramp(a, b, n, closing, lab):
         rs.extend((a + (b - a)*ease(k/(n - 1)), closing, lab) for k in range(n))
@@ -134,15 +136,15 @@ def press_profile():
     ramp(2.2, 3.0, 20, False, "Second press (the brick is on its seat, the drone's weight comes on)")
     ramp(3.0, 0.0, 40, False, "Release: the track lets the plunger out; at r 2.1 the slot pushes the arms open")
     rs += [(0.0, False, "Out and open")]*20
-    out = []; a = float(P.open_deg); toggled = None
+    out = []; a = float(P.open_deg); toggled = None; bar = L.lobe_travel()["barrier_deg"]      # the toggle spring's barrier (4.0 deg with the stock Lee spring)
     for r, closing, lab in rs:
         push = arm_push_deg(r, closing)
         if closing:
-            tgt = 0.0 if push < 3.9 else push; a = min(a, push) if push >= 3.9 else max(a - 6.0, 0.0) if a < 3.9 + 1e-6 or toggled == "c" else a
-            toggled = "c" if push < 3.9 else toggled
+            tgt = 0.0 if push < (bar - 2.0) else push; a = min(a, push) if push >= (bar - 2.0) else max(a - 6.0, 0.0) if a < (bar - 2.0) + 1e-6 or toggled == "c" else a
+            toggled = "c" if push < (bar - 2.0) else toggled
             a = min(a, push) if toggled != "c" else max(a - 6.0, 0.0)
         else:
-            if push > 5.9 or toggled == "o":
+            if push > bar or toggled == "o":
                 toggled = "o"; a = min(a + 6.0, float(P.open_deg))
             else:
                 a = push; toggled = None if r > L.R_OPEN else toggled
@@ -191,13 +193,14 @@ def mechanism_frames(m, d, r, items, cam, opt):
         phi = L.phi_of_r(rr)
         for g, n, nm in items:
             mid = m.body(nm).mocapid[0]
-            if g in ("P", "M"):
-                rot = R.from_rotvec([np.radians(a)*(1 if g == "P" else -1), 0, 0]); d.mocap_quat[mid] = rot.as_quat()[[3, 0, 1, 2]]; d.mocap_pos[mid] = cx - rot.apply(cx)
+            side = g if g in ("P", "M") else (n.split()[2][0] if n.startswith(("toggle ring", "toggle collar")) else None)       # the rings and collars turn with their arm pair (the ring's own small turn is not drawn)
+            if side:
+                rot = R.from_rotvec([np.radians(a)*(1 if side == "P" else -1), 0, 0]); d.mocap_quat[mid] = rot.as_quat()[[3, 0, 1, 2]]; d.mocap_pos[mid] = cx - rot.apply(cx)
             elif n in ("yoke", "plunger rod", "tip ball"):
                 d.mocap_quat[mid] = (1, 0, 0, 0); d.mocap_pos[mid] = (0, 0, rr*1e-3)
             elif n in ("rocker", "TPU strip"):
                 rot = R.from_rotvec([0, np.radians(phi), 0]); d.mocap_quat[mid] = rot.as_quat()[[3, 0, 1, 2]]; d.mocap_pos[mid] = piv - rot.apply(piv)
-            elif n == "return spring":
+            elif n == "return spring" or n.startswith("toggle spring"):
                 m.geom_rgba[m.body(nm).geomadr[0], 3] = 0.
             else:
                 d.mocap_quat[mid] = (1, 0, 0, 0); d.mocap_pos[mid] = (0, 0, 0)
@@ -208,7 +211,7 @@ def mechanism_frames(m, d, r, items, cam, opt):
             r2.update_scene(d, cam, opt); tiles.append(Image.fromarray(r2.render().copy()))
         img = Image.new("RGB", (W, H)); img.paste(tiles[0], (0, 0)); img.paste(tiles[1], (W//2, 0)); dr = ImageDraw.Draw(img)
         dr.rectangle((0, H - 64, W, H), fill=(20, 22, 26)); dr.text((14, H - 58), lab, fill=(255, 255, 255), font=font(22))
-        dr.text((14, H - 26), f"plunger retraction r = {rr:4.2f} mm   arms {a:4.1f} deg  |  CAD render, kinematics only (no physics), return spring hidden", fill=(190, 195, 205), font=font(15))
+        dr.text((14, H - 26), f"plunger retraction r = {rr:4.2f} mm   arms {a:4.1f} deg  |  CAD render, kinematics only (no physics), return and toggle springs hidden", fill=(190, 195, 205), font=font(15))
         frs.append(np.asarray(img))
     return frs
 
