@@ -1,0 +1,5007 @@
+{
+ "label": "simulated, uncalibrated contact; ideal plunger, latch and cam",
+ "commit": "3b1cf5090abd78315a6985597d2b2305739d17ed",
+ "uncommitted_changes": true,
+ "seed": 9200,
+ "n": 24,
+ "kind": "kin",
+ "plunger": {
+  "c": -0.5,
+  "B": 3.0,
+  "latch": 2.2,
+  "r_close": 0.4,
+  "r_open": 2.1,
+  "heart": true,
+  "heart_track": {
+   "sp": 13.073923484124382,
+   "s_top": 16.731028828625394,
+   "xLo": -2.4,
+   "xLi": -1.6469,
+   "xP0": 0.1,
+   "xP1": 0.563,
+   "xRi": 1.9828,
+   "xRo": 2.639,
+   "dp": 1.0774,
+   "gL": 1.9056,
+   "gap": 0.8631,
+   "m": 0.4625,
+   "dr": 0.9062,
+   "yb1": 4.1275,
+   "yb0": 2.2705
+  },
+  "drive_until": true,
+  "hold_Nm": 0.0,
+  "station_down": -6,
+  "b_stop": 10,
+  "k_stop": 300,
+  "toggle": [
+   8,
+   6,
+   5,
+   3,
+   0.05,
+   10.0
+  ],
+  "T_Nm": 0.002,
+  "T_open_Nm": 0.002
+ },
+ "flight": {
+  "unload_s": 0.8,
+  "creep": 0.02,
+  "creep_s": 0.3,
+  "unload_thrust": 0.5
+ },
+ "drone": {
+  "att": [
+   0.2,
+   0.004
+  ]
+ },
+ "seconds": 260.8,
+ "summary": {
+  "pickup:station": {
+   "ok": 24,
+   "n": 24,
+   "wilson95": [
+    0.862,
+    1.0
+   ],
+   "outcomes": {
+    "picked up": 24
+   }
+  },
+  "place:stack": {
+   "ok": 24,
+   "n": 24,
+   "wilson95": [
+    0.862,
+    1.0
+   ],
+   "outcomes": {
+    "seated": 24
+   }
+  },
+  "place:overhang1": {
+   "ok": 22,
+   "n": 24,
+   "wilson95": [
+    0.742,
+    0.977
+   ],
+   "outcomes": {
+    "kept (not released)": 2,
+    "seated": 22
+   }
+  },
+  "place:overhang2": {
+   "ok": 21,
+   "n": 24,
+   "wilson95": [
+    0.69,
+    0.957
+   ],
+   "outcomes": {
+    "kept (not released)": 3,
+    "seated": 21
+   }
+  },
+  "place:overhang3": {
+   "ok": 21,
+   "n": 24,
+   "wilson95": [
+    0.69,
+    0.957
+   ],
+   "outcomes": {
+    "caught: drone did not get away": 1,
+    "jammed": 1,
+    "kept (not released)": 1,
+    "seated": 21
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -1.088,
+    1.922,
+    3.943,
+    8.019,
+    0.631,
+    1.845
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.9,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -1.0,
+    -1.1
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8197,
+   "sink_max": {
+    "land": -9.0,
+    "rest": 4.9,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -6.161,
+    -5.851,
+    3.381,
+    21.637,
+    -0.519,
+    -2.518
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.7,
+   "hang_off_mm": 1.7,
+   "hang_deg": 1.5,
+   "arms_deg": [
+    -1.0,
+    -1.1
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8511,
+   "sink_max": {
+    "land": 3.09,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -9.585,
+    -26.113,
+    -4.241,
+    29.359,
+    0.37,
+    2.206
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.9,
+   "hang_off_mm": 0.9,
+   "hang_deg": 0.8,
+   "arms_deg": [
+    -1.0,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8588,
+   "sink_max": {
+    "land": 3.14,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -10.405,
+    10.459,
+    2.277,
+    17.348,
+    -2.654,
+    -1.115
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.7,
+   "hang_off_mm": 1.6,
+   "hang_deg": 1.4,
+   "arms_deg": [
+    -1.0,
+    -1.1
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.158,
+   "sink_max": {
+    "land": 3.04,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -11.36,
+    10.085,
+    4.792,
+    18.883,
+    -1.983,
+    2.331
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.9,
+   "hang_off_mm": 1.2,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -1.0,
+    -0.9
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.7995,
+   "sink_max": {
+    "land": -9.0,
+    "rest": 5.04,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    19.49,
+    11.233,
+    -3.647,
+    30.863,
+    2.995,
+    2.829
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.0,
+   "hang_off_mm": 1.1,
+   "hang_deg": 0.9,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0042,
+   "sink_max": {
+    "land": 2.81,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -1.498,
+    -17.39,
+    -4.887,
+    19.696,
+    -1.447,
+    3.163
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.0,
+   "hang_deg": 0.9,
+   "arms_deg": [
+    -0.9,
+    -0.9
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8079,
+   "sink_max": {
+    "land": -9.0,
+    "rest": 4.84,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -11.981,
+    1.031,
+    0.943,
+    27.065,
+    -0.913,
+    3.894
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.1,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -1.0,
+    -0.9
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.1083,
+   "sink_max": {
+    "land": 2.79,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -22.865,
+    12.716,
+    -1.565,
+    12.601,
+    -1.367,
+    0.474
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.9,
+   "hang_off_mm": 1.4,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -1.0,
+    -1.1
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8338,
+   "sink_max": {
+    "land": 3.15,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    27.123,
+    -7.588,
+    -1.804,
+    35.258,
+    3.239,
+    -1.42
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.4,
+   "hang_deg": 1.3,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.1423,
+   "sink_max": {
+    "land": 2.95,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    9.247,
+    19.656,
+    1.484,
+    38.179,
+    -0.957,
+    -0.014
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.7,
+   "hang_off_mm": 1.2,
+   "hang_deg": 0.9,
+   "arms_deg": [
+    -1.0,
+    -1.2
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8539,
+   "sink_max": {
+    "land": 3.12,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    20.126,
+    -14.85,
+    0.677,
+    14.625,
+    2.958,
+    3.428
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.9,
+   "hang_off_mm": 0.9,
+   "hang_deg": 0.9,
+   "arms_deg": [
+    -1.0,
+    -0.9
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0608,
+   "sink_max": {
+    "land": 3.0,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -19.556,
+    -22.335,
+    -3.829,
+    9.474,
+    1.051,
+    0.283
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.0,
+   "hang_off_mm": 1.0,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -1.0,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8146,
+   "sink_max": {
+    "land": 3.22,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    9.571,
+    -17.147,
+    -3.043,
+    6.361,
+    -3.206,
+    -3.38
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.7,
+   "hang_off_mm": 1.4,
+   "hang_deg": 1.3,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.1467,
+   "sink_max": {
+    "land": 2.72,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -4.651,
+    26.564,
+    1.762,
+    36.557,
+    -2.405,
+    1.943
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.7,
+   "hang_off_mm": 1.1,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.1427,
+   "sink_max": {
+    "land": 2.9,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -8.535,
+    -2.794,
+    -1.085,
+    33.4,
+    0.229,
+    -4.422
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.2,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -1.0,
+    -0.9
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0204,
+   "sink_max": {
+    "land": 3.16,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -18.455,
+    -3.368,
+    -2.247,
+    25.652,
+    1.488,
+    -4.629
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.4,
+   "hang_deg": 1.3,
+   "arms_deg": [
+    -1.0,
+    -0.9
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0443,
+   "sink_max": {
+    "land": 2.94,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    20.555,
+    3.909,
+    2.997,
+    16.423,
+    -2.056,
+    -4.534
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.2,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -0.9,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0491,
+   "sink_max": {
+    "land": 2.79,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    17.009,
+    23.654,
+    -0.136,
+    23.325,
+    -1.926,
+    -1.534
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.6,
+   "hang_deg": 1.4,
+   "arms_deg": [
+    -1.0,
+    -1.1
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.1644,
+   "sink_max": {
+    "land": 3.17,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    1.852,
+    -22.984,
+    0.189,
+    11.467,
+    -3.295,
+    0.052
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.7,
+   "hang_off_mm": 1.6,
+   "hang_deg": 1.3,
+   "arms_deg": [
+    -1.1,
+    -1.2
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.1286,
+   "sink_max": {
+    "land": 2.98,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    12.664,
+    -20.872,
+    -2.778,
+    31.344,
+    3.632,
+    -3.085
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.4,
+   "hang_deg": 1.2,
+   "arms_deg": [
+    -1.2,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.1013,
+   "sink_max": {
+    "land": 2.89,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    25.152,
+    -2.404,
+    4.306,
+    38.73,
+    4.108,
+    -0.929
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.8,
+   "hang_off_mm": 1.5,
+   "hang_deg": 1.4,
+   "arms_deg": [
+    -1.1,
+    -1.1
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8044,
+   "sink_max": {
+    "land": -9.0,
+    "rest": 4.79,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    1.397,
+    12.477,
+    2.815,
+    7.219,
+    2.402,
+    -2.894
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.9,
+   "hang_off_mm": 1.6,
+   "hang_deg": 1.4,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.9695,
+   "sink_max": {
+    "land": 2.87,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    13.336,
+    10.604,
+    -0.467,
+    24.966,
+    3.796,
+    0.933
+   ],
+   "landed_sink_mm": 4.18,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 174.6,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.2,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 0.0,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.1604,
+   "sink_max": {
+    "land": 2.83,
+    "rest": 4.18,
+    "climb": 4.18
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -19.615,
+    20.765,
+    -3.101,
+    15.651,
+    -0.337,
+    -4.459
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    0.3,
+    1.4,
+    1.4
+   ],
+   "arms_deg": [
+    -0.1,
+    0.1
+   ],
+   "away_mm": 162.0,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.26,
+   "ok": true,
+   "cam_work_mJ": 0.6129,
+   "sink_max": {
+    "hold": -0.25,
+    "descend": -0.37,
+    "settle": 0.43,
+    "unload": 3.41,
+    "climb": 3.41
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -18.298,
+    0.012,
+    2.139,
+    17.974,
+    -3.71,
+    -1.569
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.2,
+    1.1,
+    1.0
+   ],
+   "arms_deg": [
+    31.1,
+    -0.2
+   ],
+   "away_mm": 172.1,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": true,
+   "cam_work_mJ": 0.2801,
+   "sink_max": {
+    "hold": 0.05,
+    "descend": 0.26,
+    "settle": 0.11,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    25.153,
+    -23.52,
+    3.655,
+    38.864,
+    -3.425,
+    3.543
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "arms_deg": [
+    1.0,
+    -0.2
+   ],
+   "away_mm": 164.9,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": true,
+   "cam_work_mJ": 1.1001,
+   "sink_max": {
+    "hold": 0.81,
+    "descend": 0.35,
+    "settle": -0.2,
+    "unload": 3.82,
+    "climb": 3.82
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    11.897,
+    -8.494,
+    -3.965,
+    33.904,
+    -4.131,
+    0.107
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.1,
+    0.5,
+    0.4
+   ],
+   "arms_deg": [
+    2.9,
+    -0.2
+   ],
+   "away_mm": 161.2,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.91,
+   "ok": true,
+   "cam_work_mJ": 0.7742,
+   "sink_max": {
+    "hold": 0.27,
+    "descend": -0.1,
+    "settle": -0.3,
+    "unload": 3.56,
+    "climb": 3.57
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -9.418,
+    26.421,
+    -3.683,
+    14.581,
+    0.505,
+    0.533
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -0.1,
+    0.8,
+    0.5
+   ],
+   "arms_deg": [
+    31.0,
+    -0.2
+   ],
+   "away_mm": 172.2,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.02,
+   "ok": true,
+   "cam_work_mJ": 0.2795,
+   "sink_max": {
+    "hold": 0.07,
+    "descend": 0.24,
+    "settle": 0.07,
+    "unload": 3.78,
+    "climb": 3.78
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    15.658,
+    -0.925,
+    1.131,
+    18.14,
+    0.411,
+    -2.563
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    0.3,
+    1.2,
+    0.9
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.8,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.16,
+   "ok": true,
+   "cam_work_mJ": 0.9894,
+   "sink_max": {
+    "hold": -0.21,
+    "descend": -0.03,
+    "settle": 0.27,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -24.838,
+    4.848,
+    -2.167,
+    37.798,
+    -0.979,
+    -1.178
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.1,
+    0.9,
+    0.6
+   ],
+   "arms_deg": [
+    0.1,
+    -0.2
+   ],
+   "away_mm": 172.5,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.05,
+   "ok": true,
+   "cam_work_mJ": 0.912,
+   "sink_max": {
+    "hold": -0.11,
+    "descend": -0.25,
+    "settle": -0.09,
+    "unload": 3.12,
+    "climb": 3.11
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -15.255,
+    -25.873,
+    1.356,
+    30.32,
+    -0.803,
+    -2.947
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    -0.3,
+    1.5,
+    1.0
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 172.3,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.32,
+   "ok": true,
+   "cam_work_mJ": 0.6602,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.07,
+    "settle": 0.47,
+    "unload": 3.72,
+    "climb": 3.72
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -10.784,
+    -11.339,
+    -0.384,
+    5.925,
+    -1.454,
+    4.356
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "arms_deg": [
+    2.2,
+    -0.3
+   ],
+   "away_mm": 172.9,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.82,
+   "ok": true,
+   "cam_work_mJ": 1.0821,
+   "sink_max": {
+    "hold": 0.86,
+    "descend": -0.06,
+    "settle": -0.28,
+    "unload": 3.64,
+    "climb": 3.64
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    18.595,
+    12.527,
+    4.506,
+    35.276,
+    1.346,
+    -0.323
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.1,
+    1.1,
+    1.1
+   ],
+   "arms_deg": [
+    31.1,
+    -0.2
+   ],
+   "away_mm": 172.1,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.03,
+   "ok": true,
+   "cam_work_mJ": 0.2941,
+   "sink_max": {
+    "hold": -0.01,
+    "descend": -0.26,
+    "settle": 0.07,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -23.082,
+    -4.816,
+    4.775,
+    6.604,
+    1.833,
+    1.102
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.0,
+    0.6,
+    0.4
+   ],
+   "arms_deg": [
+    31.1,
+    -0.1
+   ],
+   "away_mm": 166.8,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.16,
+   "ok": true,
+   "cam_work_mJ": 0.3017,
+   "sink_max": {
+    "hold": 0.21,
+    "descend": -0.21,
+    "settle": -0.3,
+    "unload": 3.72,
+    "climb": 3.72
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -6.417,
+    17.857,
+    -0.897,
+    32.342,
+    -3.853,
+    2.78
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.5,
+    0.8,
+    1.3
+   ],
+   "arms_deg": [
+    31.1,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.21,
+   "ok": true,
+   "cam_work_mJ": 0.2826,
+   "sink_max": {
+    "hold": 0.69,
+    "descend": -0.0,
+    "settle": 0.39,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    28.292,
+    -21.521,
+    2.708,
+    9.351,
+    2.298,
+    -2.554
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.1,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.32,
+   "ok": true,
+   "cam_work_mJ": 0.6851,
+   "sink_max": {
+    "hold": -0.14,
+    "descend": 0.66,
+    "settle": 0.4,
+    "unload": 3.76,
+    "climb": 3.76
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    20.323,
+    21.805,
+    1.752,
+    36.639,
+    -3.656,
+    1.395
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    -0.4,
+    0.7,
+    1.1
+   ],
+   "arms_deg": [
+    8.1,
+    31.1
+   ],
+   "away_mm": 172.3,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.24,
+   "ok": true,
+   "cam_work_mJ": 0.1187,
+   "sink_max": {
+    "hold": 0.41,
+    "descend": 0.18,
+    "settle": -0.13,
+    "unload": 3.81,
+    "climb": 3.81
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -28.429,
+    -4.136,
+    -0.746,
+    20.131,
+    -0.417,
+    3.253
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 159.6,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 2,
+   "seconds": 5.9,
+   "ok": true,
+   "cam_work_mJ": 0.9305,
+   "sink_max": {
+    "hold": 0.57,
+    "descend": 0.23,
+    "settle": 0.24,
+    "lift": -0.24,
+    "unload": 3.76,
+    "climb": 3.76
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    24.142,
+    -19.905,
+    -2.508,
+    23.956,
+    2.339,
+    -1.575
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.4,
+    0.9,
+    1.0
+   ],
+   "arms_deg": [
+    0.3,
+    0.7
+   ],
+   "away_mm": 163.3,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.85,
+   "ok": true,
+   "cam_work_mJ": 1.1262,
+   "sink_max": {
+    "hold": -0.07,
+    "descend": -0.17,
+    "settle": 0.04,
+    "unload": 3.52,
+    "climb": 3.52
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    9.09,
+    16.149,
+    0.015,
+    24.798,
+    4.587,
+    1.446
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.1,
+    0.3,
+    0.5,
+    0.8
+   ],
+   "arms_deg": [
+    0.8,
+    -0.1
+   ],
+   "away_mm": 172.4,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.91,
+   "ok": true,
+   "cam_work_mJ": 0.6377,
+   "sink_max": {
+    "hold": 0.53,
+    "descend": -0.04,
+    "settle": -0.38,
+    "unload": 3.4,
+    "climb": 3.4
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    2.093,
+    2.52,
+    -1.701,
+    12.108,
+    -2.288,
+    -2.155
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    0.6,
+    1.2,
+    1.6
+   ],
+   "arms_deg": [
+    0.3,
+    31.1
+   ],
+   "away_mm": 172.2,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.08,
+   "ok": true,
+   "cam_work_mJ": 0.277,
+   "sink_max": {
+    "hold": -0.12,
+    "descend": -0.39,
+    "settle": 0.25,
+    "unload": 3.74,
+    "climb": 3.74
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    5.111,
+    24.25,
+    3.971,
+    13.348,
+    0.036,
+    3.776
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.2,
+    0.9,
+    0.8
+   ],
+   "arms_deg": [
+    5.3,
+    -0.1
+   ],
+   "away_mm": 172.9,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.33,
+   "ok": true,
+   "cam_work_mJ": 0.5423,
+   "sink_max": {
+    "hold": 0.68,
+    "descend": -0.0,
+    "settle": -0.05,
+    "unload": 3.52,
+    "climb": 3.52
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -13.113,
+    -15.163,
+    -4.472,
+    21.629,
+    1.423,
+    -4.074
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    0.7,
+    1.8,
+    2.1
+   ],
+   "arms_deg": [
+    0.1,
+    -0.2
+   ],
+   "away_mm": 159.1,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 6,
+   "seconds": 14.95,
+   "ok": true,
+   "cam_work_mJ": 0.785,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.12,
+    "settle": 1.13,
+    "lift": 0.94,
+    "unload": 3.34,
+    "climb": 3.34
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -1.789,
+    -12.33,
+    2.97,
+    26.422,
+    3.596,
+    0.186
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    0.4,
+    0.7,
+    1.1
+   ],
+   "arms_deg": [
+    0.4,
+    0.2
+   ],
+   "away_mm": 172.2,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.0,
+   "ok": true,
+   "cam_work_mJ": 0.7572,
+   "sink_max": {
+    "hold": 0.22,
+    "descend": -0.08,
+    "settle": -0.12,
+    "unload": 3.46,
+    "climb": 3.46
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    2.875,
+    -16.499,
+    0.763,
+    27.522,
+    -1.81,
+    -0.289
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.1
+   ],
+   "away_mm": 172.2,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.88,
+   "ok": true,
+   "cam_work_mJ": 0.8468,
+   "sink_max": {
+    "hold": 0.02,
+    "descend": -0.18,
+    "settle": -0.29,
+    "unload": 3.58,
+    "climb": 3.58
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    13.873,
+    9.775,
+    -1.488,
+    10.012,
+    2.183,
+    -0.944
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.6,
+    1.0,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    31.1
+   ],
+   "away_mm": 171.9,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.84,
+   "ok": true,
+   "cam_work_mJ": 0.2916,
+   "sink_max": {
+    "hold": -0.03,
+    "descend": -0.35,
+    "settle": 0.03,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -3.795,
+    8.212,
+    -4.829,
+    29.387,
+    1.175,
+    4.288
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    1.8,
+    -0.0
+   ],
+   "away_mm": 164.9,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.87,
+   "ok": true,
+   "cam_work_mJ": 1.1653,
+   "sink_max": {
+    "hold": 0.83,
+    "descend": -0.09,
+    "settle": -0.29,
+    "unload": 3.3,
+    "climb": 3.3
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -19.615,
+    20.765,
+    -3.101,
+    15.651,
+    -0.337,
+    -4.459
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.8,
+    1.3,
+    1.6
+   ],
+   "arms_deg": [
+    -0.0,
+    -0.2
+   ],
+   "away_mm": 163.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.02,
+   "tries": 1,
+   "seconds": 3.96,
+   "ok": true,
+   "cam_work_mJ": 0.6398,
+   "sink_max": {
+    "hold": -0.25,
+    "descend": -0.33,
+    "settle": 0.76,
+    "unload": 3.75,
+    "climb": 3.75
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -18.298,
+    0.012,
+    2.139,
+    17.974,
+    -3.71,
+    -1.569
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -0.6,
+    0.7,
+    0.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.94,
+   "ok": true,
+   "cam_work_mJ": 0.5912,
+   "sink_max": {
+    "hold": 0.05,
+    "descend": 0.3,
+    "settle": -0.25,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    25.153,
+    -23.52,
+    3.655,
+    38.864,
+    -3.425,
+    3.543
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 857.1,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    1.16,
+    -0.24,
+    2.84
+   ],
+   "angle_deg": 4.08,
+   "tries": 6,
+   "seconds": 11.58,
+   "ok": false,
+   "cam_work_mJ": 0.0,
+   "sink_max": {
+    "hold": 0.81,
+    "descend": 1.21,
+    "settle": 2.03,
+    "lift": 0.98
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    11.897,
+    -8.494,
+    -3.965,
+    33.904,
+    -4.131,
+    0.107
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    -1.0,
+    0.6,
+    1.5
+   ],
+   "arms_deg": [
+    0.8,
+    -0.2
+   ],
+   "away_mm": 167.8,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.06,
+   "tries": 1,
+   "seconds": 3.8,
+   "ok": true,
+   "cam_work_mJ": 0.6538,
+   "sink_max": {
+    "hold": 0.27,
+    "descend": -0.1,
+    "settle": -0.15,
+    "unload": 3.65,
+    "climb": 3.64
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -9.418,
+    26.421,
+    -3.683,
+    14.581,
+    0.505,
+    0.533
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.2,
+    1.2,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 164.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.04,
+   "tries": 1,
+   "seconds": 3.99,
+   "ok": true,
+   "cam_work_mJ": 1.141,
+   "sink_max": {
+    "hold": 0.07,
+    "descend": 0.25,
+    "settle": 0.37,
+    "unload": 3.79,
+    "climb": 3.79
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    15.658,
+    -0.925,
+    1.131,
+    18.14,
+    0.411,
+    -2.563
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.1,
+    1.1,
+    1.4
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.86,
+   "ok": true,
+   "cam_work_mJ": 0.6192,
+   "sink_max": {
+    "hold": -0.21,
+    "descend": -0.03,
+    "settle": 0.07,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -24.838,
+    4.848,
+    -2.167,
+    37.798,
+    -0.979,
+    -1.178
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.4,
+    1.2,
+    1.1
+   ],
+   "arms_deg": [
+    -0.0,
+    0.2
+   ],
+   "away_mm": 172.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.74,
+   "ok": true,
+   "cam_work_mJ": 0.78,
+   "sink_max": {
+    "hold": -0.11,
+    "descend": -0.19,
+    "settle": 0.69,
+    "unload": 3.31,
+    "climb": 3.31
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -15.255,
+    -25.873,
+    1.356,
+    30.32,
+    -0.803,
+    -2.947
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.5,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.25,
+   "ok": true,
+   "cam_work_mJ": 0.5784,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.34,
+    "settle": 0.54,
+    "unload": 3.75,
+    "climb": 3.75
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -10.784,
+    -11.339,
+    -0.384,
+    5.925,
+    -1.454,
+    4.356
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -1.0,
+    0.7,
+    1.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.94,
+   "ok": true,
+   "cam_work_mJ": 1.0153,
+   "sink_max": {
+    "hold": 0.86,
+    "descend": 0.23,
+    "settle": 0.04,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    18.595,
+    12.527,
+    4.506,
+    35.276,
+    1.346,
+    -0.323
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    0.4,
+    1.1,
+    0.9
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 165.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.04,
+   "ok": true,
+   "cam_work_mJ": 0.826,
+   "sink_max": {
+    "hold": -0.01,
+    "descend": -0.06,
+    "settle": 0.3,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -23.082,
+    -4.816,
+    4.775,
+    6.604,
+    1.833,
+    1.102
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    1.1,
+    0.7,
+    1.9
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.0
+   ],
+   "away_mm": 161.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": true,
+   "cam_work_mJ": 0.8658,
+   "sink_max": {
+    "hold": 0.21,
+    "descend": 0.38,
+    "settle": -0.03,
+    "unload": 3.84,
+    "climb": 3.84
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -6.417,
+    17.857,
+    -0.897,
+    32.342,
+    -3.853,
+    2.78
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    -0.4,
+    0.5,
+    0.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.03,
+   "ok": true,
+   "cam_work_mJ": 1.0982,
+   "sink_max": {
+    "hold": 0.69,
+    "descend": 0.17,
+    "settle": -0.32,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    28.292,
+    -21.521,
+    2.708,
+    9.351,
+    2.298,
+    -2.554
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    0.9,
+    0.5,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.16,
+   "ok": true,
+   "cam_work_mJ": 0.7695,
+   "sink_max": {
+    "hold": -0.14,
+    "descend": 0.63,
+    "settle": 0.32,
+    "unload": 3.81,
+    "climb": 3.81
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    20.323,
+    21.805,
+    1.752,
+    36.639,
+    -3.656,
+    1.395
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.9,
+    0.8,
+    1.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.08,
+   "ok": true,
+   "cam_work_mJ": 0.7774,
+   "sink_max": {
+    "hold": 0.41,
+    "descend": 0.14,
+    "settle": -0.05,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -28.429,
+    -4.136,
+    -0.746,
+    20.131,
+    -0.417,
+    3.253
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 1104.4,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    -9.93,
+    -4.71,
+    6.39
+   ],
+   "angle_deg": 48.31,
+   "tries": 6,
+   "seconds": 10.24,
+   "ok": false,
+   "cam_work_mJ": 1.1325,
+   "sink_max": {
+    "hold": 0.57,
+    "descend": 0.33,
+    "settle": 2.39,
+    "lift": 2.42
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    24.142,
+    -19.905,
+    -2.508,
+    23.956,
+    2.339,
+    -1.575
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.4,
+    0.6,
+    0.8
+   ],
+   "arms_deg": [
+    -0.1,
+    1.7
+   ],
+   "away_mm": 162.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.05,
+   "tries": 1,
+   "seconds": 3.83,
+   "ok": true,
+   "cam_work_mJ": 1.119,
+   "sink_max": {
+    "hold": -0.07,
+    "descend": -0.21,
+    "settle": -0.1,
+    "unload": 3.37,
+    "climb": 3.37
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    9.09,
+    16.149,
+    0.015,
+    24.798,
+    4.587,
+    1.446
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    1.1,
+    0.5,
+    1.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.86,
+   "ok": true,
+   "cam_work_mJ": 1.0991,
+   "sink_max": {
+    "hold": 0.53,
+    "descend": -0.03,
+    "settle": -0.42,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    2.093,
+    2.52,
+    -1.701,
+    12.108,
+    -2.288,
+    -2.155
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.9,
+    0.9,
+    1.6
+   ],
+   "arms_deg": [
+    -0.4,
+    -0.1
+   ],
+   "away_mm": 167.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.97,
+   "ok": true,
+   "cam_work_mJ": 0.7334,
+   "sink_max": {
+    "hold": -0.12,
+    "descend": -0.39,
+    "settle": 0.32,
+    "unload": 3.56,
+    "climb": 3.53
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    5.111,
+    24.25,
+    3.971,
+    13.348,
+    0.036,
+    3.776
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.6,
+    0.9,
+    1.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 159.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 5,
+   "seconds": 13.19,
+   "ok": true,
+   "cam_work_mJ": 0.934,
+   "sink_max": {
+    "hold": 0.68,
+    "descend": 0.17,
+    "settle": 0.57,
+    "lift": 0.6,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -13.113,
+    -15.163,
+    -4.472,
+    21.629,
+    1.423,
+    -4.074
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    1.0,
+    0.8,
+    1.9,
+    1.0
+   ],
+   "arms_deg": [
+    0.2,
+    0.0
+   ],
+   "away_mm": 164.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.83,
+   "ok": true,
+   "cam_work_mJ": 1.0338,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": -0.26,
+    "settle": 0.91,
+    "unload": 3.33,
+    "climb": 3.33
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -1.789,
+    -12.33,
+    2.97,
+    26.422,
+    3.596,
+    0.186
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.2,
+    0.8,
+    0.6
+   ],
+   "arms_deg": [
+    -0.2,
+    0.0
+   ],
+   "away_mm": 164.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.06,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": true,
+   "cam_work_mJ": 1.1112,
+   "sink_max": {
+    "hold": 0.22,
+    "descend": 0.0,
+    "settle": -0.08,
+    "unload": 3.76,
+    "climb": 3.76
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    2.875,
+    -16.499,
+    0.763,
+    27.522,
+    -1.81,
+    -0.289
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.85,
+   "ok": true,
+   "cam_work_mJ": 0.977,
+   "sink_max": {
+    "hold": 0.02,
+    "descend": -0.21,
+    "settle": -0.31,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    13.873,
+    9.775,
+    -1.488,
+    10.012,
+    2.183,
+    -0.944
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.6,
+    0.6,
+    0.9
+   ],
+   "arms_deg": [
+    0.0,
+    -0.3
+   ],
+   "away_mm": 172.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.03,
+    0.0,
+    0.0
+   ],
+   "angle_deg": 0.08,
+   "tries": 1,
+   "seconds": 3.78,
+   "ok": true,
+   "cam_work_mJ": 1.0553,
+   "sink_max": {
+    "hold": -0.03,
+    "descend": -0.19,
+    "settle": -0.16,
+    "unload": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -3.795,
+    8.212,
+    -4.829,
+    29.387,
+    1.175,
+    4.288
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.7,
+    0.7,
+    1.3
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 146.5,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.79,
+   "ok": true,
+   "cam_work_mJ": 0.6367,
+   "sink_max": {
+    "hold": 0.83,
+    "descend": -0.09,
+    "settle": -0.05,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -19.615,
+    20.765,
+    -3.101,
+    15.651,
+    -0.337,
+    -4.459
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    -0.8,
+    1.3,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 153.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.95,
+   "ok": true,
+   "cam_work_mJ": 0.692,
+   "sink_max": {
+    "hold": -0.25,
+    "descend": -0.28,
+    "settle": 0.8,
+    "unload": 3.6,
+    "climb": 3.58
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -18.298,
+    0.012,
+    2.139,
+    17.974,
+    -3.71,
+    -1.569
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -0.4,
+    0.7,
+    0.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.93,
+   "ok": true,
+   "cam_work_mJ": 0.5952,
+   "sink_max": {
+    "hold": 0.05,
+    "descend": 0.3,
+    "settle": -0.25,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    25.153,
+    -23.52,
+    3.655,
+    38.864,
+    -3.425,
+    3.543
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 859.2,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 6,
+   "seconds": 11.59,
+   "ok": false,
+   "cam_work_mJ": 0.0,
+   "sink_max": {
+    "hold": 0.81,
+    "descend": 1.22,
+    "settle": 1.17,
+    "lift": 0.61
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    11.897,
+    -8.494,
+    -3.965,
+    33.904,
+    -4.131,
+    0.107
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.9,
+    0.5,
+    1.3
+   ],
+   "arms_deg": [
+    0.9,
+    -0.2
+   ],
+   "away_mm": 161.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.03,
+   "tries": 1,
+   "seconds": 3.81,
+   "ok": true,
+   "cam_work_mJ": 0.7134,
+   "sink_max": {
+    "hold": 0.27,
+    "descend": -0.1,
+    "settle": -0.24,
+    "unload": 3.64,
+    "climb": 3.63
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -9.418,
+    26.421,
+    -3.683,
+    14.581,
+    0.505,
+    0.533
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.3,
+    1.0,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 166.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.01,
+   "ok": true,
+   "cam_work_mJ": 1.1331,
+   "sink_max": {
+    "hold": 0.07,
+    "descend": 0.25,
+    "settle": 0.28,
+    "unload": 3.79,
+    "climb": 3.79
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    15.658,
+    -0.925,
+    1.131,
+    18.14,
+    0.411,
+    -2.563
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.0,
+    1.1,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.8,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.86,
+   "ok": true,
+   "cam_work_mJ": 0.6575,
+   "sink_max": {
+    "hold": -0.21,
+    "descend": -0.01,
+    "settle": 0.09,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -24.838,
+    4.848,
+    -2.167,
+    37.798,
+    -0.979,
+    -1.178
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.1,
+    0.1,
+    0.2,
+    0.2
+   ],
+   "arms_deg": [
+    0.0,
+    -0.1
+   ],
+   "away_mm": 171.9,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.0,
+   "ok": true,
+   "cam_work_mJ": 0.6856,
+   "sink_max": {
+    "hold": -0.11,
+    "descend": 0.28,
+    "settle": -0.17,
+    "unload": 3.33,
+    "climb": 3.33
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -15.255,
+    -25.873,
+    1.356,
+    30.32,
+    -0.803,
+    -2.947
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 172.2,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.25,
+   "ok": true,
+   "cam_work_mJ": 0.5997,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.37,
+    "settle": 0.59,
+    "unload": 3.73,
+    "climb": 3.73
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -10.784,
+    -11.339,
+    -0.384,
+    5.925,
+    -1.454,
+    4.356
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.9,
+    0.7,
+    1.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.94,
+   "ok": true,
+   "cam_work_mJ": 0.6403,
+   "sink_max": {
+    "hold": 0.86,
+    "descend": 0.31,
+    "settle": 0.08,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    18.595,
+    12.527,
+    4.506,
+    35.276,
+    1.346,
+    -0.323
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    0.2,
+    1.2,
+    0.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 165.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.03,
+   "ok": true,
+   "cam_work_mJ": 1.1604,
+   "sink_max": {
+    "hold": -0.01,
+    "descend": -0.04,
+    "settle": 0.39,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -23.082,
+    -4.816,
+    4.775,
+    6.604,
+    1.833,
+    1.102
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    1.1,
+    0.8,
+    1.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.0
+   ],
+   "away_mm": 161.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.05,
+   "ok": true,
+   "cam_work_mJ": 0.8832,
+   "sink_max": {
+    "hold": 0.21,
+    "descend": 0.51,
+    "settle": -0.06,
+    "unload": 3.83,
+    "climb": 3.83
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -6.417,
+    17.857,
+    -0.897,
+    32.342,
+    -3.853,
+    2.78
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    -0.2,
+    0.5,
+    0.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.04,
+   "tries": 1,
+   "seconds": 4.03,
+   "ok": true,
+   "cam_work_mJ": 0.9724,
+   "sink_max": {
+    "hold": 0.69,
+    "descend": 0.16,
+    "settle": -0.32,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    28.292,
+    -21.521,
+    2.708,
+    9.351,
+    2.298,
+    -2.554
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    1.0,
+    0.5,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.16,
+   "ok": true,
+   "cam_work_mJ": 0.7309,
+   "sink_max": {
+    "hold": -0.14,
+    "descend": 0.57,
+    "settle": 0.31,
+    "unload": 3.81,
+    "climb": 3.81
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    20.323,
+    21.805,
+    1.752,
+    36.639,
+    -3.656,
+    1.395
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -1.3,
+    0.9,
+    2.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.2,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.06,
+   "ok": true,
+   "cam_work_mJ": 0.6337,
+   "sink_max": {
+    "hold": 0.41,
+    "descend": 0.12,
+    "settle": -0.06,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -28.429,
+    -4.136,
+    -0.746,
+    20.131,
+    -0.417,
+    3.253
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 1103.1,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    -15.61,
+    -2.24,
+    7.62
+   ],
+   "angle_deg": 55.31,
+   "tries": 6,
+   "seconds": 10.24,
+   "ok": false,
+   "cam_work_mJ": 1.139,
+   "sink_max": {
+    "hold": 0.57,
+    "descend": 0.32,
+    "settle": 2.34,
+    "lift": 2.38
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    24.142,
+    -19.905,
+    -2.508,
+    23.956,
+    2.339,
+    -1.575
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.4,
+    0.5,
+    0.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.3
+   ],
+   "away_mm": 162.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.06,
+   "tries": 1,
+   "seconds": 3.84,
+   "ok": true,
+   "cam_work_mJ": 1.1204,
+   "sink_max": {
+    "hold": -0.07,
+    "descend": -0.21,
+    "settle": -0.09,
+    "unload": 3.4,
+    "climb": 3.4
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    9.09,
+    16.149,
+    0.015,
+    24.798,
+    4.587,
+    1.446
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    1.0,
+    0.6,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.89,
+   "ok": true,
+   "cam_work_mJ": 1.0473,
+   "sink_max": {
+    "hold": 0.53,
+    "descend": -0.03,
+    "settle": -0.43,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    2.093,
+    2.52,
+    -1.701,
+    12.108,
+    -2.288,
+    -2.155
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.1,
+    0.9,
+    0.7
+   ],
+   "arms_deg": [
+    -0.3,
+    -0.0
+   ],
+   "away_mm": 165.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.97,
+   "ok": true,
+   "cam_work_mJ": 0.6481,
+   "sink_max": {
+    "hold": -0.12,
+    "descend": -0.36,
+    "settle": 0.4,
+    "unload": 3.56,
+    "climb": 3.49
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    5.111,
+    24.25,
+    3.971,
+    13.348,
+    0.036,
+    3.776
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 2.4,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    1.36,
+    1.32,
+    2.73
+   ],
+   "angle_deg": 4.11,
+   "tries": 6,
+   "seconds": 13.68,
+   "ok": false,
+   "cam_work_mJ": 0.0,
+   "sink_max": {
+    "hold": 0.68,
+    "descend": 0.31,
+    "settle": 0.5,
+    "lift": 0.53
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -13.113,
+    -15.163,
+    -4.472,
+    21.629,
+    1.423,
+    -4.074
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    1.0,
+    0.8,
+    2.0,
+    1.0
+   ],
+   "arms_deg": [
+    -0.0,
+    1.0
+   ],
+   "away_mm": 163.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.05,
+    -0.01,
+    0.01
+   ],
+   "angle_deg": 0.13,
+   "tries": 1,
+   "seconds": 3.85,
+   "ok": true,
+   "cam_work_mJ": 0.8322,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": -0.24,
+    "settle": 0.97,
+    "unload": 3.38,
+    "climb": 3.38
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -1.789,
+    -12.33,
+    2.97,
+    26.422,
+    3.596,
+    0.186
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.2,
+    0.8,
+    0.7
+   ],
+   "arms_deg": [
+    -0.2,
+    0.0
+   ],
+   "away_mm": 165.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": true,
+   "cam_work_mJ": 1.1067,
+   "sink_max": {
+    "hold": 0.22,
+    "descend": -0.01,
+    "settle": -0.06,
+    "unload": 3.76,
+    "climb": 3.76
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    2.875,
+    -16.499,
+    0.763,
+    27.522,
+    -1.81,
+    -0.289
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.86,
+   "ok": true,
+   "cam_work_mJ": 0.844,
+   "sink_max": {
+    "hold": 0.02,
+    "descend": -0.19,
+    "settle": -0.31,
+    "unload": 3.79,
+    "climb": 3.79
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    13.873,
+    9.775,
+    -1.488,
+    10.012,
+    2.183,
+    -0.944
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.7,
+    0.6,
+    1.1
+   ],
+   "arms_deg": [
+    0.0,
+    -0.2
+   ],
+   "away_mm": 172.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.78,
+   "ok": true,
+   "cam_work_mJ": 1.1112,
+   "sink_max": {
+    "hold": -0.03,
+    "descend": -0.18,
+    "settle": -0.14,
+    "unload": 3.45,
+    "climb": 3.45
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -3.795,
+    8.212,
+    -4.829,
+    29.387,
+    1.175,
+    4.288
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.9,
+    0.7,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 165.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.03,
+   "tries": 1,
+   "seconds": 3.8,
+   "ok": true,
+   "cam_work_mJ": 0.7728,
+   "sink_max": {
+    "hold": 0.83,
+    "descend": -0.09,
+    "settle": -0.05,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -19.615,
+    20.765,
+    -3.101,
+    15.651,
+    -0.337,
+    -4.459
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    -0.7,
+    1.5,
+    1.0
+   ],
+   "arms_deg": [
+    -0.3,
+    -0.1
+   ],
+   "away_mm": 161.8,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.02,
+   "tries": 1,
+   "seconds": 3.96,
+   "ok": true,
+   "cam_work_mJ": 0.8266,
+   "sink_max": {
+    "hold": -0.25,
+    "descend": -0.13,
+    "settle": 0.81,
+    "unload": 3.57,
+    "climb": 3.54
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -18.298,
+    0.012,
+    2.139,
+    17.974,
+    -3.71,
+    -1.569
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.5,
+    1.0,
+    0.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.5,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.93,
+   "ok": true,
+   "cam_work_mJ": 0.5347,
+   "sink_max": {
+    "hold": 0.05,
+    "descend": 0.29,
+    "settle": -0.24,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    25.153,
+    -23.52,
+    3.655,
+    38.864,
+    -3.425,
+    3.543
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    -0.4,
+    3.5,
+    2.9,
+    9.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 167.4,
+   "outcome": "jammed",
+   "err_mm": [
+    1.27,
+    1.05,
+    2.83
+   ],
+   "angle_deg": 2.98,
+   "tries": 2,
+   "seconds": 6.61,
+   "ok": false,
+   "cam_work_mJ": 0.9935,
+   "sink_max": {
+    "hold": 0.81,
+    "descend": 1.09,
+    "settle": 1.53,
+    "lift": 0.62,
+    "unload": 3.81,
+    "climb": 3.81
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    11.897,
+    -8.494,
+    -3.965,
+    33.904,
+    -4.131,
+    0.107
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -0.9,
+    0.7,
+    1.5
+   ],
+   "arms_deg": [
+    0.6,
+    -0.2
+   ],
+   "away_mm": 161.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.05,
+   "tries": 1,
+   "seconds": 3.8,
+   "ok": true,
+   "cam_work_mJ": 0.729,
+   "sink_max": {
+    "hold": 0.27,
+    "descend": -0.1,
+    "settle": -0.19,
+    "unload": 3.59,
+    "climb": 3.57
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -9.418,
+    26.421,
+    -3.683,
+    14.581,
+    0.505,
+    0.533
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    0.5,
+    1.4,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 165.8,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.98,
+   "ok": true,
+   "cam_work_mJ": 1.1414,
+   "sink_max": {
+    "hold": 0.07,
+    "descend": 0.25,
+    "settle": 0.22,
+    "unload": 3.79,
+    "climb": 3.79
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    15.658,
+    -0.925,
+    1.131,
+    18.14,
+    0.411,
+    -2.563
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.4,
+    1.3,
+    1.4
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.5,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.87,
+   "ok": true,
+   "cam_work_mJ": 0.762,
+   "sink_max": {
+    "hold": -0.21,
+    "descend": -0.07,
+    "settle": 0.05,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -24.838,
+    4.848,
+    -2.167,
+    37.798,
+    -0.979,
+    -1.178
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.1,
+    1.3,
+    1.3
+   ],
+   "arms_deg": [
+    -0.2,
+    31.1
+   ],
+   "away_mm": 171.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.7,
+   "ok": true,
+   "cam_work_mJ": 0.2766,
+   "sink_max": {
+    "hold": -0.11,
+    "descend": -0.21,
+    "settle": 0.5,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -15.255,
+    -25.873,
+    1.356,
+    30.32,
+    -0.803,
+    -2.947
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    -0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    0.0,
+    -0.2
+   ],
+   "away_mm": 171.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.26,
+   "ok": true,
+   "cam_work_mJ": 0.5611,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.5,
+    "settle": 0.68,
+    "unload": 3.61,
+    "climb": 3.61
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -10.784,
+    -11.339,
+    -0.384,
+    5.925,
+    -1.454,
+    4.356
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -1.0,
+    1.1,
+    2.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.93,
+   "ok": true,
+   "cam_work_mJ": 1.1016,
+   "sink_max": {
+    "hold": 0.86,
+    "descend": 0.2,
+    "settle": 0.03,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    18.595,
+    12.527,
+    4.506,
+    35.276,
+    1.346,
+    -0.323
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    0.3,
+    1.5,
+    1.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 164.5,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.02,
+   "tries": 1,
+   "seconds": 4.02,
+   "ok": true,
+   "cam_work_mJ": 1.0437,
+   "sink_max": {
+    "hold": -0.01,
+    "descend": -0.08,
+    "settle": 0.35,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -23.082,
+    -4.816,
+    4.775,
+    6.604,
+    1.833,
+    1.102
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    1.5,
+    1.2,
+    2.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 13.3,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    3.33,
+    -1.57,
+    15.06
+   ],
+   "angle_deg": 5.59,
+   "tries": 1,
+   "seconds": 4.04,
+   "ok": false,
+   "cam_work_mJ": 0.6112,
+   "sink_max": {
+    "hold": 0.21,
+    "descend": 0.05,
+    "settle": -0.04,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -6.417,
+    17.857,
+    -0.897,
+    32.342,
+    -3.853,
+    2.78
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.3,
+    0.8,
+    1.3
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.02,
+   "tries": 1,
+   "seconds": 4.0,
+   "ok": true,
+   "cam_work_mJ": 1.1124,
+   "sink_max": {
+    "hold": 0.69,
+    "descend": 0.16,
+    "settle": -0.33,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    28.292,
+    -21.521,
+    2.708,
+    9.351,
+    2.298,
+    -2.554
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    1.1,
+    0.5,
+    1.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.14,
+   "ok": true,
+   "cam_work_mJ": 0.7525,
+   "sink_max": {
+    "hold": -0.14,
+    "descend": 0.5,
+    "settle": 0.37,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    20.323,
+    21.805,
+    1.752,
+    36.639,
+    -3.656,
+    1.395
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -1.5,
+    1.2,
+    2.4
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.05,
+   "ok": true,
+   "cam_work_mJ": 0.5979,
+   "sink_max": {
+    "hold": 0.41,
+    "descend": 0.12,
+    "settle": -0.04,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -28.429,
+    -4.136,
+    -0.746,
+    20.131,
+    -0.417,
+    3.253
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 1104.0,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    -15.57,
+    -3.44,
+    7.77
+   ],
+   "angle_deg": 55.35,
+   "tries": 6,
+   "seconds": 10.24,
+   "ok": false,
+   "cam_work_mJ": 1.1244,
+   "sink_max": {
+    "hold": 0.57,
+    "descend": 0.28,
+    "settle": 2.36,
+    "lift": 2.39
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    24.142,
+    -19.905,
+    -2.508,
+    23.956,
+    2.339,
+    -1.575
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.4,
+    0.7,
+    0.6
+   ],
+   "arms_deg": [
+    0.1,
+    -0.2
+   ],
+   "away_mm": 161.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.04,
+    -0.0,
+    0.0
+   ],
+   "angle_deg": 0.11,
+   "tries": 1,
+   "seconds": 3.84,
+   "ok": true,
+   "cam_work_mJ": 1.1313,
+   "sink_max": {
+    "hold": -0.07,
+    "descend": -0.22,
+    "settle": -0.07,
+    "unload": 3.32,
+    "climb": 3.32
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    9.09,
+    16.149,
+    0.015,
+    24.798,
+    4.587,
+    1.446
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    1.2,
+    0.6,
+    2.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.76,
+   "ok": true,
+   "cam_work_mJ": 0.7816,
+   "sink_max": {
+    "hold": 0.53,
+    "descend": -0.02,
+    "settle": -0.42,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    2.093,
+    2.52,
+    -1.701,
+    12.108,
+    -2.288,
+    -2.155
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    -0.4,
+    1.1,
+    1.0
+   ],
+   "arms_deg": [
+    -0.3,
+    -0.1
+   ],
+   "away_mm": 159.2,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.02,
+   "tries": 1,
+   "seconds": 3.96,
+   "ok": true,
+   "cam_work_mJ": 0.5848,
+   "sink_max": {
+    "hold": -0.12,
+    "descend": -0.35,
+    "settle": 0.46,
+    "unload": 3.57,
+    "climb": 3.49
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    5.111,
+    24.25,
+    3.971,
+    13.348,
+    0.036,
+    3.776
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    1.6,
+    1.5,
+    3.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 151.0,
+   "outcome": "seated",
+   "err_mm": [
+    -0.03,
+    0.0,
+    0.0
+   ],
+   "angle_deg": 0.07,
+   "tries": 1,
+   "seconds": 4.48,
+   "ok": true,
+   "cam_work_mJ": 0.6645,
+   "sink_max": {
+    "hold": 0.68,
+    "descend": 0.01,
+    "settle": 0.31,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -13.113,
+    -15.163,
+    -4.472,
+    21.629,
+    1.423,
+    -4.074
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    1.0,
+    0.8,
+    1.9,
+    1.4
+   ],
+   "arms_deg": [
+    0.6,
+    0.8
+   ],
+   "away_mm": 161.2,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.05,
+   "tries": 1,
+   "seconds": 3.81,
+   "ok": true,
+   "cam_work_mJ": 0.7429,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": -0.29,
+    "settle": 0.61,
+    "unload": 3.37,
+    "climb": 3.37
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -1.789,
+    -12.33,
+    2.97,
+    26.422,
+    3.596,
+    0.186
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    1.1,
+    1.2,
+    1.9
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 171.5,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.0,
+   "ok": true,
+   "cam_work_mJ": 0.7644,
+   "sink_max": {
+    "hold": 0.22,
+    "descend": -0.03,
+    "settle": -0.06,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    2.875,
+    -16.499,
+    0.763,
+    27.522,
+    -1.81,
+    -0.289
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.1
+   ],
+   "away_mm": 171.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.87,
+   "ok": true,
+   "cam_work_mJ": 0.6015,
+   "sink_max": {
+    "hold": 0.02,
+    "descend": -0.17,
+    "settle": -0.3,
+    "unload": 3.71,
+    "climb": 3.71
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    13.873,
+    9.775,
+    -1.488,
+    10.012,
+    2.183,
+    -0.944
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.7,
+    0.6,
+    1.0
+   ],
+   "arms_deg": [
+    0.1,
+    0.3
+   ],
+   "away_mm": 171.8,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.78,
+   "ok": true,
+   "cam_work_mJ": 1.0916,
+   "sink_max": {
+    "hold": -0.03,
+    "descend": -0.15,
+    "settle": -0.15,
+    "unload": 3.4,
+    "climb": 3.4
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -3.795,
+    8.212,
+    -4.829,
+    29.387,
+    1.175,
+    4.288
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.9,
+    0.9,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 165.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.78,
+   "ok": true,
+   "cam_work_mJ": 0.876,
+   "sink_max": {
+    "hold": 0.83,
+    "descend": -0.09,
+    "settle": -0.1,
+    "unload": 3.8,
+    "climb": 3.8
+   }
+  }
+ ]
+}

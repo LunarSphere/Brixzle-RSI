@@ -1,0 +1,5029 @@
+{
+ "label": "simulated, uncalibrated contact; ideal plunger, latch and cam",
+ "commit": "a109b3e687f3c5feb59b5a445e41d3f09d6f2fcf",
+ "uncommitted_changes": true,
+ "seed": 9200,
+ "n": 24,
+ "kind": "kin",
+ "plunger": {
+  "c": -0.5,
+  "B": 2.3,
+  "latch": 1.8,
+  "r_close": 0.6,
+  "r_open": 1.5,
+  "rearm": 0.3,
+  "rearm_h": 1.5,
+  "b_stop": 10,
+  "drive_until": true,
+  "dwell_s": 0.2,
+  "open_after_unlatch": true,
+  "k_stop": 300,
+  "station_down": -6,
+  "hold_Nm": 0.0,
+  "toggle": [
+   8,
+   6,
+   5,
+   3,
+   0.05,
+   10.0
+  ],
+  "T_Nm": 0.002,
+  "T_open_Nm": 0.001
+ },
+ "flight": {
+  "unload_s": 0.8,
+  "creep": 0.02,
+  "creep_s": 0.3
+ },
+ "drone": {
+  "att": [
+   0.2,
+   0.004
+  ]
+ },
+ "seconds": 249.7,
+ "summary": {
+  "pickup:station": {
+   "ok": 24,
+   "n": 24,
+   "wilson95": [
+    0.862,
+    1.0
+   ],
+   "outcomes": {
+    "picked up": 24
+   }
+  },
+  "place:stack": {
+   "ok": 14,
+   "n": 24,
+   "wilson95": [
+    0.388,
+    0.755
+   ],
+   "outcomes": {
+    "caught: drone did not get away": 10,
+    "seated": 14
+   }
+  },
+  "place:overhang1": {
+   "ok": 9,
+   "n": 24,
+   "wilson95": [
+    0.212,
+    0.573
+   ],
+   "outcomes": {
+    "caught: drone did not get away": 14,
+    "kept (not released)": 1,
+    "seated": 9
+   }
+  },
+  "place:overhang2": {
+   "ok": 8,
+   "n": 24,
+   "wilson95": [
+    0.18,
+    0.533
+   ],
+   "outcomes": {
+    "caught: drone did not get away": 14,
+    "kept (not released)": 2,
+    "seated": 8
+   }
+  },
+  "place:overhang3": {
+   "ok": 6,
+   "n": 24,
+   "wilson95": [
+    0.12,
+    0.449
+   ],
+   "outcomes": {
+    "caught: drone did not get away": 18,
+    "seated": 6
+   }
+  }
+ },
+ "rows": [
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -1.088,
+    1.922,
+    3.943,
+    8.019,
+    0.631,
+    1.845
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -0.9,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8162,
+   "sink_max": {
+    "land": -9.0,
+    "rest": 4.28,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -6.161,
+    -5.851,
+    3.381,
+    21.637,
+    -0.519,
+    -2.518
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.3,
+   "hang_off_mm": 1.2,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -1.0,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0132,
+   "sink_max": {
+    "land": 2.41,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -9.585,
+    -26.113,
+    -4.241,
+    29.359,
+    0.37,
+    2.206
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.0,
+   "hang_deg": 0.8,
+   "arms_deg": [
+    -1.0,
+    -1.1
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0044,
+   "sink_max": {
+    "land": 2.39,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -10.405,
+    10.459,
+    2.277,
+    17.348,
+    -2.654,
+    -1.115
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.2,
+   "hang_deg": 0.8,
+   "arms_deg": [
+    -1.1,
+    -1.2
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0244,
+   "sink_max": {
+    "land": 2.39,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -11.36,
+    10.085,
+    4.792,
+    18.883,
+    -1.983,
+    2.331
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -0.9,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.7975,
+   "sink_max": {
+    "land": -9.0,
+    "rest": 4.06,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    19.49,
+    11.233,
+    -3.647,
+    30.863,
+    2.995,
+    2.829
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.1,
+   "hang_deg": 0.9,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0058,
+   "sink_max": {
+    "land": 2.23,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -1.498,
+    -17.39,
+    -4.887,
+    19.696,
+    -1.447,
+    3.163
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.2,
+   "arms_deg": [
+    -1.0,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8089,
+   "sink_max": {
+    "land": -9.0,
+    "rest": 4.21,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -11.981,
+    1.031,
+    0.943,
+    27.065,
+    -0.913,
+    3.894
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.0,
+   "hang_deg": 0.8,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0381,
+   "sink_max": {
+    "land": 2.28,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -22.865,
+    12.716,
+    -1.565,
+    12.601,
+    -1.367,
+    0.474
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.7,
+   "hang_deg": 1.5,
+   "arms_deg": [
+    -1.0,
+    -1.1
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8695,
+   "sink_max": {
+    "land": 2.38,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    27.123,
+    -7.588,
+    -1.804,
+    35.258,
+    3.239,
+    -1.42
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0134,
+   "sink_max": {
+    "land": 2.37,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    9.247,
+    19.656,
+    1.484,
+    38.179,
+    -0.957,
+    -0.014
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.5,
+   "hang_off_mm": 1.1,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -0.9,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8365,
+   "sink_max": {
+    "land": 2.41,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    20.126,
+    -14.85,
+    0.677,
+    14.625,
+    2.958,
+    3.428
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.1,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.9704,
+   "sink_max": {
+    "land": 2.38,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -19.556,
+    -22.335,
+    -3.829,
+    9.474,
+    1.051,
+    0.283
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.1,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -1.0,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8248,
+   "sink_max": {
+    "land": 2.48,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    9.571,
+    -17.147,
+    -3.043,
+    6.361,
+    -3.206,
+    -3.38
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.2,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0255,
+   "sink_max": {
+    "land": 2.16,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -4.651,
+    26.564,
+    1.762,
+    36.557,
+    -2.405,
+    1.943
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.0,
+   "hang_deg": 0.9,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.998,
+   "sink_max": {
+    "land": 2.27,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -8.535,
+    -2.794,
+    -1.085,
+    33.4,
+    0.229,
+    -4.422
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -0.9,
+    -1.1
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0318,
+   "sink_max": {
+    "land": 2.41,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    -18.455,
+    -3.368,
+    -2.247,
+    25.652,
+    1.488,
+    -4.629
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.4,
+   "hang_off_mm": 1.6,
+   "hang_deg": 1.4,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0966,
+   "sink_max": {
+    "land": 2.4,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    20.555,
+    3.909,
+    2.997,
+    16.423,
+    -2.056,
+    -4.534
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.5,
+   "hang_deg": 1.3,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.031,
+   "sink_max": {
+    "land": 2.4,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    17.009,
+    23.654,
+    -0.136,
+    23.325,
+    -1.926,
+    -1.534
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.3,
+   "hang_off_mm": 1.3,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -1.1,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0331,
+   "sink_max": {
+    "land": 2.6,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    1.852,
+    -22.984,
+    0.189,
+    11.467,
+    -3.295,
+    0.052
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.4,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -1.0,
+    -1.2
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0205,
+   "sink_max": {
+    "land": 2.29,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    12.664,
+    -20.872,
+    -2.778,
+    31.344,
+    3.632,
+    -3.085
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.4,
+   "hang_deg": 1.3,
+   "arms_deg": [
+    -1.0,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.9387,
+   "sink_max": {
+    "land": 2.23,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    25.152,
+    -2.404,
+    4.306,
+    38.73,
+    4.108,
+    -0.929
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.6,
+   "hang_off_mm": 1.4,
+   "hang_deg": 1.2,
+   "arms_deg": [
+    -1.0,
+    -1.1
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 1.8038,
+   "sink_max": {
+    "land": -9.0,
+    "rest": 4.16,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    1.397,
+    12.477,
+    2.815,
+    7.219,
+    2.402,
+    -2.894
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.3,
+   "hang_off_mm": 1.2,
+   "hang_deg": 1.1,
+   "arms_deg": [
+    -1.0,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0426,
+   "sink_max": {
+    "land": 2.29,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "pickup",
+   "where": "station",
+   "sample": [
+    13.336,
+    10.604,
+    -0.467,
+    24.966,
+    3.796,
+    0.933
+   ],
+   "landed_sink_mm": 3.48,
+   "arms_landed_deg": [
+    -0.2,
+    -0.2
+   ],
+   "back_offs": 0,
+   "ok": true,
+   "lifted_mm": 175.5,
+   "hang_off_mm": 1.1,
+   "hang_deg": 1.0,
+   "arms_deg": [
+    -1.0,
+    -1.0
+   ],
+   "rest": 1.8,
+   "outcome": "picked up",
+   "cam_work_mJ": 2.0119,
+   "sink_max": {
+    "land": 2.17,
+    "rest": 3.48,
+    "climb": 3.48
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -19.615,
+    20.765,
+    -3.101,
+    15.651,
+    -0.337,
+    -4.459
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    0.3,
+    1.4,
+    1.4
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 1.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    1.12,
+    -0.13,
+    1.87
+   ],
+   "angle_deg": 0.9,
+   "tries": 1,
+   "seconds": 4.26,
+   "ok": false,
+   "cam_work_mJ": 0.025,
+   "sink_max": {
+    "hold": -0.25,
+    "descend": -0.37,
+    "settle": 0.43,
+    "unload": 2.34,
+    "climb": 2.34
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -18.298,
+    0.012,
+    2.139,
+    17.974,
+    -3.71,
+    -1.569
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.2,
+    1.1,
+    1.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": true,
+   "cam_work_mJ": 0.5887,
+   "sink_max": {
+    "hold": 0.05,
+    "descend": 0.26,
+    "settle": 0.11,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    25.153,
+    -23.52,
+    3.655,
+    38.864,
+    -3.425,
+    3.543
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "arms_deg": [
+    0.0,
+    -0.2
+   ],
+   "away_mm": 173.0,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": true,
+   "cam_work_mJ": 0.5867,
+   "sink_max": {
+    "hold": 0.81,
+    "descend": 0.35,
+    "settle": -0.2,
+    "unload": 1.96,
+    "climb": 1.96
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    11.897,
+    -8.494,
+    -3.965,
+    33.904,
+    -4.131,
+    0.107
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.1,
+    0.5,
+    0.4
+   ],
+   "arms_deg": [
+    0.1,
+    -0.2
+   ],
+   "away_mm": 8.1,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    3.39,
+    -0.25,
+    7.71
+   ],
+   "angle_deg": 3.29,
+   "tries": 1,
+   "seconds": 3.91,
+   "ok": false,
+   "cam_work_mJ": 0.1314,
+   "sink_max": {
+    "hold": 0.27,
+    "descend": -0.1,
+    "settle": -0.3,
+    "unload": 2.21,
+    "climb": 2.21
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -9.418,
+    26.421,
+    -3.683,
+    14.581,
+    0.505,
+    0.533
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -0.1,
+    0.8,
+    0.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 7.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    3.45,
+    0.29,
+    7.52
+   ],
+   "angle_deg": 2.62,
+   "tries": 1,
+   "seconds": 4.02,
+   "ok": false,
+   "cam_work_mJ": 0.094,
+   "sink_max": {
+    "hold": 0.07,
+    "descend": 0.24,
+    "settle": 0.07,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    15.658,
+    -0.925,
+    1.131,
+    18.14,
+    0.411,
+    -2.563
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    0.3,
+    1.2,
+    0.9
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.1,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.16,
+   "ok": true,
+   "cam_work_mJ": 0.5855,
+   "sink_max": {
+    "hold": -0.21,
+    "descend": -0.03,
+    "settle": 0.27,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -24.838,
+    4.848,
+    -2.167,
+    37.798,
+    -0.979,
+    -1.178
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.1,
+    0.9,
+    0.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 2.8,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    1.51,
+    -0.22,
+    2.47
+   ],
+   "angle_deg": 1.08,
+   "tries": 1,
+   "seconds": 4.05,
+   "ok": false,
+   "cam_work_mJ": 0.057,
+   "sink_max": {
+    "hold": -0.11,
+    "descend": -0.25,
+    "settle": -0.09,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -15.255,
+    -25.873,
+    1.356,
+    30.32,
+    -0.803,
+    -2.947
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    -0.3,
+    1.5,
+    1.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 4.8,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    3.02,
+    -0.16,
+    4.96
+   ],
+   "angle_deg": 1.47,
+   "tries": 1,
+   "seconds": 4.32,
+   "ok": false,
+   "cam_work_mJ": 0.0355,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.07,
+    "settle": 0.47,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -10.784,
+    -11.339,
+    -0.384,
+    5.925,
+    -1.454,
+    4.356
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.0,
+    -0.1
+   ],
+   "away_mm": 174.4,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.82,
+   "ok": true,
+   "cam_work_mJ": 0.5814,
+   "sink_max": {
+    "hold": 0.86,
+    "descend": -0.06,
+    "settle": -0.28,
+    "unload": 1.86,
+    "climb": 1.96
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    18.595,
+    12.527,
+    4.506,
+    35.276,
+    1.346,
+    -0.323
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.1,
+    1.1,
+    1.1
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.3
+   ],
+   "away_mm": 12.1,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    3.28,
+    -0.93,
+    12.78
+   ],
+   "angle_deg": 3.02,
+   "tries": 1,
+   "seconds": 4.03,
+   "ok": false,
+   "cam_work_mJ": 0.0768,
+   "sink_max": {
+    "hold": -0.01,
+    "descend": -0.26,
+    "settle": 0.07,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -23.082,
+    -4.816,
+    4.775,
+    6.604,
+    1.833,
+    1.102
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.0,
+    0.6,
+    0.4
+   ],
+   "arms_deg": [
+    0.3,
+    -0.2
+   ],
+   "away_mm": 172.8,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.16,
+   "ok": true,
+   "cam_work_mJ": 0.5912,
+   "sink_max": {
+    "hold": 0.21,
+    "descend": -0.21,
+    "settle": -0.3,
+    "unload": 2.22,
+    "climb": 2.22
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -6.417,
+    17.857,
+    -0.897,
+    32.342,
+    -3.853,
+    2.78
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.5,
+    0.8,
+    1.3
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.7,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.21,
+   "ok": true,
+   "cam_work_mJ": 0.4256,
+   "sink_max": {
+    "hold": 0.69,
+    "descend": -0.0,
+    "settle": 0.39,
+    "unload": 2.21,
+    "climb": 2.21
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    28.292,
+    -21.521,
+    2.708,
+    9.351,
+    2.298,
+    -2.554
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 9.3,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    3.15,
+    -0.1,
+    9.5
+   ],
+   "angle_deg": 1.81,
+   "tries": 1,
+   "seconds": 4.32,
+   "ok": false,
+   "cam_work_mJ": 0.0548,
+   "sink_max": {
+    "hold": -0.14,
+    "descend": 0.66,
+    "settle": 0.4,
+    "unload": 2.28,
+    "climb": 2.28
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    20.323,
+    21.805,
+    1.752,
+    36.639,
+    -3.656,
+    1.395
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    -0.4,
+    0.7,
+    1.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.24,
+   "ok": true,
+   "cam_work_mJ": 0.5894,
+   "sink_max": {
+    "hold": 0.41,
+    "descend": 0.18,
+    "settle": -0.13,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -28.429,
+    -4.136,
+    -0.746,
+    20.131,
+    -0.417,
+    3.253
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 173.8,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 2,
+   "seconds": 5.9,
+   "ok": true,
+   "cam_work_mJ": 0.3405,
+   "sink_max": {
+    "hold": 0.57,
+    "descend": 0.23,
+    "settle": 0.24,
+    "lift": -0.24,
+    "unload": 2.12,
+    "climb": 2.12
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    24.142,
+    -19.905,
+    -2.508,
+    23.956,
+    2.339,
+    -1.575
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.4,
+    0.9,
+    1.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 5.1,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.76,
+    -0.06,
+    4.56
+   ],
+   "angle_deg": 1.84,
+   "tries": 1,
+   "seconds": 3.85,
+   "ok": false,
+   "cam_work_mJ": 0.0563,
+   "sink_max": {
+    "hold": -0.07,
+    "descend": -0.17,
+    "settle": 0.04,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    9.09,
+    16.149,
+    0.015,
+    24.798,
+    4.587,
+    1.446
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.1,
+    0.3,
+    0.5,
+    0.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.4,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.91,
+   "ok": true,
+   "cam_work_mJ": 0.3274,
+   "sink_max": {
+    "hold": 0.53,
+    "descend": -0.04,
+    "settle": -0.38,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    2.093,
+    2.52,
+    -1.701,
+    12.108,
+    -2.288,
+    -2.155
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    0.6,
+    1.2,
+    1.6
+   ],
+   "arms_deg": [
+    0.2,
+    -0.2
+   ],
+   "away_mm": 2.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    1.63,
+    -0.3,
+    2.65
+   ],
+   "angle_deg": 1.23,
+   "tries": 1,
+   "seconds": 4.08,
+   "ok": false,
+   "cam_work_mJ": 0.059,
+   "sink_max": {
+    "hold": -0.12,
+    "descend": -0.39,
+    "settle": 0.25,
+    "unload": 2.22,
+    "climb": 2.22
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    5.111,
+    24.25,
+    3.971,
+    13.348,
+    0.036,
+    3.776
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.2,
+    0.9,
+    0.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.7,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.33,
+   "ok": true,
+   "cam_work_mJ": 0.2893,
+   "sink_max": {
+    "hold": 0.68,
+    "descend": -0.0,
+    "settle": -0.05,
+    "unload": 2.11,
+    "climb": 2.11
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -13.113,
+    -15.163,
+    -4.472,
+    21.629,
+    1.423,
+    -4.074
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    0.7,
+    1.8,
+    2.1
+   ],
+   "arms_deg": [
+    -0.4,
+    -0.2
+   ],
+   "away_mm": 1.7,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.99,
+    -0.19,
+    1.68
+   ],
+   "angle_deg": 0.84,
+   "tries": 6,
+   "seconds": 14.95,
+   "ok": false,
+   "cam_work_mJ": 0.0309,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.12,
+    "settle": 1.13,
+    "lift": 0.94,
+    "unload": 2.31,
+    "climb": 2.31
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -1.789,
+    -12.33,
+    2.97,
+    26.422,
+    3.596,
+    0.186
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    0.4,
+    0.7,
+    1.1
+   ],
+   "arms_deg": [
+    0.4,
+    -0.2
+   ],
+   "away_mm": 172.9,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 4.0,
+   "ok": true,
+   "cam_work_mJ": 0.9208,
+   "sink_max": {
+    "hold": 0.22,
+    "descend": -0.08,
+    "settle": -0.12,
+    "unload": 2.23,
+    "climb": 2.23
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    2.875,
+    -16.499,
+    0.763,
+    27.522,
+    -1.81,
+    -0.289
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.5,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.88,
+   "ok": true,
+   "cam_work_mJ": 0.4028,
+   "sink_max": {
+    "hold": 0.02,
+    "descend": -0.18,
+    "settle": -0.29,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    13.873,
+    9.775,
+    -1.488,
+    10.012,
+    2.183,
+    -0.944
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.6,
+    1.0,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.0,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.84,
+   "ok": true,
+   "cam_work_mJ": 0.5875,
+   "sink_max": {
+    "hold": -0.03,
+    "descend": -0.35,
+    "settle": 0.03,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "stack",
+   "sample": [
+    -3.795,
+    8.212,
+    -4.829,
+    29.387,
+    1.175,
+    4.288
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.2,
+    2.1
+   ],
+   "away_mm": 173.5,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "tries": 1,
+   "seconds": 3.87,
+   "ok": true,
+   "cam_work_mJ": 0.5747,
+   "sink_max": {
+    "hold": 0.83,
+    "descend": -0.09,
+    "settle": -0.29,
+    "unload": 2.08,
+    "climb": 2.08
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -19.615,
+    20.765,
+    -3.101,
+    15.651,
+    -0.337,
+    -4.459
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.8,
+    1.3,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 0.3,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.24,
+    -0.28,
+    0.45
+   ],
+   "angle_deg": 0.51,
+   "tries": 1,
+   "seconds": 3.96,
+   "ok": false,
+   "cam_work_mJ": 0.0335,
+   "sink_max": {
+    "hold": -0.25,
+    "descend": -0.33,
+    "settle": 0.76,
+    "unload": 2.35,
+    "climb": 2.35
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -18.298,
+    0.012,
+    2.139,
+    17.974,
+    -3.71,
+    -1.569
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -0.6,
+    0.7,
+    0.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.94,
+   "ok": true,
+   "cam_work_mJ": 0.576,
+   "sink_max": {
+    "hold": 0.05,
+    "descend": 0.3,
+    "settle": -0.25,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    25.153,
+    -23.52,
+    3.655,
+    38.864,
+    -3.425,
+    3.543
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 858.0,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 6,
+   "seconds": 11.58,
+   "ok": false,
+   "cam_work_mJ": 0.0,
+   "sink_max": {
+    "hold": 0.81,
+    "descend": 1.21,
+    "settle": 1.87,
+    "lift": 0.76
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    11.897,
+    -8.494,
+    -3.965,
+    33.904,
+    -4.131,
+    0.107
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    -1.0,
+    0.6,
+    1.5
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 13.6,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.54,
+    -1.85,
+    13.2
+   ],
+   "angle_deg": 2.77,
+   "tries": 1,
+   "seconds": 3.8,
+   "ok": false,
+   "cam_work_mJ": 0.1385,
+   "sink_max": {
+    "hold": 0.27,
+    "descend": -0.1,
+    "settle": -0.15,
+    "unload": 2.24,
+    "climb": 2.24
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -9.418,
+    26.421,
+    -3.683,
+    14.581,
+    0.505,
+    0.533
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.2,
+    1.2,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 9.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.46,
+    -1.41,
+    9.85
+   ],
+   "angle_deg": 2.44,
+   "tries": 1,
+   "seconds": 3.99,
+   "ok": false,
+   "cam_work_mJ": 0.1455,
+   "sink_max": {
+    "hold": 0.07,
+    "descend": 0.25,
+    "settle": 0.37,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    15.658,
+    -0.925,
+    1.131,
+    18.14,
+    0.411,
+    -2.563
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.1,
+    1.1,
+    1.4
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.86,
+   "ok": true,
+   "cam_work_mJ": 0.292,
+   "sink_max": {
+    "hold": -0.21,
+    "descend": -0.03,
+    "settle": 0.07,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -24.838,
+    4.848,
+    -2.167,
+    37.798,
+    -0.979,
+    -1.178
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.4,
+    1.2,
+    1.1
+   ],
+   "arms_deg": [
+    -0.0,
+    -0.2
+   ],
+   "away_mm": 0.7,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.22,
+    -0.27,
+    0.41
+   ],
+   "angle_deg": 0.5,
+   "tries": 1,
+   "seconds": 3.74,
+   "ok": false,
+   "cam_work_mJ": 0.0485,
+   "sink_max": {
+    "hold": -0.11,
+    "descend": -0.19,
+    "settle": 0.69,
+    "unload": 2.23,
+    "climb": 2.23
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -15.255,
+    -25.873,
+    1.356,
+    30.32,
+    -0.803,
+    -2.947
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.25,
+   "ok": true,
+   "cam_work_mJ": 0.4919,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.34,
+    "settle": 0.54,
+    "unload": 2.28,
+    "climb": 2.28
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -10.784,
+    -11.339,
+    -0.384,
+    5.925,
+    -1.454,
+    4.356
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -1.0,
+    0.7,
+    1.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.94,
+   "ok": true,
+   "cam_work_mJ": 0.523,
+   "sink_max": {
+    "hold": 0.86,
+    "descend": 0.23,
+    "settle": 0.04,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    18.595,
+    12.527,
+    4.506,
+    35.276,
+    1.346,
+    -0.323
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    0.4,
+    1.1,
+    0.9
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 15.7,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.87,
+    2.84,
+    15.83
+   ],
+   "angle_deg": 4.05,
+   "tries": 1,
+   "seconds": 4.04,
+   "ok": false,
+   "cam_work_mJ": 0.0868,
+   "sink_max": {
+    "hold": -0.01,
+    "descend": -0.06,
+    "settle": 0.3,
+    "unload": 2.3,
+    "climb": 2.31
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -23.082,
+    -4.816,
+    4.775,
+    6.604,
+    1.833,
+    1.102
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    1.1,
+    0.7,
+    1.9
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.0
+   ],
+   "away_mm": 14.2,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.77,
+    0.36,
+    14.35
+   ],
+   "angle_deg": 5.01,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": false,
+   "cam_work_mJ": 0.1506,
+   "sink_max": {
+    "hold": 0.21,
+    "descend": 0.38,
+    "settle": -0.03,
+    "unload": 2.3,
+    "climb": 2.31
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -6.417,
+    17.857,
+    -0.897,
+    32.342,
+    -3.853,
+    2.78
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    -0.4,
+    0.5,
+    0.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.01,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.02,
+   "tries": 1,
+   "seconds": 4.03,
+   "ok": true,
+   "cam_work_mJ": 0.4096,
+   "sink_max": {
+    "hold": 0.69,
+    "descend": 0.17,
+    "settle": -0.32,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    28.292,
+    -21.521,
+    2.708,
+    9.351,
+    2.298,
+    -2.554
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    0.9,
+    0.5,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 4.3,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.42,
+    0.68,
+    4.54
+   ],
+   "angle_deg": 2.06,
+   "tries": 1,
+   "seconds": 4.16,
+   "ok": false,
+   "cam_work_mJ": 0.0533,
+   "sink_max": {
+    "hold": -0.14,
+    "descend": 0.63,
+    "settle": 0.32,
+    "unload": 2.28,
+    "climb": 2.28
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    20.323,
+    21.805,
+    1.752,
+    36.639,
+    -3.656,
+    1.395
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.9,
+    0.8,
+    1.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 15.2,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.89,
+    1.88,
+    15.11
+   ],
+   "angle_deg": 2.41,
+   "tries": 1,
+   "seconds": 4.08,
+   "ok": false,
+   "cam_work_mJ": 0.0901,
+   "sink_max": {
+    "hold": 0.41,
+    "descend": 0.14,
+    "settle": -0.05,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -28.429,
+    -4.136,
+    -0.746,
+    20.131,
+    -0.417,
+    3.253
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    1.3,
+    0.6,
+    2.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.7,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 2,
+   "seconds": 5.74,
+   "ok": true,
+   "cam_work_mJ": 0.5234,
+   "sink_max": {
+    "hold": 0.57,
+    "descend": 0.45,
+    "settle": 1.84,
+    "lift": 1.81,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    24.142,
+    -19.905,
+    -2.508,
+    23.956,
+    2.339,
+    -1.575
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.4,
+    0.6,
+    0.8
+   ],
+   "arms_deg": [
+    0.2,
+    -0.2
+   ],
+   "away_mm": 0.8,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.2,
+    -0.23,
+    0.39
+   ],
+   "angle_deg": 0.45,
+   "tries": 1,
+   "seconds": 3.83,
+   "ok": false,
+   "cam_work_mJ": 0.0474,
+   "sink_max": {
+    "hold": -0.07,
+    "descend": -0.21,
+    "settle": -0.1,
+    "unload": 2.22,
+    "climb": 2.22
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    9.09,
+    16.149,
+    0.015,
+    24.798,
+    4.587,
+    1.446
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    1.1,
+    0.5,
+    1.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.86,
+   "ok": true,
+   "cam_work_mJ": 0.5845,
+   "sink_max": {
+    "hold": 0.53,
+    "descend": -0.03,
+    "settle": -0.42,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    2.093,
+    2.52,
+    -1.701,
+    12.108,
+    -2.288,
+    -2.155
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.9,
+    0.9,
+    1.6
+   ],
+   "arms_deg": [
+    0.2,
+    -0.2
+   ],
+   "away_mm": 0.6,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.2,
+    -0.23,
+    0.39
+   ],
+   "angle_deg": 0.44,
+   "tries": 1,
+   "seconds": 3.97,
+   "ok": false,
+   "cam_work_mJ": 0.0539,
+   "sink_max": {
+    "hold": -0.12,
+    "descend": -0.39,
+    "settle": 0.32,
+    "unload": 2.22,
+    "climb": 2.22
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    5.111,
+    24.25,
+    3.971,
+    13.348,
+    0.036,
+    3.776
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.6,
+    0.9,
+    1.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.5
+   ],
+   "away_mm": 12.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.2,
+    2.29,
+    12.96
+   ],
+   "angle_deg": 5.95,
+   "tries": 5,
+   "seconds": 13.19,
+   "ok": false,
+   "cam_work_mJ": 0.1297,
+   "sink_max": {
+    "hold": 0.68,
+    "descend": 0.17,
+    "settle": 0.57,
+    "lift": 0.6,
+    "unload": 2.36,
+    "climb": 2.36
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -13.113,
+    -15.163,
+    -4.472,
+    21.629,
+    1.423,
+    -4.074
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    1.0,
+    0.8,
+    1.9,
+    1.0
+   ],
+   "arms_deg": [
+    -0.4,
+    -0.0
+   ],
+   "away_mm": 0.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.36,
+    -0.4,
+    0.72
+   ],
+   "angle_deg": 0.78,
+   "tries": 1,
+   "seconds": 3.83,
+   "ok": false,
+   "cam_work_mJ": 0.0188,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": -0.26,
+    "settle": 0.91,
+    "unload": 2.32,
+    "climb": 2.32
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -1.789,
+    -12.33,
+    2.97,
+    26.422,
+    3.596,
+    0.186
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.2,
+    0.8,
+    0.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 16.0,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.88,
+    0.76,
+    16.26
+   ],
+   "angle_deg": 2.47,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": false,
+   "cam_work_mJ": 0.0971,
+   "sink_max": {
+    "hold": 0.22,
+    "descend": 0.0,
+    "settle": -0.08,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    2.875,
+    -16.499,
+    0.763,
+    27.522,
+    -1.81,
+    -0.289
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.85,
+   "ok": true,
+   "cam_work_mJ": 0.5115,
+   "sink_max": {
+    "hold": 0.02,
+    "descend": -0.21,
+    "settle": -0.31,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    13.873,
+    9.775,
+    -1.488,
+    10.012,
+    2.183,
+    -0.944
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.6,
+    0.6,
+    0.9
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.78,
+   "ok": true,
+   "cam_work_mJ": 0.5693,
+   "sink_max": {
+    "hold": -0.03,
+    "descend": -0.19,
+    "settle": -0.16,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang1",
+   "sample": [
+    -3.795,
+    8.212,
+    -4.829,
+    29.387,
+    1.175,
+    4.288
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.7,
+    0.7,
+    1.3
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 16.0,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.89,
+    -2.39,
+    16.25
+   ],
+   "angle_deg": 2.44,
+   "tries": 1,
+   "seconds": 3.79,
+   "ok": false,
+   "cam_work_mJ": 0.1199,
+   "sink_max": {
+    "hold": 0.83,
+    "descend": -0.09,
+    "settle": -0.05,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -19.615,
+    20.765,
+    -3.101,
+    15.651,
+    -0.337,
+    -4.459
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    -0.8,
+    1.3,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.3
+   ],
+   "away_mm": 0.4,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.26,
+    -0.29,
+    0.48
+   ],
+   "angle_deg": 0.54,
+   "tries": 1,
+   "seconds": 3.95,
+   "ok": false,
+   "cam_work_mJ": 0.0305,
+   "sink_max": {
+    "hold": -0.25,
+    "descend": -0.28,
+    "settle": 0.8,
+    "unload": 2.35,
+    "climb": 2.35
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -18.298,
+    0.012,
+    2.139,
+    17.974,
+    -3.71,
+    -1.569
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -0.4,
+    0.7,
+    0.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.2,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.93,
+   "ok": true,
+   "cam_work_mJ": 0.5791,
+   "sink_max": {
+    "hold": 0.05,
+    "descend": 0.3,
+    "settle": -0.25,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    25.153,
+    -23.52,
+    3.655,
+    38.864,
+    -3.425,
+    3.543
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 859.2,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 6,
+   "seconds": 11.59,
+   "ok": false,
+   "cam_work_mJ": 0.0,
+   "sink_max": {
+    "hold": 0.81,
+    "descend": 1.22,
+    "settle": 1.17,
+    "lift": 0.61
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    11.897,
+    -8.494,
+    -3.965,
+    33.904,
+    -4.131,
+    0.107
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.9,
+    0.5,
+    1.3
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 14.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.75,
+    -2.0,
+    14.54
+   ],
+   "angle_deg": 2.78,
+   "tries": 1,
+   "seconds": 3.81,
+   "ok": false,
+   "cam_work_mJ": 0.1332,
+   "sink_max": {
+    "hold": 0.27,
+    "descend": -0.1,
+    "settle": -0.24,
+    "unload": 2.26,
+    "climb": 2.26
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -9.418,
+    26.421,
+    -3.683,
+    14.581,
+    0.505,
+    0.533
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.3,
+    1.0,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 8.5,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.67,
+    -1.31,
+    8.39
+   ],
+   "angle_deg": 2.55,
+   "tries": 1,
+   "seconds": 4.01,
+   "ok": false,
+   "cam_work_mJ": 0.1464,
+   "sink_max": {
+    "hold": 0.07,
+    "descend": 0.25,
+    "settle": 0.28,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    15.658,
+    -0.925,
+    1.131,
+    18.14,
+    0.411,
+    -2.563
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.0,
+    1.1,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.86,
+   "ok": true,
+   "cam_work_mJ": 0.3002,
+   "sink_max": {
+    "hold": -0.21,
+    "descend": -0.01,
+    "settle": 0.09,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -24.838,
+    4.848,
+    -2.167,
+    37.798,
+    -0.979,
+    -1.178
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.1,
+    0.1,
+    0.2,
+    0.2
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 0.7,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.21,
+    -0.26,
+    0.4
+   ],
+   "angle_deg": 0.49,
+   "tries": 1,
+   "seconds": 4.0,
+   "ok": false,
+   "cam_work_mJ": 0.0527,
+   "sink_max": {
+    "hold": -0.11,
+    "descend": 0.28,
+    "settle": -0.17,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -15.255,
+    -25.873,
+    1.356,
+    30.32,
+    -0.803,
+    -2.947
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 0.1,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.15,
+    -0.01,
+    0.3
+   ],
+   "angle_deg": 0.25,
+   "tries": 1,
+   "seconds": 4.25,
+   "ok": false,
+   "cam_work_mJ": 0.0254,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.37,
+    "settle": 0.59,
+    "unload": 2.28,
+    "climb": 2.28
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -10.784,
+    -11.339,
+    -0.384,
+    5.925,
+    -1.454,
+    4.356
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    -0.9,
+    0.7,
+    1.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.94,
+   "ok": true,
+   "cam_work_mJ": 0.4383,
+   "sink_max": {
+    "hold": 0.86,
+    "descend": 0.31,
+    "settle": 0.08,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    18.595,
+    12.527,
+    4.506,
+    35.276,
+    1.346,
+    -0.323
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    0.2,
+    1.2,
+    0.7
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 15.4,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.68,
+    2.74,
+    15.59
+   ],
+   "angle_deg": 4.03,
+   "tries": 1,
+   "seconds": 4.03,
+   "ok": false,
+   "cam_work_mJ": 0.1044,
+   "sink_max": {
+    "hold": -0.01,
+    "descend": -0.04,
+    "settle": 0.39,
+    "unload": 2.3,
+    "climb": 2.3
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -23.082,
+    -4.816,
+    4.775,
+    6.604,
+    1.833,
+    1.102
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    1.1,
+    0.8,
+    1.8
+   ],
+   "arms_deg": [
+    -0.2,
+    0.0
+   ],
+   "away_mm": 14.2,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.58,
+    1.23,
+    14.31
+   ],
+   "angle_deg": 4.99,
+   "tries": 1,
+   "seconds": 4.05,
+   "ok": false,
+   "cam_work_mJ": 0.125,
+   "sink_max": {
+    "hold": 0.21,
+    "descend": 0.51,
+    "settle": -0.06,
+    "unload": 2.31,
+    "climb": 2.31
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -6.417,
+    17.857,
+    -0.897,
+    32.342,
+    -3.853,
+    2.78
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    -0.2,
+    0.5,
+    0.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.5,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.03,
+   "ok": true,
+   "cam_work_mJ": 0.4209,
+   "sink_max": {
+    "hold": 0.69,
+    "descend": 0.16,
+    "settle": -0.32,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    28.292,
+    -21.521,
+    2.708,
+    9.351,
+    2.298,
+    -2.554
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    1.0,
+    0.5,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 4.0,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.23,
+    0.8,
+    4.23
+   ],
+   "angle_deg": 2.04,
+   "tries": 1,
+   "seconds": 4.16,
+   "ok": false,
+   "cam_work_mJ": 0.0517,
+   "sink_max": {
+    "hold": -0.14,
+    "descend": 0.57,
+    "settle": 0.31,
+    "unload": 2.28,
+    "climb": 2.28
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    20.323,
+    21.805,
+    1.752,
+    36.639,
+    -3.656,
+    1.395
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -1.3,
+    0.9,
+    2.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 15.4,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.78,
+    1.82,
+    15.26
+   ],
+   "angle_deg": 2.57,
+   "tries": 1,
+   "seconds": 4.06,
+   "ok": false,
+   "cam_work_mJ": 0.0872,
+   "sink_max": {
+    "hold": 0.41,
+    "descend": 0.12,
+    "settle": -0.06,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -28.429,
+    -4.136,
+    -0.746,
+    20.131,
+    -0.417,
+    3.253
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    1.3,
+    0.7,
+    2.2
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.5,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 2,
+   "seconds": 5.74,
+   "ok": true,
+   "cam_work_mJ": 0.5868,
+   "sink_max": {
+    "hold": 0.57,
+    "descend": 0.46,
+    "settle": 1.84,
+    "lift": 1.8,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    24.142,
+    -19.905,
+    -2.508,
+    23.956,
+    2.339,
+    -1.575
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.4,
+    0.5,
+    0.7
+   ],
+   "arms_deg": [
+    0.2,
+    -0.2
+   ],
+   "away_mm": 0.7,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.2,
+    -0.23,
+    0.38
+   ],
+   "angle_deg": 0.44,
+   "tries": 1,
+   "seconds": 3.84,
+   "ok": false,
+   "cam_work_mJ": 0.0469,
+   "sink_max": {
+    "hold": -0.07,
+    "descend": -0.21,
+    "settle": -0.09,
+    "unload": 2.22,
+    "climb": 2.22
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    9.09,
+    16.149,
+    0.015,
+    24.798,
+    4.587,
+    1.446
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    1.0,
+    0.6,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.89,
+   "ok": true,
+   "cam_work_mJ": 0.6013,
+   "sink_max": {
+    "hold": 0.53,
+    "descend": -0.03,
+    "settle": -0.43,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    2.093,
+    2.52,
+    -1.701,
+    12.108,
+    -2.288,
+    -2.155
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.1,
+    0.9,
+    0.7
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.2
+   ],
+   "away_mm": 0.8,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.23,
+    -0.24,
+    0.42
+   ],
+   "angle_deg": 0.47,
+   "tries": 1,
+   "seconds": 3.97,
+   "ok": false,
+   "cam_work_mJ": 0.0511,
+   "sink_max": {
+    "hold": -0.12,
+    "descend": -0.36,
+    "settle": 0.4,
+    "unload": 2.25,
+    "climb": 2.25
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    5.111,
+    24.25,
+    3.971,
+    13.348,
+    0.036,
+    3.776
+   ],
+   "held": true,
+   "released": false,
+   "away_mm": 2.4,
+   "outcome": "kept (not released)",
+   "err_mm": [
+    1.36,
+    1.32,
+    2.73
+   ],
+   "angle_deg": 4.11,
+   "tries": 6,
+   "seconds": 13.68,
+   "ok": false,
+   "cam_work_mJ": 0.0,
+   "sink_max": {
+    "hold": 0.68,
+    "descend": 0.31,
+    "settle": 0.5,
+    "lift": 0.53
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -13.113,
+    -15.163,
+    -4.472,
+    21.629,
+    1.423,
+    -4.074
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    1.0,
+    0.8,
+    2.0,
+    1.0
+   ],
+   "arms_deg": [
+    -0.4,
+    -0.1
+   ],
+   "away_mm": 0.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.34,
+    -0.41,
+    0.69
+   ],
+   "angle_deg": 0.76,
+   "tries": 1,
+   "seconds": 3.85,
+   "ok": false,
+   "cam_work_mJ": 0.0332,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": -0.24,
+    "settle": 0.97,
+    "unload": 2.33,
+    "climb": 2.33
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -1.789,
+    -12.33,
+    2.97,
+    26.422,
+    3.596,
+    0.186
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.2,
+    0.8,
+    0.7
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 15.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    3.07,
+    0.83,
+    15.93
+   ],
+   "angle_deg": 2.77,
+   "tries": 1,
+   "seconds": 4.07,
+   "ok": false,
+   "cam_work_mJ": 0.1014,
+   "sink_max": {
+    "hold": 0.22,
+    "descend": -0.01,
+    "settle": -0.06,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    2.875,
+    -16.499,
+    0.763,
+    27.522,
+    -1.81,
+    -0.289
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.4,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.86,
+   "ok": true,
+   "cam_work_mJ": 0.4586,
+   "sink_max": {
+    "hold": 0.02,
+    "descend": -0.19,
+    "settle": -0.31,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    13.873,
+    9.775,
+    -1.488,
+    10.012,
+    2.183,
+    -0.944
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.7,
+    0.6,
+    1.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.3,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.78,
+   "ok": true,
+   "cam_work_mJ": 0.5771,
+   "sink_max": {
+    "hold": -0.03,
+    "descend": -0.18,
+    "settle": -0.14,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang2",
+   "sample": [
+    -3.795,
+    8.212,
+    -4.829,
+    29.387,
+    1.175,
+    4.288
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.9,
+    0.7,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 15.8,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.81,
+    -2.33,
+    16.03
+   ],
+   "angle_deg": 2.43,
+   "tries": 1,
+   "seconds": 3.8,
+   "ok": false,
+   "cam_work_mJ": 0.1266,
+   "sink_max": {
+    "hold": 0.83,
+    "descend": -0.09,
+    "settle": -0.05,
+    "unload": 2.28,
+    "climb": 2.28
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -19.615,
+    20.765,
+    -3.101,
+    15.651,
+    -0.337,
+    -4.459
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    -0.7,
+    1.5,
+    1.0
+   ],
+   "arms_deg": [
+    -0.3,
+    -0.3
+   ],
+   "away_mm": 0.5,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.28,
+    -0.37,
+    0.54
+   ],
+   "angle_deg": 0.63,
+   "tries": 1,
+   "seconds": 3.96,
+   "ok": false,
+   "cam_work_mJ": 0.0183,
+   "sink_max": {
+    "hold": -0.25,
+    "descend": -0.13,
+    "settle": 0.81,
+    "unload": 2.35,
+    "climb": 2.35
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -18.298,
+    0.012,
+    2.139,
+    17.974,
+    -3.71,
+    -1.569
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -0.5,
+    1.0,
+    0.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.6,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.93,
+   "ok": true,
+   "cam_work_mJ": 0.5829,
+   "sink_max": {
+    "hold": 0.05,
+    "descend": 0.29,
+    "settle": -0.24,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    25.153,
+    -23.52,
+    3.655,
+    38.864,
+    -3.425,
+    3.543
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    -0.4,
+    3.5,
+    2.9,
+    9.0
+   ],
+   "arms_deg": [
+    -0.3,
+    -0.2
+   ],
+   "away_mm": 18.1,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    1.22,
+    1.95,
+    18.87
+   ],
+   "angle_deg": 4.71,
+   "tries": 2,
+   "seconds": 6.61,
+   "ok": false,
+   "cam_work_mJ": 0.045,
+   "sink_max": {
+    "hold": 0.81,
+    "descend": 1.09,
+    "settle": 1.53,
+    "lift": 0.62,
+    "unload": 2.33,
+    "climb": 2.33
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    11.897,
+    -8.494,
+    -3.965,
+    33.904,
+    -4.131,
+    0.107
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    -0.9,
+    0.7,
+    1.5
+   ],
+   "arms_deg": [
+    0.0,
+    -0.2
+   ],
+   "away_mm": 1.1,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.36,
+    -0.53,
+    0.72
+   ],
+   "angle_deg": 0.86,
+   "tries": 1,
+   "seconds": 3.8,
+   "ok": false,
+   "cam_work_mJ": 0.091,
+   "sink_max": {
+    "hold": 0.27,
+    "descend": -0.1,
+    "settle": -0.19,
+    "unload": 2.2,
+    "climb": 2.2
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -9.418,
+    26.421,
+    -3.683,
+    14.581,
+    0.505,
+    0.533
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    0.5,
+    1.4,
+    1.5
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 6.5,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.7,
+    -1.12,
+    6.37
+   ],
+   "angle_deg": 2.74,
+   "tries": 1,
+   "seconds": 3.98,
+   "ok": false,
+   "cam_work_mJ": 0.1185,
+   "sink_max": {
+    "hold": 0.07,
+    "descend": 0.25,
+    "settle": 0.22,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    15.658,
+    -0.925,
+    1.131,
+    18.14,
+    0.411,
+    -2.563
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.4,
+    1.3,
+    1.4
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 0.3,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.27,
+    -0.05,
+    0.51
+   ],
+   "angle_deg": 0.33,
+   "tries": 1,
+   "seconds": 3.87,
+   "ok": false,
+   "cam_work_mJ": 0.0294,
+   "sink_max": {
+    "hold": -0.21,
+    "descend": -0.07,
+    "settle": 0.05,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -24.838,
+    4.848,
+    -2.167,
+    37.798,
+    -0.979,
+    -1.178
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -0.1,
+    1.3,
+    1.3
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 0.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.24,
+    -0.26,
+    0.44
+   ],
+   "angle_deg": 0.49,
+   "tries": 1,
+   "seconds": 3.7,
+   "ok": false,
+   "cam_work_mJ": 0.0405,
+   "sink_max": {
+    "hold": -0.11,
+    "descend": -0.21,
+    "settle": 0.5,
+    "unload": 2.26,
+    "climb": 2.26
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -15.255,
+    -25.873,
+    1.356,
+    30.32,
+    -0.803,
+    -2.947
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    -0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 0.1,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.14,
+    -0.02,
+    0.29
+   ],
+   "angle_deg": 0.25,
+   "tries": 1,
+   "seconds": 4.26,
+   "ok": false,
+   "cam_work_mJ": 0.0243,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": 0.5,
+    "settle": 0.68,
+    "unload": 2.28,
+    "climb": 2.28
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -10.784,
+    -11.339,
+    -0.384,
+    5.925,
+    -1.454,
+    4.356
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    -1.0,
+    1.1,
+    2.1
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.9,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.93,
+   "ok": true,
+   "cam_work_mJ": 0.4746,
+   "sink_max": {
+    "hold": 0.86,
+    "descend": 0.2,
+    "settle": 0.03,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    18.595,
+    12.527,
+    4.506,
+    35.276,
+    1.346,
+    -0.323
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.8,
+    0.3,
+    1.5,
+    1.1
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.1
+   ],
+   "away_mm": 15.2,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.84,
+    2.71,
+    15.56
+   ],
+   "angle_deg": 3.98,
+   "tries": 1,
+   "seconds": 4.02,
+   "ok": false,
+   "cam_work_mJ": 0.1146,
+   "sink_max": {
+    "hold": -0.01,
+    "descend": -0.08,
+    "settle": 0.35,
+    "unload": 2.3,
+    "climb": 2.3
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -23.082,
+    -4.816,
+    4.775,
+    6.604,
+    1.833,
+    1.102
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    1.5,
+    1.2,
+    2.0
+   ],
+   "arms_deg": [
+    -0.2,
+    0.0
+   ],
+   "away_mm": 14.4,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.54,
+    1.14,
+    14.67
+   ],
+   "angle_deg": 4.89,
+   "tries": 1,
+   "seconds": 4.04,
+   "ok": false,
+   "cam_work_mJ": 0.1272,
+   "sink_max": {
+    "hold": 0.21,
+    "descend": 0.05,
+    "settle": -0.04,
+    "unload": 2.3,
+    "climb": 2.3
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -6.417,
+    17.857,
+    -0.897,
+    32.342,
+    -3.853,
+    2.78
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.3,
+    0.8,
+    1.3
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 172.8,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 4.0,
+   "ok": true,
+   "cam_work_mJ": 0.5689,
+   "sink_max": {
+    "hold": 0.69,
+    "descend": 0.16,
+    "settle": -0.33,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    28.292,
+    -21.521,
+    2.708,
+    9.351,
+    2.298,
+    -2.554
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    1.1,
+    0.5,
+    1.8
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 4.8,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.43,
+    0.79,
+    4.98
+   ],
+   "angle_deg": 2.06,
+   "tries": 1,
+   "seconds": 4.14,
+   "ok": false,
+   "cam_work_mJ": 0.0422,
+   "sink_max": {
+    "hold": -0.14,
+    "descend": 0.5,
+    "settle": 0.37,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    20.323,
+    21.805,
+    1.752,
+    36.639,
+    -3.656,
+    1.395
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.6,
+    -1.5,
+    1.2,
+    2.4
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 14.5,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.86,
+    2.08,
+    14.45
+   ],
+   "angle_deg": 2.41,
+   "tries": 1,
+   "seconds": 4.05,
+   "ok": false,
+   "cam_work_mJ": 0.0753,
+   "sink_max": {
+    "hold": 0.41,
+    "descend": 0.12,
+    "settle": -0.04,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -28.429,
+    -4.136,
+    -0.746,
+    20.131,
+    -0.417,
+    3.253
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    1.6,
+    1.0,
+    2.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 2,
+   "seconds": 5.73,
+   "ok": true,
+   "cam_work_mJ": 0.3708,
+   "sink_max": {
+    "hold": 0.57,
+    "descend": 0.4,
+    "settle": 1.84,
+    "lift": 1.81,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    24.142,
+    -19.905,
+    -2.508,
+    23.956,
+    2.339,
+    -1.575
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.4,
+    0.7,
+    0.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 1.1,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.31,
+    -0.35,
+    0.61
+   ],
+   "angle_deg": 0.66,
+   "tries": 1,
+   "seconds": 3.84,
+   "ok": false,
+   "cam_work_mJ": 0.0428,
+   "sink_max": {
+    "hold": -0.07,
+    "descend": -0.22,
+    "settle": -0.07,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    9.09,
+    16.149,
+    0.015,
+    24.798,
+    4.587,
+    1.446
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.2,
+    1.2,
+    0.6,
+    2.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.1,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.76,
+   "ok": true,
+   "cam_work_mJ": 0.5751,
+   "sink_max": {
+    "hold": 0.53,
+    "descend": -0.02,
+    "settle": -0.42,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    2.093,
+    2.52,
+    -1.701,
+    12.108,
+    -2.288,
+    -2.155
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    -0.4,
+    1.1,
+    1.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 0.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.27,
+    -0.25,
+    0.5
+   ],
+   "angle_deg": 0.5,
+   "tries": 1,
+   "seconds": 3.96,
+   "ok": false,
+   "cam_work_mJ": 0.0451,
+   "sink_max": {
+    "hold": -0.12,
+    "descend": -0.35,
+    "settle": 0.46,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    5.111,
+    24.25,
+    3.971,
+    13.348,
+    0.036,
+    3.776
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.7,
+    1.6,
+    1.5,
+    3.1
+   ],
+   "arms_deg": [
+    -0.1,
+    -0.3
+   ],
+   "away_mm": 12.4,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.6,
+    1.76,
+    12.5
+   ],
+   "angle_deg": 5.97,
+   "tries": 1,
+   "seconds": 4.48,
+   "ok": false,
+   "cam_work_mJ": 0.1351,
+   "sink_max": {
+    "hold": 0.68,
+    "descend": 0.01,
+    "settle": 0.31,
+    "unload": 2.33,
+    "climb": 2.33
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -13.113,
+    -15.163,
+    -4.472,
+    21.629,
+    1.423,
+    -4.074
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    1.0,
+    0.8,
+    1.9,
+    1.4
+   ],
+   "arms_deg": [
+    -0.4,
+    -0.1
+   ],
+   "away_mm": 0.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.35,
+    -0.38,
+    0.72
+   ],
+   "angle_deg": 0.76,
+   "tries": 1,
+   "seconds": 3.81,
+   "ok": false,
+   "cam_work_mJ": 0.0182,
+   "sink_max": {
+    "hold": -0.22,
+    "descend": -0.29,
+    "settle": 0.61,
+    "unload": 2.33,
+    "climb": 2.33
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -1.789,
+    -12.33,
+    2.97,
+    26.422,
+    3.596,
+    0.186
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.5,
+    1.1,
+    1.2,
+    1.9
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 15.3,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.72,
+    0.49,
+    15.74
+   ],
+   "angle_deg": 2.28,
+   "tries": 1,
+   "seconds": 4.0,
+   "ok": false,
+   "cam_work_mJ": 0.0852,
+   "sink_max": {
+    "hold": 0.22,
+    "descend": -0.03,
+    "settle": -0.06,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    2.875,
+    -16.499,
+    0.763,
+    27.522,
+    -1.81,
+    -0.289
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 173.2,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "tries": 1,
+   "seconds": 3.87,
+   "ok": true,
+   "cam_work_mJ": 0.4965,
+   "sink_max": {
+    "hold": 0.02,
+    "descend": -0.17,
+    "settle": -0.3,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    13.873,
+    9.775,
+    -1.488,
+    10.012,
+    2.183,
+    -0.944
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.3,
+    0.7,
+    0.6,
+    1.0
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 0.8,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    0.21,
+    -0.21,
+    0.4
+   ],
+   "angle_deg": 0.42,
+   "tries": 1,
+   "seconds": 3.78,
+   "ok": false,
+   "cam_work_mJ": 0.0302,
+   "sink_max": {
+    "hold": -0.03,
+    "descend": -0.15,
+    "settle": -0.15,
+    "unload": 2.27,
+    "climb": 2.27
+   }
+  },
+  {
+   "task": "place",
+   "where": "overhang3",
+   "sample": [
+    -3.795,
+    8.212,
+    -4.829,
+    29.387,
+    1.175,
+    4.288
+   ],
+   "held": true,
+   "released": true,
+   "before": [
+    0.4,
+    0.9,
+    0.9,
+    1.6
+   ],
+   "arms_deg": [
+    -0.2,
+    -0.2
+   ],
+   "away_mm": 15.9,
+   "outcome": "caught: drone did not get away",
+   "err_mm": [
+    2.84,
+    -2.3,
+    16.01
+   ],
+   "angle_deg": 2.61,
+   "tries": 1,
+   "seconds": 3.78,
+   "ok": false,
+   "cam_work_mJ": 0.0753,
+   "sink_max": {
+    "hold": 0.83,
+    "descend": -0.09,
+    "settle": -0.1,
+    "unload": 2.28,
+    "climb": 2.28
+   }
+  }
+ ]
+}

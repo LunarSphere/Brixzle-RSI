@@ -1,0 +1,57 @@
+{
+ "label": "Bambu Studio command-line slice (gripper 1's X2D PLA Basic profile, 0.16 mm layers, 15% gyroid for bricks and station, 100% for the fork and coupons, tree supports where noted); not printed, not weighed. Plate 2 (TPU) was sliced with the PLA profile, so its time and grams are NOT a TPU estimate.",
+ "command": "BambuStudio --slice 0 --outputdir slice print/gripper3-4.3mf (g3_make_3mf.py writes the project)",
+ "plates": [
+  {
+   "plate": 1,
+   "filament_g": 35.86,
+   "print_time": "1h 46m 27s",
+   "objects": [
+    "fork-frame",
+    "coupon-gauge-bar",
+    "coupon-funnel-gauge"
+   ],
+   "warning": ""
+  },
+  {
+   "plate": 2,
+   "filament_g": 8.0,
+   "print_time": "34m 18s",
+   "objects": [
+    "stage",
+    "stage",
+    "stage-mirrored",
+    "stage-mirrored",
+    "coupon-leaf-strips"
+   ],
+   "warning": ""
+  },
+  {
+   "plate": 3,
+   "filament_g": 26.48,
+   "print_time": "2h 27m 34s",
+   "objects": [
+    "brick-funnel"
+   ],
+   "warning": ""
+  },
+  {
+   "plate": 4,
+   "filament_g": 26.38,
+   "print_time": "2h 26m 50s",
+   "objects": [
+    "brick-plain"
+   ],
+   "warning": ""
+  },
+  {
+   "plate": 5,
+   "filament_g": 63.67,
+   "print_time": "3h 14m 51s",
+   "objects": [
+    "station"
+   ],
+   "warning": ""
+  }
+ ]
+}
