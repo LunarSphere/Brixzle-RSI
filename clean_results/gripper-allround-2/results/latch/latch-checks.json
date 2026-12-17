@@ -1,0 +1,93 @@
+{
+ "label": "predicted from CAD volumes (PLA 1.24, TPU 1.21 (a guess), carbon, steel g/cm^3), not weighed",
+ "interference": {
+  "open, plunger out": [],
+  "closing, half": [],
+  "latched, carrying": [],
+  "pressed to the stop, closed": [],
+  "pressed to the stop, open": [
+   [
+    "P/lobe rod",
+    "latch/yoke",
+    0.709
+   ],
+   [
+    "M/lobe rod",
+    "latch/yoke",
+    0.709
+   ]
+  ]
+ },
+ "sweep": [],
+ "brick_clearance_mm": {
+  "spine": 6.36,
+  "heart plate": 1.51,
+  "rocker": 6.11,
+  "TPU strip": 7.1,
+  "yoke": 27.87,
+  "return spring": 35.47,
+  "pivot screw": 23.4,
+  "post rods": 4.32
+ },
+ "lobe_clearance_mm": 0.4,
+ "lobe_travel": {
+  "full": 2.747595264191645,
+  "close_drive": 2.3141798292340123,
+  "z_closed": -3.75,
+  "z_open": -6.497595264191645
+ },
+ "slot_height_mm": 2.948,
+ "lobe_y_range": [
+  -6.5,
+  -3.7541651245988517
+ ],
+ "mass_g": {
+  "frame/pin0": 0.068,
+  "frame/pin1": 0.068,
+  "frame/spine": 2.726,
+  "frame/hub0": 0.595,
+  "frame/hub1": 0.595,
+  "P/arm0": 0.956,
+  "P/arm1": 0.956,
+  "P/tie": 0.31,
+  "P/stub": 0.089,
+  "P/lobe rod": 0.31,
+  "P/nut0": 0.73,
+  "P/nut1": 0.73,
+  "M/arm0": 0.956,
+  "M/arm1": 0.956,
+  "M/tie": 0.28,
+  "M/stub": 0.104,
+  "M/lobe rod": 0.28,
+  "M/nut0": 0.73,
+  "M/nut1": 0.73,
+  "latch/heart plate": 0.843,
+  "latch/rocker": 0.355,
+  "latch/TPU strip": 0.057,
+  "latch/yoke": 0.247,
+  "latch/plunger rod": 0.354,
+  "latch/tip ball": 0.034,
+  "latch/return spring": 0.0,
+  "latch/pivot screw": 0.0,
+  "latch/post rods": 0.07,
+  "latch/return spring (steel compression spring, OD 4, 0.25 wire, 0.05 N/mm, a catalogue part)": 0.05,
+  "latch/M2 screw + nut (pivot)": 0.15,
+  "latch/steel tip pin 0.6 x 3.5": 0.007,
+  "latch/shim follower strip": 0.0
+ },
+ "mass_total_g": 14.336,
+ "heart_track": {
+  "left_channel": 1.3531,
+  "left_lobe": 1.3469000000000002,
+  "pocket": 1.0630000000000002,
+  "right_lobe": 1.0198,
+  "right_channel": 1.2562,
+  "pocket_depth": 1.0774,
+  "ceiling_gap": 0.8631
+ },
+ "heart_clearances": {
+  "over_ridge": 0.8276949999999985,
+  "pocket_gap": 0.8631,
+  "ceiling_to_wall": 1.1311874999999976
+ }
+}

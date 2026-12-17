@@ -42,6 +42,10 @@ Everything gripper 2 created, so it can be scrapped on its own. Gripper 1 (`clea
 | `fallback-g1/` | `gripper1-rubberband-and-base.3mf`, `stl/`, `step/`, `stls/` (lying as printed), `figures/` (assembly steps rendered from the CAD) |
 | `gripper2-fallback-assembly.mp4`, `gripper2-fallback-simulation.mp4` | The two videos (`*.mp4` is git-ignored in this repo, as gripper 1's `gripper-demo.mp4` is: they exist on disk only) |
 | `results/tg-K1-*.json`, `results/fallback-rubberband-*.json` | Copies of the iteration 36 to 38 runs and of the fallback's 48-per-case runs (seeds 9800, 9900) |
+| `g2_heart.py` | The heart-cam latch as a track and a sliding-contact follower (predicted, quasi-static 2D): the layout, thresholds, robustness, printed widths and clearances |
+| `g2_latch_cad.py`, `g2_latch_figure.py` | The latch module as cadquery parts in gripper 1's pin frame (spine with a wall, yoke with lost-motion slots, rocker, TPU strip, heart plate, plunger), interference, sweep, brick clearance, mass, export, and the layout figure |
+| `results/latch/` | `latch-checks.json` (interference, sweep, clearances, predicted masses), STL of the six printed parts, STEP of all but the heart plate, `g2_latch_layout.png` (the heart plate's STEP and the assembly STEP are 6 and 25 MB: `export(..., big=True)`) |
+| `results/heart-1.json`, `heart-5.json`, `heart-confirm-9810.json`, `heart-confirm-9910.json`, `g1-baseline-9810.json`, `g1-baseline-9910.json`, `rt-tip-*.json` | The heart-latch runs (seed 9200, 24 per case; fresh seeds 9810 and 9910, 48 per case) with gripper 1 on the same samples, and the release-toggle runs (iterations 40 to 45) |
 | `test_gripper2.py` | Tests |
 | `results/baseline-g1-tilt-seed7000.json` | Gripper 1 re-run with tilt (copy of `runs/gripper2-20261216T054608Z-baseline-g1-tilt/result.json`) |
 | `results/mip-check.json` | The MIP equation check: not reproduced |

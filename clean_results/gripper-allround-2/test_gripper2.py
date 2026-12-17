@@ -363,3 +363,66 @@ def test_the_chosen_track_is_the_one_in_the_heart_5_run():
     import g2_heart as H
     r = json.loads((R/"heart-5.json").read_text())
     assert all(abs(r["plunger"]["heart_track"][k] - v) < 1e-9 for k, v in dataclasses.asdict(H.Track()).items())
+
+
+# --- the heart-cam latch as CAD (g2_latch_cad) ---------------------------------------------------------------------------------------------
+
+def test_the_lobe_slot_matches_the_cam_events():
+    import g2_latch_cad as C
+    lt = C.lobe_travel()
+    assert C.slot_height() == pytest.approx(lt["full"] + 2.0 + C.R_CLOSE - C.R_OPEN)           # two rod radii plus the lost motion between the closing and opening events
+    assert lt["close_drive"] <= 3.0 - C.R_CLOSE - .2                                            # the stroke after the closing event (B 3.0) takes an open arm past the toggle barrier with 0.2 mm to spare
+    assert lt["z_closed"] - lt["z_open"] == pytest.approx(lt["full"])
+    y0, y1 = C.lobe_y_range()
+    assert min(abs(y0), abs(y1)) - 1.2 - 1.15 >= 1.0                                            # at least 1 mm of yoke between a slot and the rod's bore
+
+
+def test_the_lobe_rods_clear_the_other_arms_and_the_hubs():
+    import g2_latch_cad as C
+    assert C.lobe_clearance() >= .3                                                             # shapely, over the arm's whole travel
+    import design as D
+    assert C.arm_profile2().geom_type == "Polygon" and C.arm_profile2().area > D.arm_profile(D.Params()).area
+
+
+def test_the_track_maps_to_the_rockers_arc():
+    import math
+    import g2_latch_cad as C
+    x, z = C.polar(0.0, 0.0)
+    assert math.hypot(x - C.PIV[0], z - C.PIV[1]) == pytest.approx(C.R_OUT)
+    x1, z1 = C.polar(0.0, 26.0*math.radians(10.0))                                              # 10 deg of arc: the tip's start is 10 deg from straight down, so this is straight down
+    assert x1 == pytest.approx(C.PIV[0]) and z1 == pytest.approx(C.PIV[1] - C.R_OUT)
+    for r in (0.0, 1.5, 3.0):                                                                   # the rocker's angle gives the track's s: s = 26 atan(r / 4) mm
+        assert math.radians(C.phi_of_r(r))*C.R_OUT == pytest.approx(__import__("g2_heart").s_of_r(r))
+
+
+def test_recorded_latch_checks_have_no_collisions_and_the_weight_is_known():
+    r = json.loads((R/"latch"/"latch-checks.json").read_text())
+    assert all(v == [] for k, v in r["interference"].items() if k != "pressed to the stop, open")      # the one listed state is the slot working: the plunger at the stop with the arms still open
+    assert r["interference"]["pressed to the stop, open"] and all(h[0].endswith("lobe rod") and h[1] == "latch/yoke" for h in r["interference"]["pressed to the stop, open"])
+    assert r["sweep"] == []
+    assert min(v for k, v in r["brick_clearance_mm"].items()) >= 1.0
+    assert r["lobe_clearance_mm"] >= .3 and "predicted" in r["label"] and "not weighed" in r["label"]
+    assert r["mass_total_g"] > 13.0
+
+
+def test_the_latch_files_are_exported():
+    for n in ("g2_spine", "g2_heart_plate", "g2_rocker", "g2_tpu_strip", "g2_yoke", "g2_tip_ball"):
+        assert (R/"latch"/f"{n}.stl").stat().st_size > 1000
+        if n != "g2_heart_plate":
+            assert (R/"latch"/f"{n}.step").stat().st_size > 1000
+
+
+@pytest.mark.parametrize("name,seed,expect", [
+    ("heart-confirm-9810", 9810, {"pickup:station": 45, "place:stack": 47, "place:overhang1": 44, "place:overhang2": 45, "place:overhang3": 44}),
+    ("heart-confirm-9910", 9910, {"pickup:station": 46, "place:stack": 44, "place:overhang1": 45, "place:overhang2": 46, "place:overhang3": 44}),
+    ("g1-baseline-9810", 9810, {"pickup:station": 48, "place:stack": 44, "place:overhang1": 42, "place:overhang2": 44, "place:overhang3": 44}),
+    ("g1-baseline-9910", 9910, {"pickup:station": 48, "place:stack": 45, "place:overhang1": 42, "place:overhang2": 43, "place:overhang3": 44}),
+])
+def test_recorded_heart_confirms_and_their_gripper1_baselines_match_iterations_md(name, seed, expect):
+    r = json.loads((R/f"{name}.json").read_text())
+    assert r["seed"] == seed and {k: v["ok"] for k, v in r["summary"].items()} == expect and all(v["n"] == 48 for v in r["summary"].values()) and "uncalibrated" in r["label"]
+    text = (R/"ITERATIONS.md").read_text()
+    if name.startswith("heart"):
+        assert r["plunger"]["heart"] is True and r["plunger"].get("dwell_s", 0.) == 0.
+        pooled = {k: sum(json.loads((R/f"heart-confirm-{s}.json").read_text())["summary"][k]["ok"] for s in (9810, 9910)) for k in expect}
+        assert list(pooled.values()) == [91, 91, 89, 91, 88] and all(f"| {v} (" in text for v in pooled.values())
