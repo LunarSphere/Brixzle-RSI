@@ -29,16 +29,41 @@ import g2_heart as H  # noqa: E402
 import g2_plunger as P  # noqa: E402
 import g2_plunger_eval as EV  # noqa: E402
 import g2_sim as G  # noqa: E402
+import g2_heart_assembly_video as V  # noqa: E402
+import g2_latch_cad as L  # noqa: E402
+from brixzle.engine.sim.scene import _mesh  # noqa: E402
+import xml.etree.ElementTree as ET  # noqa: E402
+from scipy.spatial.transform import Rotation as R  # noqa: E402
 from g2_tabs import Flight  # noqa: E402
 
 HERE = Path(__file__).parent
 RES = HERE/"results"/"heart-confirm-9810.json"
 FPS, RECORD_S = 30, .008
-PANEL = (520, 500); TRK = 260
-VIEWS = (("wide", 210, -14, None), ("close-up", 35, -12, .16))
+PANEL = (440, 500); TRK = 260
+VIEWS = (("wide", 210, -14, None), ("close-up", 35, -12, .16), ("latch, from +y", 270, -10, .13))
+
+
+_OVERLAY = []
+
+
+def overlay_parts():
+    """The CAD of gripper 2 (arms with tabs, lobe rods, spine with a wall, yoke, rocker, strip, heart plate, plunger) in the drone frame, built once."""
+    if not _OVERLAY:
+        _OVERLAY.extend((g, n, m, c) for g, n, m, c in V.solids())
+    return _OVERLAY
 
 
 class Rec(P.PlungerSim):
+    def _bodies(self, asset, world):
+        """The sim's own bodies, then the CAD parts as visual-only mocap bodies (no mass, no contact): drawn in place of gripper 1's visuals, moved at render time."""
+        super()._bodies(asset, world)
+        for i, (g, n, mesh, rgba) in enumerate(overlay_parts()):
+            if n == "return spring":
+                continue
+            _mesh(asset, f"g2v{i}", mesh.vertices, mesh.faces)
+            b = ET.SubElement(world, "body", name=f"g2v{i}", mocap="true", pos="0 0 0")
+            ET.SubElement(b, "geom", type="mesh", mesh=f"g2v{i}", rgba=" ".join(map(str, rgba)), mass="0", group="2", contype="0", conaffinity="0")
+
     def _step(self, frames, i, phase):
         P.PlungerSim._step(self, None, i, phase)
         if frames is not None and i % max(1, round(RECORD_S/self.m.opt.timestep)) == 0:
@@ -56,8 +81,31 @@ def build(where, latched, cfg):
             s.m.geom_rgba[g] = .62, .64, .68, 1
         elif name.startswith("lever"):
             s.m.geom_group[g] = 2; s.m.geom_rgba[g] = .25, .65, .35, 1
+    for g in range(s.m.ngeom):                         # gripper 1's own visual meshes (group 2, "see_frame_*", "see_P_*", "see_M_*") give way to the CAD of gripper 2
+        mesh = s.m.geom_dataid[g]
+        if s.m.geom_group[g] == 2 and mesh >= 0 and any(s.m.mesh(mesh).name.startswith(f"see_{b}_") for b in ("frame", "P", "M")):
+            s.m.geom_rgba[g, 3] = 0.
     s.m.vis.headlight.ambient[:] = .4
     return s
+
+
+def pose_overlay(s, rr):
+    """Put the CAD parts where the sim's drone, arms and plunger are: the drone's pose, the arms' hinge angles, the plunger's retraction rr (mm)."""
+    m, d = s.m, s.d; pos = d.qpos[s.q:s.q+3].copy(); rd = R.from_quat(np.roll(d.qpos[s.q+3:s.q+7], -1))
+    ang = {"P": float(d.qpos[s.arms[0]]), "M": -float(d.qpos[s.arms[1]])}
+    cx = np.array([0., 0., V.PIN_Z*1e-3]); piv = np.array([(L.PIV[0] - V.XC)*1e-3, 0., (L.PIV[1] + V.PIN_Z)*1e-3]); phi = L.phi_of_r(rr)
+    for i, (g, n, mesh, rgba) in enumerate(overlay_parts()):
+        if n == "return spring":
+            continue
+        mid = m.body(f"g2v{i}").mocapid[0]; rot, c, sh = R.identity(), np.zeros(3), np.zeros(3)
+        if g in ("P", "M"):
+            rot, c = R.from_rotvec([ang[g], 0, 0]), cx
+        elif n in ("yoke", "plunger rod", "tip ball"):
+            sh = np.array([0., 0., rr*1e-3])
+        elif n in ("rocker", "TPU strip"):
+            rot, c = R.from_rotvec([0, math.radians(phi), 0]), piv
+        loc = c - rot.apply(c) + sh
+        d.mocap_pos[mid] = pos + rd.apply(loc); d.mocap_quat[mid] = np.roll((rd*rot).as_quat(), 1)
 
 
 def font(size):
@@ -103,14 +151,16 @@ def render(s, frames, title, outcome, t):
     r = mujoco.Renderer(s.m, PANEL[1], PANEL[0]); opt = mujoco.MjvOption(); opt.geomgroup[:] = 0; opt.geomgroup[0] = opt.geomgroup[2] = 1
     cam = mujoco.MjvCamera(); out = []; trail = []
     for k, (phase, q, (hp, rr, cmd, sink)) in enumerate(frames):
-        s.d.qpos[:] = q; mujoco.mj_forward(s.m, s.d); trail.append((float(hp[0]), float(hp[1]))); trail = trail[-60:]
+        s.d.qpos[:] = q; pose_overlay(s, rr); mujoco.mj_forward(s.m, s.d); trail.append((float(hp[0]), float(hp[1]))); trail = trail[-60:]
         drone = s.d.qpos[s.q:s.q+3].copy(); arms = np.degrees(s.d.qpos[s.arms]); tiles = []
         for name, az, el, dist in VIEWS:
             cam.lookat[:] = drone + [0, 0, (s.p.pin_z - 12)*G.MM if dist else -.03]; cam.azimuth, cam.elevation = az, el
+            if name.startswith("latch"):                                          # the latch hangs on the +y side, centred 15 mm along, 12 across, 44 under the motor plane
+                cam.lookat[:] = drone + R.from_quat(np.roll(s.d.qpos[s.q+3:s.q+7], -1)).apply([.015, .012, -.044])
             cam.distance = dist or (.5 if s.where == "station" else .42)
             r.update_scene(s.d, cam, opt); tl = Image.fromarray(r.render().copy()); label(tl, name, 16, (10, 8)); tiles.append(tl)
         tiles.append(track_panel(trail, rr, cmd, t))
-        img = Image.new("RGB", (PANEL[0]*2 + TRK, PANEL[1] + 96), (20, 22, 26)); x = 0
+        img = Image.new("RGB", (PANEL[0]*3 + TRK, PANEL[1] + 96), (20, 22, 26)); x = 0
         for tl in tiles:
             img.paste(tl, (x, 0)); x += tl.width
         cap = CAPTION.get(phase, phase)
