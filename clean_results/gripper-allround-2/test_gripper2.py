@@ -310,3 +310,56 @@ def test_the_report_pools_the_two_seeds_as_the_result_files_do():
     for ok in tot.values():
         assert f"{ok}/96" in text
     assert E.wilson(90, 96)[0] == pytest.approx(.870, abs=.001)
+
+
+# --- the heart-cam latch (g2_heart) --------------------------------------------------------------------------------------------------------
+
+def test_the_heart_track_toggles_on_every_full_press():
+    import g2_heart as H
+    assert [s for s, _, _ in H.cycle(cycles=6)] == ["L", "E", "L", "E", "L", "E"]
+
+
+def test_the_heart_track_toggles_only_near_the_end_of_the_stroke():
+    import g2_heart as H
+    th = H.thresholds_coarse(H.Track())
+    assert th["E"] is not None and th["L"] is not None
+    assert min(th.values()) >= 2.6 and max(th.values()) <= H.B_STROKE - .1        # above a settle spike (the sim's peaks reach r 2.3), below the stop
+    for k, stay in ((0, "E"), (1, "L")):
+        for r in (1.0, 2.0, 2.4):
+            assert H._after(H.Track(), k, r) == stay, (k, r)
+
+
+def test_the_follower_rests_in_the_pocket_after_the_latching_press():
+    import g2_heart as H
+    f = H.Follower(H.Track(), -2.1); H.press(f, H.B_STROKE)
+    assert abs(f.p[1] - H.s_of_r(H.L_REST)) < .05 and H.r_of_s(f.p[1]) > H.L_REST - .03        # the plunger cannot extend below L while latched
+
+
+def test_the_heart_track_is_printable():
+    import g2_heart as H
+    p = H.printed(); c = H.clearances()
+    assert min(p["left_channel"], p["right_channel"], p["pocket"]) >= 1.0 and min(p["left_lobe"], p["right_lobe"]) >= .8 and p["pocket_depth"] >= .8
+    assert c["over_ridge"] >= .5 and c["pocket_gap"] >= .6 and c["ceiling_to_wall"] >= .5
+
+
+def test_the_heart_track_survives_a_tip_that_starts_off_centre():
+    import g2_heart as H
+    r = H.robustness(trials=4)
+    assert r["full"] == 1. and r["short"] == 1.
+
+
+@pytest.mark.parametrize("name,expect,B", [
+    ("heart-1", {"pickup:station": 22, "place:stack": 23, "place:overhang1": 20, "place:overhang2": 21, "place:overhang3": 20}, 2.3),
+    ("heart-5", {"pickup:station": 24, "place:stack": 24, "place:overhang1": 22, "place:overhang2": 21, "place:overhang3": 21}, 3.0),
+])
+def test_recorded_heart_runs_match_iterations_md(name, expect, B):
+    r = json.loads((R/f"{name}.json").read_text())
+    assert {k: v["ok"] for k, v in r["summary"].items()} == expect and all(v["n"] == 24 for v in r["summary"].values()) and r["seed"] == 9200
+    assert r["kind"] == "kin" and r["plunger"]["heart"] is True and r["plunger"]["B"] == B and r["plunger"].get("dwell_s", 0.) == 0. and "uncalibrated" in r["label"]
+
+
+def test_the_chosen_track_is_the_one_in_the_heart_5_run():
+    import dataclasses
+    import g2_heart as H
+    r = json.loads((R/"heart-5.json").read_text())
+    assert all(abs(r["plunger"]["heart_track"][k] - v) < 1e-9 for k, v in dataclasses.asdict(H.Track()).items())

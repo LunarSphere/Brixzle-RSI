@@ -49,6 +49,8 @@ class Plunger:
     release_toggle: bool = False   # no latch: the arms' state is the memory. A press past r_arm arms the cam; when the plunger comes back down through r_fire (the drone lifts off) the cam toggles the arms (closed <-> open)
     r_arm: float = 1.6
     r_fire: float = 1.2
+    heart: bool = False   # the latch is the heart-cam track of g2_heart (a follower driven by the plunger through the rocker); no dwell, no flags: the slot's geometry decides which event can fire
+    heart_track: dict = None   # overrides for g2_heart.Track
     r_drop: float = 0.   # > 0: fire when r falls this far below its peak since arming (ignores r_fire)
     toggle: tuple = None    # (a_y, a_z, b_y, b_z, k N/mm, L0 mm): an over-centre steel spring on each arm hinge (g2_toggle.Toggle); its torque is added to the arms and stores the opening energy
     toggle_margin: float = 2.   # deg: with a toggle the cam drives only until the arm is this far past the barrier on the target side; the spring finishes the swing
@@ -62,23 +64,36 @@ class PlungerSim(TabSim):
             from g2_toggle import Toggle
             self._tg = Toggle(*plunger.toggle); ths = np.linspace(0, plunger.open_deg, 301); self._tg_barrier = float(ths[int(np.argmax(self._tg.energy(ths)))])
         self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []; self.sink_max = {}; self.driving = False; self.press_t0 = None; self.armed_open = False; self.armed = False; self._hold_t0 = None; self.peak = 0.
+        self.hf = None
+        if plunger.heart:
+            import g2_heart as H
+            self.hf = H.Follower(H.Track(**(plunger.heart_track or {})))
         super().__init__(Tab(depth=0), **kw)
 
     def r_now(self):
-        p = self.pl; return float(np.clip(max(self.rest, self.sink_rel() - p.c), 0., p.B))
+        p = self.pl
+        if self.hf is not None:
+            import g2_heart as H
+            return float(np.clip(H.r_of_s(self.hf.p[1]), 0., p.B))
+        return float(np.clip(max(self.rest, self.sink_rel() - p.c), 0., p.B))
 
     def theta_cmd(self, r):
         p = self.pl; u = np.clip((r - p.r1)/(p.r2 - p.r1), 0., 1.); return np.radians(p.open_deg)*(1 - u)
 
     def _step(self, frames, i, phase):
         p, m, d = self.pl, self.m, self.d
+        if self.hf is not None:
+            import g2_heart as H
+            self.hf.move_to(H.s_of_r(float(np.clip(self.sink_rel() - p.c, 0., p.B))))
         r = self.r_now()
         self.sink_max[phase] = max(self.sink_max.get(phase, -9.), self.sink_rel())
         if r < p.B - 1e-6:
             self.press_t0 = None
         elif self.press_t0 is None:
             self.press_t0 = d.time
-        if p.release_toggle:
+        if p.heart:
+            pass                                                    # the latch is the track
+        elif p.release_toggle:
             if r >= p.r_arm:
                 if self._hold_t0 is None:
                     self._hold_t0 = d.time
@@ -106,9 +121,9 @@ class PlungerSim(TabSim):
         if p.release_toggle:
             pass
         elif p.lost_motion:
-            if r > self.last_r and self.last_r < p.r_close <= r:
+            if r > self.last_r and self.last_r < p.r_close <= r and (not p.heart or not self.cmd):
                 self.cmd = True; self.driving = True
-            elif r < self.last_r and self.last_r > p.r_open >= r and (self.armed_open or not p.open_after_unlatch):
+            elif r < self.last_r and self.last_r > p.r_open >= r and (self.armed_open or not p.open_after_unlatch) and (not p.heart or self.cmd):
                 self.cmd = False; self.driving = True; self.armed_open = False
             self.last_r = r
             th = 0. if self.cmd else np.radians(p.open_deg)

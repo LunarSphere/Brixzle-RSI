@@ -40,6 +40,8 @@ def _sim(kind, where, latched):
 
 
 def reset(s, latched):
+    if s.hf is not None:
+        s.hf.reset(latched)
     s.cam_work = 0.; s.armed = False; s._hold_t0 = None; s.rest = s.pl.latch if latched else 0.; s.pressed = False; s.cmd = latched; s.last_r = 0.; s.log = []; s.sink_max = {}; s.driving = False; s.press_t0 = None; s.armed_open = False
 
 
