@@ -14,8 +14,15 @@ from pathlib import Path
 import subprocess
 import time
 
+import os
+
 import g2_evaluate as E
 import g2_sim as G
+
+if os.environ.get("G2_PLATE") == "rubberband":          # gripper 1 with gripper 2's rubber-band mount plate (g2_mount.py): patched in before any mass property is computed; the environment reaches the spawned workers
+    import design as _D
+    import g2_mount as _M
+    _D.plate_solid = lambda p: _M.plate_solid()
 
 DRONE = dict(att=(.2, 4e-3))
 FLIGHT = dict(unload_s=.5)
@@ -52,7 +59,7 @@ def main():
         by.setdefault((r["task"], r["where"]), []).append(r)
     summ = {f"{k[0]}:{k[1]}": {"ok": sum(r["ok"] for r in v), "n": len(v), "wilson95": E.wilson(sum(r["ok"] for r in v), len(v)),
                               "outcomes": {o: sum(r["outcome"] == o for r in v) for o in sorted({r["outcome"] for r in v})}} for k, v in by.items()}
-    res = {"label": "simulated, uncalibrated contact; gripper 1 (no plunger), same samples as g2_plunger_eval.py", "commit": git, "seed": a.seed, "n": a.n, "flight": flight, "drone": DRONE,
+    res = {"label": "simulated, uncalibrated contact; gripper 1 (no plunger), same samples as g2_plunger_eval.py", "plate": os.environ.get("G2_PLATE", "gripper 1 screw plate"), "commit": git, "seed": a.seed, "n": a.n, "flight": flight, "drone": DRONE,
            "seconds": round(time.time() - t, 1), "summary": summ, "rows": rows}
     (out/"result.json").write_text(json.dumps(res, indent=1, default=float, allow_nan=False))
     for k, v in summ.items():

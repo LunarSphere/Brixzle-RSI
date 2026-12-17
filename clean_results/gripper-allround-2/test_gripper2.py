@@ -188,3 +188,114 @@ def test_confirm_9700_and_its_gripper1_baseline_match_their_summaries():
             rows = [x for x in r["rows"] if x["task"] == task and x["where"] == where]
             assert s["n"] == len(rows) == 48 and s["ok"] == sum(x["ok"] for x in rows)
         assert [r["summary"][k]["ok"] for k in ("pickup:station", "place:stack", "place:overhang1", "place:overhang2", "place:overhang3")] == counts
+
+
+# --- the energy store and the memory question (goal of 2026-12-16, steps 1 and 2) ----------------------------------------------------
+
+def test_press_work_and_the_chosen_toggle_spring():
+    import g2_energy as E
+    w = E.press_work_mJ()
+    assert w["brick weight (placement unload, as simulated)"]["work_mJ"] == pytest.approx(.556, abs=.01)           # the figure in ITERATIONS.md
+    assert w["drone + gripper, motors off (pickup landing)"]["work_mJ"] == pytest.approx(1.16, abs=.02)
+    n = E.toggle_numbers()
+    assert 4. < n["barrier_deg"] < 8.                                       # over-centre, near the closed end
+    assert 0.3 < n["closed_hold_Nmm"] <= .5 + .01                           # the soft hold the sim assumed (at most 0.5 mN m)
+    assert n["open_hold_Nmm"] > .9                                          # it pushes the arms open
+    assert n["spring_len_mm"][1] < E.CHOSEN.L0 - 4                          # a compression spring (never stretched) with room to move, not the rejected extension spring
+    assert n["to_close_barrier_mJ"] < w["drone + gripper, motors off (pickup landing)"]["work_mJ"]       # the landing press can charge it
+
+
+def test_a_push_toggle_without_memory_squeezes_the_arm():
+    import g2_prong as P
+    s = P.scan(n=600, seed=1)
+    assert s["both"] > 0 and s["squeezed_when_both"] == s["both"]           # whenever one stroke can close an open arm and open a closed one, it jams the arm between the prongs
+    assert s["closes_open_arm"] < s["opens_closed_arm"]
+
+
+def test_the_plunger_sim_adds_the_toggle_torque_and_counts_cam_work():
+    import g2_plunger as P
+    sim = P.PlungerSim(P.Plunger(toggle=(8, 6, 5, 3, .05, 10.), drive_until=True, hold_Nm=0.), where="stack")
+    assert sim._tg is not None and sim._tg_barrier == pytest.approx(5.9, abs=.2) and sim.cam_work == 0.
+    assert P.PlungerSim(P.Plunger(), where="stack")._tg is None
+
+
+R = Path(__file__).parent/"results"
+
+
+@pytest.mark.parametrize("name, expect", [
+    ("tg-K1-k1", {"pickup:station": 23, "place:stack": 24, "place:overhang1": 23, "place:overhang2": 22, "place:overhang3": 23}),
+    ("tg-K1-k2", {"pickup:station": 24, "place:stack": 23, "place:overhang1": 22, "place:overhang2": 22, "place:overhang3": 23}),
+    ("tg-K1-Tc2-To1", {"pickup:station": 24, "place:stack": 14, "place:overhang1": 9, "place:overhang2": 8, "place:overhang3": 6}),
+    ("tg-K1-To2-ut0.5", {"place:stack": 23, "place:overhang1": 23, "place:overhang2": 22, "place:overhang3": 23}),
+    ("tg-K1-To1.6-ut0.7", {"place:stack": 23, "place:overhang1": 21, "place:overhang2": 19, "place:overhang3": 20}),
+])
+def test_recorded_toggle_runs_match_iterations_md(name, expect):
+    r = json.loads((R/f"{name}.json").read_text())
+    assert {k: v["ok"] for k, v in r["summary"].items()} == expect and all(v["n"] == 24 for v in r["summary"].values()) and r["seed"] == 9200
+    assert r["plunger"]["toggle"] == [8, 6, 5, 3, .05 if name != "tg-K1-k2" else .1, 10.0]
+    assert "uncalibrated" in r["label"] and all("cam_work_mJ" in x for x in r["rows"])
+
+
+def test_the_press_limited_cam_run_used_the_caps_in_the_text():
+    r = json.loads((R/"tg-K1-Tc2-To1.json").read_text())
+    assert r["plunger"]["T_Nm"] == .002 and r["plunger"]["T_open_Nm"] == .001
+    ut = json.loads((R/"tg-K1-To2-ut0.5.json").read_text())["flight"]
+    assert ut["unload_thrust"] == .5 and ut["unload_s"] == .8
+
+
+def test_the_flight_has_an_unload_thrust_that_defaults_to_the_hover_thrust():
+    import g2_sim as G
+    assert G.Flight().unload_thrust == 1. and G.Flight(unload_thrust=.5).unload_thrust == .5
+
+
+# --- the fallback: gripper 1 with the rubber-band plate (gripper 2's mount) --------------------------------------------------------------
+
+def test_the_rubber_band_plate_has_no_hole_under_3_mm_and_fits_the_drone():
+    import g2_mount as M
+    c = M.checks()
+    assert c["smallest_hole_mm"] >= 3. and c["thinnest_wall_mm"] >= .8                     # no printed hole under 3 mm; every wall at least 0.8 mm
+    assert c["plate_to_frame_mm"] > 1.0                                                    # the plate body clears the Crazyflie frame mesh (the pads touch it on purpose)
+    assert abs(c["pad_top_z"] - c["board_underside_z"]) < .1 and c["bounds_mm"][0][2] == -5. # the pads end 0.05 mm under the board
+    assert c["mass_g"] == pytest.approx(1.95, abs=.02)
+
+
+def test_the_fallback_weight_is_computed_from_the_cad_and_is_inside_both_limits():
+    import g2_fallback as F
+    t = F.mass_table()
+    assert t["gripper_ok"] and t["total_ok"]
+    assert t["gripper_g"] == pytest.approx(12.77, abs=.05) and t["total_g"] == pytest.approx(37.42, abs=.05)
+    assert t["parts_g"]["plate"] == pytest.approx(1.95, abs=.02)
+
+
+def test_the_fallback_files_exist_and_the_3mf_holds_the_new_plate():
+    import zipfile
+    d = Path(__file__).parent/"fallback-g1"
+    for n in ("gripper-plate", "gripper-arm", "gripper-hub", "gripper-spine", "base-plate", "base-rib", "base-nest", "base-see-saw", "base-see-saw-stand"):
+        assert list((d/"stl").glob(f"{n}-x*.stl")) and list((d/"step").glob(f"{n}-x*.step")), n
+    z = zipfile.ZipFile(d/"gripper1-rubberband-and-base.3mf")
+    cfg = z.read("Metadata/model_settings.config").decode()
+    assert "gripper-plate" in cfg and cfg.count("<plate>") == 4
+    for n in ("ASSEMBLY.md", "SHOPPING_LIST.md", "BENCH_PLAN.md", "REPORT.md"):
+        assert (Path(__file__).parent/n).exists(), n
+
+
+@pytest.mark.parametrize("seed, expect", [(9800, [48, 46, 45, 44, 44]), (9900, [47, 46, 45, 43, 45])])
+def test_recorded_fallback_runs_match_the_report(seed, expect):
+    r = json.loads((R/f"fallback-rubberband-{seed}.json").read_text())
+    assert r["plate"] == "rubberband" and r["seed"] == seed and r["n"] == 48 and "uncalibrated" in r["label"]
+    order = ["pickup:station", "place:stack", "place:overhang1", "place:overhang2", "place:overhang3"]
+    assert [r["summary"][k]["ok"] for k in order] == expect
+    assert r["flight"] == {"unload_s": .8, "creep": .02, "creep_s": .3} and r["drone"]["att"] == [.2, .004]
+
+
+def test_the_report_pools_the_two_seeds_as_the_result_files_do():
+    import g2_evaluate as E
+    tot = {}
+    for seed in (9800, 9900):
+        for k, v in json.loads((R/f"fallback-rubberband-{seed}.json").read_text())["summary"].items():
+            tot[k] = tot.get(k, 0) + v["ok"]
+    assert tot == {"pickup:station": 95, "place:stack": 92, "place:overhang1": 90, "place:overhang2": 87, "place:overhang3": 89}
+    text = (Path(__file__).parent/"REPORT.md").read_text()
+    for ok in tot.values():
+        assert f"{ok}/96" in text
+    assert E.wilson(90, 96)[0] == pytest.approx(.870, abs=.001)

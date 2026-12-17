@@ -45,12 +45,19 @@ class Plunger:
     open_after_unlatch: bool = False   # the cam's open drive sits on the exit path: it fires (on r falling through r_open) only after a press that unlatched the plunger, so a rebound at pickup cannot open the arms
     dwell_s: float = 0.     # the press gate: the latch toggles only after the plunger has been held at its stop this long (a dashpot or slow pawl in a real latch); a settle spike is shorter than the unload press
     rearm_h: float = -1.    # >= 0 (with `rearm` set it applies to the latched state only): armed again only once the press has been released by this much, measured on the sink (sink - c < B - rearm_h), so a rebound of the drone cannot toggle twice; the latch needs a lockout for that
+    T_open_Nm: float = -1.  # >= 0: the largest cam torque for OPENING an arm (the press is the brick's weight 0.24 N on a 4 mm lever arm at a placement, about 1 mN m); T_Nm stays the closing cap (the landing presses with the drone's weight, about 2 mN m)
+    toggle: tuple = None    # (a_y, a_z, b_y, b_z, k N/mm, L0 mm): an over-centre steel spring on each arm hinge (g2_toggle.Toggle); its torque is added to the arms and stores the opening energy
+    toggle_margin: float = 2.   # deg: with a toggle the cam drives only until the arm is this far past the barrier on the target side; the spring finishes the swing
     rearm: float = -1.      # >= 0: the push-push is armed again only once r is back within `rearm` of its new rest (extended) or below the midpoint of the latch step (latched): a bounce cannot toggle twice. < 0: armed once r < B - 1
 
 
 class PlungerSim(TabSim):
     def __init__(self, plunger=Plunger(), **kw):
-        self.pl = plunger; self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []; self.sink_max = {}; self.driving = False; self.press_t0 = None; self.armed_open = False
+        self.pl = plunger; self.cam_work = 0.; self._tg = None
+        if plunger.toggle:
+            from g2_toggle import Toggle
+            self._tg = Toggle(*plunger.toggle); ths = np.linspace(0, plunger.open_deg, 301); self._tg_barrier = float(ths[int(np.argmax(self._tg.energy(ths)))])
+        self.cmd = plunger.latch > 0 and plunger.start_latched; self.last_r = 0.; self.rest = plunger.latch if plunger.start_latched else 0.; self.pressed = False; self.log = []; self.sink_max = {}; self.driving = False; self.press_t0 = None; self.armed_open = False
         super().__init__(Tab(depth=0), **kw)
 
     def r_now(self):
@@ -82,13 +89,19 @@ class PlungerSim(TabSim):
             th = self.theta_cmd(r)
         if p.drive_until and self.driving:
             qs = [d.qpos[m.jnt_qposadr[m.joint(k).id]] for k in "PM"]
-            if (max(qs) < np.radians(1.5)) if self.cmd else (min(qs) > np.radians(p.open_deg - 1.5)):
+            if self._tg is not None:
+                done = (max(qs) < np.radians(self._tg_barrier - p.toggle_margin)) if self.cmd else (min(qs) > np.radians(self._tg_barrier + p.toggle_margin))
+            else:
+                done = (max(qs) < np.radians(1.5)) if self.cmd else (min(qs) > np.radians(p.open_deg - 1.5))
+            if done:
                 self.driving = False
         for j in "PM":
             a = m.jnt_dofadr[m.joint(j).id]; q = d.qpos[m.jnt_qposadr[m.joint(j).id]]
             slack = self.cmd and p.free_closed_deg >= 0 and max(d.qpos[m.jnt_qposadr[m.joint(k).id]] for k in "PM") < np.radians(p.free_closed_deg)
             lim = p.hold_Nm if (p.drive_until and not self.driving) else p.T_Nm
-            d.qfrc_applied[a] = 0. if slack else float(np.clip(p.kp*(th - q) - p.kd*d.qvel[a], -lim, lim))
+            cam = 0. if slack else float(np.clip(p.kp*(th - q) - p.kd*d.qvel[a], -lim, (min(lim, p.T_open_Nm) if p.T_open_Nm >= 0 else lim)))
+            self.cam_work += max(0., cam*d.qvel[a])*m.opt.timestep
+            d.qfrc_applied[a] = cam + (float(self._tg.torque(np.degrees(q)))*1e-3 if self._tg is not None else 0.)
         over = (self.sink_rel() - p.c - p.B)/1000.
         if p.stop and over > 0:
             d.xfrc_applied[self.b, 2] += max(0., p.k_stop*over - p.b_stop*d.qvel[self.v+2])

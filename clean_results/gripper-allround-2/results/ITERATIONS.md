@@ -438,3 +438,45 @@ Failures. Pickup: two with the arms still 10 to 15 deg open after the rest at pi
 1. Design the energy store and the latch in `g2_graph.py` against the requirement list above (the energy shortfall is the first thing to settle, since without it the cam cannot open the arms).
 2. Pickup at pitch 4 to 5 deg: arms 10 to 15 deg open at rest on some tilted landings.
 3. Only if the latch design works: CAD, 3mf, ASSEMBLY, SHOPPING_LIST, BENCH_PLAN, REPORT and a video (step 5 of the goal).
+
+---
+
+# Iterations 35 to 39: the energy store and the memory question (goal file `NEXT_GOAL.md`, steps 1 and 2; 5 of the 15 allowed design iterations)
+
+All numbers are simulated, uncalibrated contact (ideal plunger, latch and cam) or predicted, quasi-static 2D, as labelled. Seed 9200, 24 per case, the 9700 config (`c` -0.5, `B` 2.3, latch 1.8, `r_close` 0.6, `r_open` 1.5, rearm 0.3 / 1.5, `b_stop` 10, `k_stop` 300, `dwell_s` 0.2, `open_after_unlatch`, station down -6, unload 0.8 s, creep 0.02 m/s for 0.3 s) unless said otherwise.
+
+## Iteration 35: the energy budget and the over-centre spring on paper (`g2_energy.py`, test `test_press_work_and_the_chosen_toggle_spring`)
+
+Predicted, quasi-static 2D. What a press can put in (force over the 2.3 mm stroke): brick weight alone (the sim's unload: the thrust carries the empty drone) 0.242 N = **0.556 mJ**; drone and gripper with the motors off (the pickup landing) 0.505 N = **1.161 mJ**; all three with the motors off 0.747 N = 1.717 mJ. The arms need about 1 to 2 mN m per hinge to open in the sim (iterations 31 to 34).
+The memory element for the opening energy is an over-centre steel compression spring on each hinge (`g2_toggle.Toggle`). A grid search over post positions, rate and free length (compression only, not stretched, post moves of 0.3 mm must not change the sign of the hold) gave **K1: post A (8, 6), post B (5, 3) in the pin frame, 0.05 N/mm, 10 mm free, squeezed to 4.2 to 5.2 mm**: barrier at 5.9 deg, hold 0.41 mN m closed (inside the sim's soft hold of at most 0.5), 1.08 mN m pushing open at the stop. Crossing the barrier from closed costs 0.04 mJ for both hinges; closing against the spring costs **0.57 mJ** for both (charged by the landing press, which can give 1.16 mJ); the spring releases 0.53 mJ on opening. A first pick, an extension spring, changed length by only 0.2 mm over the swing: its torque would swing wildly with print tolerance, so it was rejected. Chosen: K1, because it is the cheapest to open, keeps the 0.5 mN m hold the sim used and needs a spring of 0.05 N/mm that exists as a catalogue part (not checked with a supplier).
+
+## Iteration 36: the toggle in the sim, replacing the hold torque (`Plunger.toggle`, cam work counted)
+
+The cam now drives an arm only until it is 2 deg past the barrier on the target side; the spring finishes the swing and holds (`hold_Nm` 0), cam cap 3 mN m as before.
+
+| Run | Pickup | Stack | Overhang 1 | Overhang 2 | Overhang 3 |
+|---|---|---|---|---|---|
+| K1 (0.05 N/mm), `runs/gripper2-20261216T231129Z-tg-K1-k1`, copy `results/tg-K1-k1.json` | 23/24 | 24/24 | 23/24 | 22/24 | 23/24 |
+| K1 at twice the rate, `...T231528Z-tg-K1-k2`, `results/tg-K1-k2.json` | 24/24 | 23/24 | 22/24 | 22/24 | 23/24 |
+| earlier, ideal hold 0.5 mN m, no spring (iteration 33 table, cap 3 mN m) | 23/24 | 24/24 | 23/24 | 23/24 | 23/24 |
+
+The spring does the job of the ideal hold with no loss. **But the cam's own work is far above what a press can give**: the sim now sums the cam's positive work. Median per run: 1.2 to 1.4 mJ at a placement (max 1.7) against 0.556 mJ available; 2.9 mJ at a pickup (max 3.2) against 1.16 mJ. That count includes the servo working against friction and the brick, so it is not a design number, only a sign that the budget does not close with this cam.
+
+## Iteration 37: cam torque limited to what the press can give through a 4 mm lever arm
+
+A lever arm of 4 mm is about what 2.3 mm of stroke gives for the 26 degrees of closing (`g2_prong.py`, `design`): closing torque cap 2 mN m (0.5 N), opening cap 1 mN m (the brick's weight, 0.24 N), new `Plunger.T_open_Nm`. `runs/gripper2-20261216T232047Z-tg-K1-Tc2-To1` (`results/tg-K1-Tc2-To1.json`): pickup 24/24, **stack 14/24, overhang 1 9/24, overhang 2 8/24, overhang 3 6/24** (nearly all "caught: drone did not get away"). With the weight of the brick alone, the arms do not open. (A 0.5 mN m run was started and stopped: it could only be worse.)
+
+## Iteration 38: the drone leaves more of its own weight on the press during the unload (`Flight.unload_thrust`, a flight change, not a mechanism)
+
+`unload_thrust` is the share of the hover thrust the drone keeps while it sinks. 0.5 leaves about 0.25 N of the drone's weight on the plunger on top of the brick's 0.24 N: about 0.49 N, 2 mN m on 4 mm. `runs/gripper2-20261216T232537Z-tg-K1-To2-ut0.5` (`results/tg-K1-To2-ut0.5.json`): stack 23/24, overhang 1 23/24, overhang 2 22/24, overhang 3 23/24. With 0.7 and a 1.6 mN m cap (`...T232954Z-tg-K1-To1.6-ut0.7`, `results/tg-K1-To1.6-ut0.7.json`): 23, 21, 19, 20 of 24. So **opening needs about 2 mN m, which needs the drone to push about 0.5 N on the plunger during the unload**; at 1.6 mN m it already falls under 90% on three of the four placements. That is a flight procedure that does not exist yet (and the sink with less thrust may change the unload; the check above covers the sim's version of it).
+
+## Iteration 39: a push-toggle with no memory element cannot work (`g2_prong.py`, test `test_a_push_toggle_without_memory_squeezes_the_arm`)
+
+The idea: each arm has a closing lobe on its tail side and an opening lobe on its finger side; two prongs on a yoke at y = -R and +R rise with the plunger; the arm's own angle (and the over-centre spring) selects which lobe is pushed, so the press toggles without any latch, dwell or heart cam. Predicted, quasi-static 2D, a random scan of 4000 geometries (lobe radius 3 to 9 mm, lobe heights, prong heights, engagement points): 346 close an open arm below the barrier, 2536 open a closed one, **272 do both, and in all 272 the arm is squeezed between the two prongs at the end of the stroke** (the opening prong reaches the lobe the closing push has just brought down). The reason is general: any stroke that can open a closed arm also opens one that the same stroke has just closed. The toggle needs a memory of the last press, that is a latch with hysteresis in time; the sim found the same (iteration 5 onwards).
+
+## Where this leaves the latch (decision, step 3 of the goal)
+
+- The sim (ideal latch and cam) passes the placements only if the arms get about 2 mN m to open, which a press at 0.24 N cannot give (iteration 37) and 0.5 N can (iteration 38, a flight change that has not been designed).
+- A heart-cam latch for a 2.3 mm stroke, with a 0.5 mm notch step and 0.8 mm printable features, does not fit; a 4:1 rocker to make the step 2 mm needs about 9 mm of travel in a column of about 10 mm between the pin and the mount plate (19 mm), next to a plunger rod that has to cross the pin line and the tie rods (the pin would have to be split). I did not design it, and I could not verify one by simulation: the sim's latch is a state machine.
+- Iterations used in this goal run: 5 (35 to 39), of the 15 allowed for step 2 and the 40 allowed in total.
+- **Decision (logged, not asked): the real latch is not made to work in this session, so the printable deliverable is gripper 1 with its station and a new rubber-band mount plate**, named `fallback-g1` and `gripper2-fallback-*`. The gripper 2 work stays in these files; the energy store, the budget and the no-memory result are its findings.

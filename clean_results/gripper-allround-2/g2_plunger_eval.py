@@ -40,7 +40,7 @@ def _sim(kind, where, latched):
 
 
 def reset(s, latched):
-    s.rest = s.pl.latch if latched else 0.; s.pressed = False; s.cmd = latched; s.last_r = 0.; s.log = []; s.sink_max = {}; s.driving = False; s.press_t0 = None; s.armed_open = False
+    s.cam_work = 0.; s.rest = s.pl.latch if latched else 0.; s.pressed = False; s.cmd = latched; s.last_r = 0.; s.log = []; s.sink_max = {}; s.driving = False; s.press_t0 = None; s.armed_open = False
 
 
 def job(a):
@@ -51,7 +51,7 @@ def job(a):
         out = P.station_pickup(s, *smp[:3], roll=smp[4], pitch=smp[5]); out["outcome"] = "picked up" if out["ok"] else "failed"
     else:
         out = s.place(*smp[:3], fl=Flight(**FLIGHT), roll=smp[4], pitch=smp[5]); out["ok"] = out["outcome"] == "seated" and out["released"]
-    out.pop("latch_log", None); out["sink_max"] = {k: round(v, 2) for k, v in s.sink_max.items()}
+    out.pop("latch_log", None); out["cam_work_mJ"] = round(s.cam_work*1e3, 4); out["sink_max"] = {k: round(v, 2) for k, v in s.sink_max.items()}
     return {"task": task, "where": where, "sample": smp, **out}
 
 

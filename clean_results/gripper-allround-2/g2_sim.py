@@ -68,6 +68,7 @@ class Flight:
     tries: int = 6
     unload: float = .10             # m/s, sinks with the thrust of the empty drone, which takes the weight off the fingers
     unload_s: float = .25
+    unload_thrust: float = 1.       # share of the empty drone's hover thrust during the unload: below 1 the drone pushes on the brick (and the plunger) with the rest of its weight (gripper 2 only)
     climb: float = .25              # m/s
     creep: float = 0.               # m/s, the first creep_s of the climb after a release (gripper 2: lets the cam open the arms before the hooks take the weight); 0 = none
     creep_s: float = 0.
@@ -240,7 +241,7 @@ class Sim:
                 if t - t0 > .35:
                     phase, t0, still = "descend", t, 0.
             elif phase == "unload":
-                mass = self.mg; vel[2] = -fl.unload; tgt[2] -= fl.unload*dt
+                mass = self.mg*fl.unload_thrust; vel[2] = -fl.unload; tgt[2] -= fl.unload*dt
                 if t - t0 > fl.unload_s:
                     phase, t0 = "climb", t; tgt[2] = d.qpos[self.q+2]; out["released"] = True; out["arms_deg"] = np.degrees(d.qpos[self.arms]).round(1).tolist()
             else:

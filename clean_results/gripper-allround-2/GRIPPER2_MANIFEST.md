@@ -24,13 +24,24 @@ Everything gripper 2 created, so it can be scrapped on its own. Gripper 1 (`clea
 | `g2_g1_baseline.py` | Gripper 1 (no plunger) on the same seeded samples and flight as `g2_plunger_eval.py` (imports gripper 1's code read-only) |
 | `NEXT_GOAL.md` | The autonomous goal prompt for the printable design, the assembly video and the simulation video (written 2026-12-16) |
 | `g2_weight.py` | Predicted mass of the plunger group from guessed part sizes |
-| `results/ITERATIONS.md` | Design iterations 1 to 34: what was run and what failed |
+| `results/ITERATIONS.md` | Design iterations 1 to 39: what was run and what failed |
 | `results/confirm-9700.json`, `results/confirm-9700-code.diff`, `results/g1-baseline-9700.json` | The seed-9700 confirm of gripper 2 (station down -6, stop 1.8 mm, 0.5 mm latch step) and gripper 1 on the same samples |
 | `results/g1-baseline-9600.json` | Gripper 1 on the seed-9600 samples (copy of `runs/gripper2-20261216T215919Z-g1-baseline-9600/result.json`) |
 | `results/confirm-9600.json`, `results/confirm-9600-code.diff` | The fresh-seed 48-case confirm with the soft stop (copy of `runs/gripper2-20261216T214706Z-confirm-9600/`) |
 | `results/confirm-9500.json`, `results/confirm-9500-code.diff` | The fresh-seed 48-case confirm with `open_after_unlatch` (copy of `runs/gripper2-20261216T213126Z-confirm-9500/`) |
 | `results/confirm-9400.json`, `results/confirm-9400-code.diff` | The fresh-seed 48-case confirm after the damped stop and the press gate (copy of `runs/gripper2-20261216T211825Z-confirm-9400/`) |
 | `results/confirm-9300-rearm0.3.json`, `results/confirm-9300-latchedlockout.json` | The two 48-case confirm runs on seed 9300 (copies of `runs/gripper2-20261216T195427Z-confirm-9300/result.json` and `...T200939Z-confirm-9300-latchedlockout/result.json`) |
+| `g2_energy.py` | Predicted, quasi-static 2D: what a press can put in (0.556, 1.161, 1.717 mJ) and the over-centre spring K1 (barrier 5.9 deg, hold 0.41 mN m) |
+| `g2_prong.py` | Why a push-toggle with no memory element cannot work (4000-geometry scan: 272 both-stroke draws, all squeezed) |
+| `g2_mount.py` | The rubber-band mount plate (two flat pads, two 3.4 x 5 mm band slots, no hole under 3 mm) and its checks |
+| `g2_fallback.py` | The fallback deliverable: mass from CAD volumes, STL and STEP export of every printed part into `fallback-g1/` |
+| `g2_make_3mf.py` | Bambu Studio project for the fallback (copy of gripper 1's `make_3mf.py` with the new plate) |
+| `g2_assembly_video.py`, `g2_sim_video.py` | The two videos: CAD assembly (no physics) and MuJoCo pickup and placement of the fallback |
+| `bambu-x2d-settings.json` | Gripper 1's printer profile, copied unchanged |
+| `ASSEMBLY.md`, `SHOPPING_LIST.md`, `BENCH_PLAN.md`, `REPORT.md` | The documents of the fallback (they agree with each other and with the files above) |
+| `fallback-g1/` | `gripper1-rubberband-and-base.3mf`, `stl/`, `step/`, `stls/` (lying as printed), `figures/` (assembly steps rendered from the CAD) |
+| `gripper2-fallback-assembly.mp4`, `gripper2-fallback-simulation.mp4` | The two videos (`*.mp4` is git-ignored in this repo, as gripper 1's `gripper-demo.mp4` is: they exist on disk only) |
+| `results/tg-K1-*.json`, `results/fallback-rubberband-*.json` | Copies of the iteration 36 to 38 runs and of the fallback's 48-per-case runs (seeds 9800, 9900) |
 | `test_gripper2.py` | Tests |
 | `results/baseline-g1-tilt-seed7000.json` | Gripper 1 re-run with tilt (copy of `runs/gripper2-20261216T054608Z-baseline-g1-tilt/result.json`) |
 | `results/mip-check.json` | The MIP equation check: not reproduced |
