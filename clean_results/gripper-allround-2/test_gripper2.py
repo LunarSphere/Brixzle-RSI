@@ -426,3 +426,22 @@ def test_recorded_heart_confirms_and_their_gripper1_baselines_match_iterations_m
         assert r["plunger"]["heart"] is True and r["plunger"].get("dwell_s", 0.) == 0.
         pooled = {k: sum(json.loads((R/f"heart-confirm-{s}.json").read_text())["summary"][k]["ok"] for s in (9810, 9910)) for k in expect}
         assert list(pooled.values()) == [91, 91, 89, 91, 88] and all(f"| {v} (" in text for v in pooled.values())
+
+
+def test_the_heart_assembly_video_moves_the_arms_with_the_slot():
+    import g2_heart_assembly_video as V
+    pr = V.press_profile()
+    assert pr[0][1] == 30. and pr[-1][1] == 30. and max(r for r, _, _ in pr) <= 3.0 + 1e-9
+    latched = [a for r, a, lab in pr if lab.startswith("Latched")]
+    assert latched and all(a == 0. for a in latched)                                           # closed while carrying
+    first_close = next(i for i, (r, a, _) in enumerate(pr) if a < 30.)
+    assert pr[first_close][0] > 0.3                                                            # nothing moves before the slot's lower face meets the rod
+    assert V.arm_push_deg(1.5, True) == pytest.approx(14.9, abs=.3) and V.arm_push_deg(1.0, False) > 5.9        # mid-stroke and the opening push
+
+
+def test_the_heart_sim_video_clips_come_from_the_recorded_run():
+    import g2_heart_sim_video as S
+    res, cl = S.clips()
+    assert len(cl) == 6 and res["seed"] == 9810
+    pk, ok1, bad1 = S.pick(res["rows"])
+    assert pk["ok"] and ok1["ok"] and not bad1["ok"] and bad1["where"] == "overhang1"
