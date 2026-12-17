@@ -1,0 +1,16 @@
+[2026-12-17 18:17:57.853948] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 18:17:57.854109] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 18:17:58.213909] [0x000000016d30f000] [error]   [FillFloatingConcentric.cpp:433 operator()] ZFiller: both point in subject : 1, 2, 1, 0 
+[2026-12-17 18:17:58.214316] [0x000000016d30f000] [error]   [FillFloatingConcentric.cpp:433 operator()] ZFiller: both point in subject : 1, 2, 1, 0 
+[2026-12-17 18:17:58.216213] [0x000000016d30f000] [error]   [FillFloatingConcentric.cpp:433 operator()] ZFiller: both point in subject : 1, 2, 1, 0 
+[2026-12-17 18:17:58.216521] [0x000000016d30f000] [error]   [FillFloatingConcentric.cpp:433 operator()] ZFiller: both point in subject : 1, 2, 1, 0 
+[2026-12-17 18:17:58.622535] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 18:17:58.622802] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 18:17:59.173497] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 18:17:59.173808] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 18:17:59.643507] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 18:17:59.643687] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 18:18:01.161179] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 18:18:01.161369] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 18:18:01.377984] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 18:18:01.378167] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).

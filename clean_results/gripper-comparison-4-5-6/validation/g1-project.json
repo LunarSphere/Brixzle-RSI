@@ -1,0 +1,368 @@
+{
+  "sha256": "4720d0ae0d390596ebe5e93d5f981f2e74549434bd08180fb2179f651e43322c",
+  "profile": {
+    "printer_model": "Bambu Lab X2D",
+    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+    "nozzle_diameter": [
+      "0.4",
+      "0.4"
+    ],
+    "print_settings_id": "0.16mm High Quality @BBL X2D",
+    "layer_height": "0.16",
+    "filament_settings_id": [
+      "Bambu PLA Basic @BBL X2D 0.4 nozzle"
+    ],
+    "filament_type": [
+      "PLA"
+    ],
+    "filament_density": [
+      "1.26"
+    ],
+    "filament_cost": [
+      "19.99"
+    ],
+    "curr_bed_type": "Textured PEI Plate"
+  },
+  "plates": [
+    {
+      "plate": 1,
+      "title": "Gripper",
+      "parts": {
+        "gripper-arm": 4,
+        "gripper-hub": 2,
+        "gripper-spine": 1,
+        "gripper-plate": 1
+      },
+      "min_gap_mm": 4.303,
+      "objects": [
+        {
+          "name": "gripper-arm",
+          "label": 102,
+          "material": "PLA",
+          "depth_mm": 2.6,
+          "volume_mm3": 727.082,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0",
+          "g_by_extrusion": 0.87925,
+          "layers": 16,
+          "first_z": 0.2,
+          "last_z": 2.6
+        },
+        {
+          "name": "gripper-arm",
+          "label": 104,
+          "material": "PLA",
+          "depth_mm": 2.6,
+          "volume_mm3": 727.082,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0",
+          "g_by_extrusion": 0.87925,
+          "layers": 16,
+          "first_z": 0.2,
+          "last_z": 2.6
+        },
+        {
+          "name": "gripper-arm",
+          "label": 106,
+          "material": "PLA",
+          "depth_mm": 2.6,
+          "volume_mm3": 727.082,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0",
+          "g_by_extrusion": 0.87925,
+          "layers": 16,
+          "first_z": 0.2,
+          "last_z": 2.6
+        },
+        {
+          "name": "gripper-arm",
+          "label": 108,
+          "material": "PLA",
+          "depth_mm": 2.6,
+          "volume_mm3": 727.082,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0",
+          "g_by_extrusion": 0.87925,
+          "layers": 16,
+          "first_z": 0.2,
+          "last_z": 2.6
+        },
+        {
+          "name": "gripper-hub",
+          "label": 110,
+          "material": "PLA",
+          "depth_mm": 2.6,
+          "volume_mm3": 480.075,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0",
+          "g_by_extrusion": 0.58171,
+          "layers": 16,
+          "first_z": 0.2,
+          "last_z": 2.6
+        },
+        {
+          "name": "gripper-hub",
+          "label": 112,
+          "material": "PLA",
+          "depth_mm": 2.6,
+          "volume_mm3": 480.075,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0",
+          "g_by_extrusion": 0.58171,
+          "layers": 16,
+          "first_z": 0.2,
+          "last_z": 2.6
+        },
+        {
+          "name": "gripper-spine",
+          "label": 114,
+          "material": "PLA",
+          "depth_mm": 4.0,
+          "volume_mm3": 1362.4,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0",
+          "g_by_extrusion": 1.71115,
+          "layers": 25,
+          "first_z": 0.2,
+          "last_z": 4.04
+        },
+        {
+          "name": "gripper-plate",
+          "label": 116,
+          "material": "PLA",
+          "depth_mm": 3.7,
+          "volume_mm3": 841.584,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0",
+          "g_by_extrusion": 1.02741,
+          "layers": 23,
+          "first_z": 0.2,
+          "last_z": 3.72
+        }
+      ],
+      "g": 7.418966770172119,
+      "seconds": 2180.77587890625,
+      "support_g": 0.0,
+      "other_g": 0.0,
+      "toolpaths": 7283
+    },
+    {
+      "plate": 2,
+      "title": "Base: plate",
+      "parts": {
+        "base-plate": 1
+      },
+      "min_gap_mm": null,
+      "objects": [
+        {
+          "name": "base-plate",
+          "label": 118,
+          "material": "PLA",
+          "depth_mm": 4.0,
+          "volume_mm3": 67073.925,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        }
+      ]
+    },
+    {
+      "plate": 3,
+      "title": "Base: 4 ribs",
+      "parts": {
+        "base-rib": 4
+      },
+      "min_gap_mm": 4.335,
+      "objects": [
+        {
+          "name": "base-rib",
+          "label": 120,
+          "material": "PLA",
+          "depth_mm": 8.0,
+          "volume_mm3": 19161.161,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-rib",
+          "label": 122,
+          "material": "PLA",
+          "depth_mm": 8.0,
+          "volume_mm3": 19161.161,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-rib",
+          "label": 124,
+          "material": "PLA",
+          "depth_mm": 8.0,
+          "volume_mm3": 19161.161,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-rib",
+          "label": 126,
+          "material": "PLA",
+          "depth_mm": 8.0,
+          "volume_mm3": 19161.161,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        }
+      ]
+    },
+    {
+      "plate": 4,
+      "title": "Base: 4 ribs, nest, see-saws",
+      "parts": {
+        "base-rib": 4,
+        "base-nest": 1,
+        "base-see-saw-stand": 1,
+        "base-see-saw": 2
+      },
+      "min_gap_mm": 4.252,
+      "objects": [
+        {
+          "name": "base-rib",
+          "label": 128,
+          "material": "PLA",
+          "depth_mm": 8.0,
+          "volume_mm3": 19161.161,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-rib",
+          "label": 130,
+          "material": "PLA",
+          "depth_mm": 8.0,
+          "volume_mm3": 19161.161,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-rib",
+          "label": 132,
+          "material": "PLA",
+          "depth_mm": 8.0,
+          "volume_mm3": 19161.161,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-rib",
+          "label": 134,
+          "material": "PLA",
+          "depth_mm": 8.0,
+          "volume_mm3": 19161.161,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-nest",
+          "label": 136,
+          "material": "PLA",
+          "depth_mm": 50.207,
+          "volume_mm3": 44248.113,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-see-saw-stand",
+          "label": 138,
+          "material": "PLA",
+          "depth_mm": 87.0,
+          "volume_mm3": 50184.405,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "15%",
+          "support": "0"
+        },
+        {
+          "name": "base-see-saw",
+          "label": 140,
+          "material": "PLA",
+          "depth_mm": 13.0,
+          "volume_mm3": 4665.233,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0"
+        },
+        {
+          "name": "base-see-saw",
+          "label": 142,
+          "material": "PLA",
+          "depth_mm": 13.0,
+          "volume_mm3": 4665.233,
+          "watertight": true,
+          "islands": 1,
+          "loops": "3",
+          "infill": "100%",
+          "support": "0"
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 16.366317625012016,
+  "cli_messages": [
+    "Invalid T command (T65279).",
+    "Invalid T command (T65535)."
+  ]
+}

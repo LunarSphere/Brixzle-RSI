@@ -1,0 +1,301 @@
+{
+ "4": {
+  "steps": {
+   "brick/keyway-brick-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 19571.32314853712,
+    "stl_mm3": 19571.322700775378,
+    "stl_is_volume": true,
+    "rel_delta": 2.28784605704746e-08
+   },
+   "gripper/fork-x2.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 703.4267949209203,
+    "stl_mm3": 703.4270942389463,
+    "stl_is_volume": true,
+    "rel_delta": 4.2551410928126643e-07
+   },
+   "gripper/mount-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 685.3251318313922,
+    "stl_mm3": 685.2217783867396,
+    "stl_is_volume": true,
+    "rel_delta": 0.00015080936018851965
+   },
+   "gripper/spine-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 1272.9679200000846,
+    "stl_mm3": 1272.9676914067416,
+    "stl_is_volume": true,
+    "rel_delta": 1.7957510123345344e-07
+   },
+   "print/stls/fit-gauge-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 916.6804416808689,
+    "stl_mm3": 916.6804200607108,
+    "stl_is_volume": true,
+    "rel_delta": 2.358527251278275e-08
+   },
+   "station/frame-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 52975.23519999997,
+    "stl_mm3": 52975.2360654113,
+    "stl_is_volume": true,
+    "rel_delta": 1.6336148878082213e-08
+   },
+   "station/nest-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 44248.113459770204,
+    "stl_mm3": 44248.113077061455,
+    "stl_is_volume": true,
+    "rel_delta": 8.64915405962563e-09
+   },
+   "station/saddle-x4.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 24548.583333333736,
+    "stl_mm3": 24548.583174641943,
+    "stl_is_volume": true,
+    "rel_delta": 6.464397239724917e-09
+   },
+   "station/stop-x4.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 13788.0000000002,
+    "stl_mm3": 13787.999755859375,
+    "stl_is_volume": true,
+    "rel_delta": 1.7706761279434602e-08
+   }
+  },
+  "approved_counts": {
+   "fork": 2,
+   "spine": 1,
+   "mount": 1,
+   "keyway-brick": 1,
+   "frame": 1,
+   "nest": 1,
+   "stop": 4,
+   "saddle": 4,
+   "fit-gauge": 1
+  },
+  "objects": 16,
+  "max_rel_delta": 0.00015080936018851965,
+  "elapsed_s": 0.4376317919814028
+ },
+ "5": {
+  "steps": {
+   "gripper/jaw-x4.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 390.8915845482974,
+    "stl_mm3": 390.8915723665375,
+    "stl_is_volume": true,
+    "rel_delta": 3.116403712866145e-08
+   },
+   "gripper/leaf-x2.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 65.60057329776373,
+    "stl_mm3": 65.60057526050946,
+    "stl_is_volume": true,
+    "rel_delta": 2.9919642985376527e-08
+   },
+   "gripper/mount-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 841.6565449298663,
+    "stl_mm3": 841.5835081468291,
+    "stl_is_volume": true,
+    "rel_delta": 8.67774194559523e-05
+   },
+   "gripper/spine-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 1458.4,
+    "stl_mm3": 1458.3999938964844,
+    "stl_is_volume": true,
+    "rel_delta": 4.185076618590244e-09
+   },
+   "gripper/spring-hub-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 354.3241572368775,
+    "stl_mm3": 354.3241647757918,
+    "stl_is_volume": true,
+    "rel_delta": 2.1276884920595762e-08
+   },
+   "gripper/stop-hub-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 295.4306184916833,
+    "stl_mm3": 295.43062540650146,
+    "stl_is_volume": true,
+    "rel_delta": 2.34058954440286e-08
+   },
+   "station/base-nest-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 44248.11345976862,
+    "stl_mm3": 44248.11268907067,
+    "stl_is_volume": true,
+    "rel_delta": 1.7417645326034403e-08
+   },
+   "station/base-plate-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 67682.1147328206,
+    "stl_mm3": 67682.1168435941,
+    "stl_is_volume": true,
+    "rel_delta": 3.11865773205966e-08
+   },
+   "station/base-rib-x8.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 19161.162862478646,
+    "stl_mm3": 19161.162896506536,
+    "stl_is_volume": true,
+    "rel_delta": 1.775878111232032e-09
+   },
+   "station/base-see-saw-stand-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 50184.34938335443,
+    "stl_mm3": 50184.402710138784,
+    "stl_is_volume": true,
+    "rel_delta": 1.0626178283956733e-06
+   },
+   "station/base-see-saw-x2.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 4665.233270850288,
+    "stl_mm3": 4665.233015303917,
+    "stl_is_volume": true,
+    "rel_delta": 5.477676157106259e-08
+   }
+  },
+  "approved_counts": {
+   "jaw": 4,
+   "spring-hub": 1,
+   "stop-hub": 1,
+   "spine": 1,
+   "mount": 1,
+   "leaf": 2,
+   "leaf-coupon": 1,
+   "fit-gauge": 1,
+   "base-plate": 1,
+   "base-rib": 8,
+   "base-nest": 1,
+   "base-see-saw-stand": 1,
+   "base-see-saw": 2
+  },
+  "objects": 25,
+  "max_rel_delta": 8.67774194559523e-05,
+  "elapsed_s": 2.8619514160091057
+ },
+ "6": {
+  "steps": {
+   "gripper/arm-x4.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 591.8461200217105,
+    "stl_mm3": 591.8461330015863,
+    "stl_is_volume": true,
+    "rel_delta": 2.1931166438449168e-08
+   },
+   "gripper/hub-x2.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 302.47061849168335,
+    "stl_mm3": 302.47062570214047,
+    "stl_is_volume": true,
+    "rel_delta": 2.383853736631636e-08
+   },
+   "gripper/pin-gauge-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 626.1337852730187,
+    "stl_mm3": 626.1337946493214,
+    "stl_is_volume": true,
+    "rel_delta": 1.4974919082533233e-08
+   },
+   "gripper/plate-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 854.6165449298664,
+    "stl_mm3": 854.5573863983909,
+    "stl_is_volume": true,
+    "rel_delta": 6.922231008343882e-05
+   },
+   "gripper/spine-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 1287.0400000000002,
+    "stl_mm3": 1287.0400399303437,
+    "stl_is_volume": true,
+    "rel_delta": 3.1024943725199705e-08
+   },
+   "station/base-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 67595.71473282023,
+    "stl_mm3": 67595.71436102595,
+    "stl_is_volume": true,
+    "rel_delta": 5.5002640220180865e-09
+   },
+   "station/nest-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 44248.11345976862,
+    "stl_mm3": 44248.11268907067,
+    "stl_is_volume": true,
+    "rel_delta": 1.7417645326034403e-08
+   },
+   "station/rib-x8.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 19385.162862478646,
+    "stl_mm3": 19385.162900321233,
+    "stl_is_volume": true,
+    "rel_delta": 1.9521417815582254e-09
+   },
+   "station/see-saw-stand-x1.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 50184.34938335443,
+    "stl_mm3": 50184.392265425304,
+    "stl_is_volume": true,
+    "rel_delta": 8.544909200214335e-07
+   },
+   "station/see-saw-x2.step": {
+    "solid_count": 1,
+    "valid": true,
+    "step_mm3": 5615.698126574356,
+    "stl_mm3": 5615.698229900058,
+    "stl_is_volume": true,
+    "rel_delta": 1.8399440193661576e-08
+   }
+  },
+  "approved_counts": {
+   "arm": 4,
+   "hub": 2,
+   "spine": 1,
+   "plate": 1,
+   "base": 1,
+   "rib": 8,
+   "nest": 1,
+   "see-saw-stand": 1,
+   "see-saw": 2,
+   "pin-gauge": 1
+  },
+  "objects": 22,
+  "max_rel_delta": 6.922231008343882e-05,
+  "elapsed_s": 2.8783400419924874
+ }
+}

@@ -1,0 +1,118 @@
+{
+  "source": "Bambu Studio CLI, T65279/T65535 parser diagnostics, success with empty warning fields",
+  "plates": [
+    {
+      "plate": 1,
+      "total_g": 3.9456522464752197,
+      "seconds": 1227,
+      "time": "20m 27s",
+      "estimated_paths_g": {
+        "108": 0.8488476884664428,
+        "106": 1.3751685994222484,
+        "104": 0.8608178065506739,
+        "102": 0.8608178065506739
+      },
+      "unmatched_g": 3.4548518090815605e-07,
+      "layers": 23,
+      "objects": [
+        "fork",
+        "fork",
+        "spine",
+        "mount"
+      ],
+      "warning": ""
+    },
+    {
+      "plate": 2,
+      "total_g": 25.331546783447266,
+      "seconds": 8824,
+      "time": "2h 27m 4s",
+      "estimated_paths_g": {
+        "support": 1.5058376000733338,
+        "110": 23.825709710103443
+      },
+      "unmatched_g": -5.267295115629622e-07,
+      "layers": 422,
+      "objects": [
+        "keyway-brick"
+      ],
+      "warning": ""
+    },
+    {
+      "plate": 3,
+      "total_g": 78.73918914794922,
+      "seconds": 12834,
+      "time": "3h 33m 54s",
+      "estimated_paths_g": {
+        "114": 34.38944559850067,
+        "112": 44.34973564506849
+      },
+      "unmatched_g": 7.904380055379079e-06,
+      "layers": 312,
+      "objects": [
+        "frame",
+        "nest"
+      ],
+      "warning": ""
+    },
+    {
+      "plate": 4,
+      "total_g": 33.198448181152344,
+      "seconds": 5665,
+      "time": "1h 34m 25s",
+      "estimated_paths_g": {
+        "122": 8.299611607018889,
+        "120": 8.299611607018889,
+        "118": 8.299611607018889,
+        "116": 8.299611607018889
+      },
+      "unmatched_g": 1.7530767877360631e-06,
+      "layers": 50,
+      "objects": [
+        "stop",
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "warning": ""
+    },
+    {
+      "plate": 5,
+      "total_g": 48.04587173461914,
+      "seconds": 8193,
+      "time": "2h 16m 33s",
+      "estimated_paths_g": {
+        "130": 12.011467312859313,
+        "128": 12.011467312859313,
+        "126": 12.011467312859313,
+        "124": 12.011467312859313
+      },
+      "unmatched_g": 2.4831818876691614e-06,
+      "layers": 87,
+      "objects": [
+        "saddle",
+        "saddle",
+        "saddle",
+        "saddle"
+      ],
+      "warning": ""
+    },
+    {
+      "plate": 6,
+      "total_g": 1.138968825340271,
+      "seconds": 568,
+      "time": "9m 28s",
+      "estimated_paths_g": {
+        "132": 1.138968700741718
+      },
+      "unmatched_g": 1.245985530307081e-07,
+      "layers": 11,
+      "objects": [
+        "fit-gauge"
+      ],
+      "warning": ""
+    }
+  ],
+  "total_g": 190.39967691898346,
+  "total_s": 37311
+}

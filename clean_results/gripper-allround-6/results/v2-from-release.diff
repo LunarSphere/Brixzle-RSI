@@ -1,0 +1,189 @@
+--- release/g6_design.py
++++ v2/g6_design.py
+@@ -2,7 +2,6 @@
+ # Changed to integral gravity returns, short pin spacing, no steel, slim spine and measured slice mass option.
+ """G6 opposed hook assembly. Local CAD units mm, g. See REPORT.md."""
+ from dataclasses import dataclass
+-import json
+ from functools import lru_cache
+ import math
+ from pathlib import Path
+@@ -211,12 +210,8 @@
+     out = {}
+     for body, parts in assembly(p, deg).items():
+         rows = []
+-        sliced = sliced_masses() if p == Params() else {}
+-        for name, s, rho in parts:
+-            m = to_mesh(s)
+-            group = name.rstrip("01")
+-            m.density = sliced[group]/m.volume if group in sliced else rho
+-            rows.append((m.mass, m.center_mass, m.moment_inertia))
++        for _, s, rho in parts:
++            m = to_mesh(s); m.density = rho; rows.append((m.mass, m.center_mass, m.moment_inertia))
+         if body == "frame":
+             rows.append((SCREWS_G + GLUE_G, np.array([0,0,-4.]), np.diag([64.,3.,66.])))
+         M = sum(r[0] for r in rows); c = sum(r[0]*r[1] for r in rows)/M; I = np.zeros((3, 3))
+@@ -257,14 +252,6 @@
+     parts["M2 screws and nuts"] = SCREWS_G
+     g = sum(parts.values())
+     return {"parts": parts, "gripper": g, "brick": brick_body().mass_g, "total": g + brick_body().mass_g}
+-
+-
+-@lru_cache(maxsize=1)
+-def sliced_masses():
+-    summary=Path(__file__).parent/'print'/'slice-summary.json'
+-    if summary.exists():
+-        return json.loads(summary.read_text())['plates'][0]['per_part_g']
+-    return {}
+ 
+ 
+ def balance(p):
+--- release/g6_sim.py
++++ v2/g6_sim.py
+@@ -64,7 +64,7 @@
+         bases = [base]
+         self.st = station or S.StationParams()
+         self.parts = S.pieces(p, self.st)
+-        self.origin = np.array([F.seat_pose(B0,self.target)[0][0]+420., 0., 0.])
++        self.origin = np.array([F.seat_pose(B0,self.target)[0][0], -350., 0.])
+         static = [q + self.origin for v in self.parts.values() for q in v]
+         kinds = [F.part_for(b.course, b.direction) for b in (*self.placed, self.target)]
+         self.m, _, self.info = build_scene(F, B0, {F.parts[0]: D.brick_body()}, bases, len(kinds), ph, visual=True,
+@@ -170,7 +170,7 @@
+         if np.linalg.norm(f)>c.thrust_N:
+             f *= c.thrust_N/np.linalg.norm(f)
+         r = self.pose()[1]; e = (R.from_euler("z", yaw)*(tilt or R.identity())*r.inv()).as_rotvec(); w = r.apply(d.qvel[self.v+3:self.v+6])
+-        self.max_force=max(self.max_force,float(np.linalg.norm(f))); d.xfrc_applied[self.b, :3] = f; d.xfrc_applied[self.b, 3:] = np.clip(c.att[0]*e - c.att[1]*w, -np.array(c.torque), c.torque) * min(1.,f[2]/.2)
++        self.max_force=max(self.max_force,float(np.linalg.norm(f))); d.xfrc_applied[self.b, :3] = f; d.xfrc_applied[self.b, 3:] = np.clip(c.att[0]*e - c.att[1]*w, -np.array(c.torque), c.torque)
+ 
+     def _step(self, frames, i, phase):
+         mujoco.mj_step(self.m, self.d)
+@@ -189,16 +189,12 @@
+ 
+ 
+ def cycle(row,frames=None,dt=.002,p=D.Params(),drone=Drone(att=(.2,.004)),hinge=5e-6,
+-          settle=.42,unload=.65,creep=.25,stroke=.0035):
++          settle=.30,unload=.45,creep=.22,force_loss=0.):
+     """One continuous contact world. Setpoints depend only on drone pose, rate and time."""
+     ex=lambda k: row['pick_'+k]
+     ey=lambda k: row['place_'+k]
+     s=Sim(p,where=row['layout'],friction=row['mu'],drone=drone,dt=dt)
+     m,d=s.m,s.d
+-    # Quantify a machining/assembly error as the angular offset of the stop slot.
+-    for a in "PM":
+-        j=m.joint(a).id
+-        m.jnt_range[j]+=row["tolerance_mm"]/math.hypot(p.tie_y,p.tie_z)
+     for a in 'PM':
+         m.dof_frictionloss[m.jnt_dofadr[m.joint(a).id]]=hinge
+     for j,pl in enumerate(s.placed):
+@@ -219,12 +215,10 @@
+     tgt=start*MM
+     out=dict(pickup=False,transport=False,seat=False,release=False,withdraw=False,cycle=False,
+              failure='engagement',tries=1)
+-    max_sink=0.
+-    max_premature=0.
+-    one_end_deg=0.
++    max_tilt=0.
+     max_arm=0.
+     worst=0.
+-    for i in range(int(19/dt)):
++    for i in range(int(14/dt)):
+         age=i*dt-t0
+         v=np.zeros(3)
+         u=np.zeros(3)
+@@ -241,7 +235,7 @@
+             if still>.15:
+                 phase,t0='station rest',i*dt
+         elif phase=='station rest':
+-            M=.34*s.mg
++            M=0.
+             tgt=pos.copy()
+             tgt[2]-=.02
+             if age>.43:
+@@ -253,31 +247,15 @@
+             M+=s.mb*min(1.,age/.1)
+             v[2]=.16
+             tgt[2]+=v[2]*dt
+-            if .14<age<.27 and speed>.32 and out["tries"]==1:
+-                # Empty response to the pickup thrust ramp. Re-enter at the same
+-                # horizontal estimate. No brick pose or hinge state is used.
+-                out['tries']=2
+-                out['retry_speed']=float(speed)
+-                out['initial_landing_mm']=out['landing_mm']
+-                phase,t0='retry hover',i*dt
+-                tgt=pos.copy()
+-                tgt[2]+=.04
+-                still=0.
+-                yp=0.
+-                tilt=R.identity()
+-            elif age>1.30:
++            if age>1.30:
+                 off,ang=s.hangs()
+                 h=body_pose(d,s.info,s.j)[0][2]
+                 out.update(lift_mm=round(h,2),lift_offset_mm=round(off,2),lift_angle_deg=round(ang,2),
+                            station_reset_deg=np.degrees(s.frame()['levers']).round(2).tolist())
+                 if off>6 or ang>8 or h<100:
+                     break
+-                out.update(pickup=True,first_pickup=out['tries']==1,failure='transport excursion')
++                out.update(pickup=True,failure='lost transport')
+                 phase,t0='brake lift',i*dt
+-                tgt=pos.copy()
+-        elif phase=='retry hover':
+-            if age>.55:
+-                phase,t0='arrival',i*dt
+                 tgt=pos.copy()
+         elif phase=='brake lift':
+             M+=s.mb
+@@ -300,7 +278,6 @@
+                 worst=max(worst,s.hangs()[0])
+                 max_arm=max(max_arm,float(np.degrees(d.qpos[s.arms]).max()))
+             if age>dur+.36:
+-                out["gross_transport_loss"]=bool(s.hangs()[0]>40)
+                 out.update(max_transport_error_mm=round(worst,2),max_arm_deg=round(max_arm,1),arrival_offset_mm=np.round(pos*1000-target,2).tolist())
+                 if worst>9 or s.hangs()[1]>10:
+                     break
+@@ -327,7 +304,7 @@
+                     tgt=pos.copy()
+         elif phase=='unload':
+             yaw,rt=ya,final
+-            v[2]=-stroke/.15 if age<=.15 else 0.
++            v[2]=-.06
+             tgt[2]+=v[2]*dt
+             if age>unload:
+                 out['open_deg']=np.degrees(d.qpos[s.arms]).round(2).tolist()
+@@ -339,33 +316,19 @@
+             tgt[2]+=v[2]*dt
+             if age>creep+.8:
+                 break
+-        if phase in ("approach","settle"):
+-            max_premature=max(max_premature,float(np.degrees(d.qpos[s.arms]).max()))
+-            if i%4==0 and d.ncon>0:
+-                contacts=d.contact[:d.ncon]
+-                b1=m.geom_bodyid[contacts.geom1]
+-                b2=m.geom_bodyid[contacts.geom2]
+-                is_seat=np.logical_or((b1==s.brick)&(b2<=len(s.placed)),(b2==s.brick)&(b1<=len(s.placed)))
+-                if np.any(is_seat):
+-                    # Signed contact x in a world-aligned 6 mm central dead band.
+-                    xx=contacts.pos[is_seat,0]*1000-body_pose(d,s.info,s.j)[0][0]
+-                    if xx.min()>6 or xx.max()<-6:
+-                        one_end_deg=max(one_end_deg,float(np.degrees(d.qpos[s.arms]).max()))
+-        if phase in ("unload","withdraw") and d.qpos[s.arms].min()<math.radians(12):
+-            max_sink=max(max_sink,target[2]-1000*pos[2])
+         s.control(tgt,v,M,yaw,u,rt)
+         s._step(frames,i,phase)
+     err,ang=s.seat_error()
+     result=T.classify(F.lattice(B0),err,ang,s.cfg.tolerance,False)
+     away=pos[2]*1000-target[2]
+-    out.update(max_pre_unload_deg=round(max_premature,2),max_one_end_deg=round(one_end_deg,2),max_early_sink_mm=round(max_sink,2),outcome=result,err_mm=np.round(err,2).tolist(),angle_deg=round(ang,2),away_mm=round(away,2),
++    out.update(outcome=result,err_mm=np.round(err,2).tolist(),angle_deg=round(ang,2),away_mm=round(away,2),
+                final_arms_deg=np.degrees(d.qpos[s.arms]).round(1).tolist(),peak_N=round(s.max_force,4),seconds=round(i*dt,3))
+     if phase=='withdraw':
+         base=[float(np.linalg.norm(body_pose(d,s.info,j)[0]-F.seat_pose(B0,b)[0])) for j,b in enumerate(s.placed)]
+         out.update(seat=result=='seated',withdraw=bool(away>100),
+                    release=bool(s.hangs()[0]>40 and min(out['final_arms_deg'])>22),
+                    structure_shift_mm=round(max(base,default=0),2))
+-        out.update(cycle=False,failure='premature opening' if max_premature>18 else 'seat' if not out['seat'] else 'release' if not out['release'] else
++        out.update(cycle=False,failure='seat' if not out['seat'] else 'release' if not out['release'] else
+                    'withdraw' if not out['withdraw'] else 'disturbed' if max(base,default=0)>2 else '')
+         out['cycle']=not out['failure']
+     return out

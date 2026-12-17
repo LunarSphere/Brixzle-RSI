@@ -1,0 +1,20 @@
+# Fork design log
+
+All CAD and simulations here belong to this development session. Bench work is pending. Times below exclude setup unless specified. The actual evaluations label simulated, uncalibrated contact.
+
+|Step|Change and reason|Evidence and decision|
+|---|---|---|
+|0|Recheck the inherited transverse-wire route. A trimmed horn may fit its neighbor while hiding the rod's collision.|[Geometry](geometry.json) shows each installed wire still cuts 2.802 mm³ of the lower wing. Discard. A single blade loaded from one side lacks the opposing moment arm. A two-sided twist fork needs opposite slot directions and yaws a half-supported brick. Prefer four parallel toes under the two existing peaks.|
+|1|Remove four outer-wing strips instead of adding tubes. Make both forks identical and support flat printing by half laps.|[CAD](cad.json), [sections](sections.png), [geometry](geometry.json). Keyway brick 24.27 g solid, −0.39 g. Nominal stroke clear of upper and lower courses. Side neighbor collision 18.59 mm³ each. Restrict to an open row. Geometry audit 7.88 s.|
+|2|Compare lighter and stiffer sections and real slicing before committing to a grade.|[Variants](configs.json) and [mechanics](mechanics.json). Light 3.19 g of plastic, balanced +0.76 g, reinforced another +0.97 g. Reject light under a 0.72 N biased corner load. Reinforced exceeds 5 g assembled. Select balanced, reslice all six plates and audit individual toolpaths.|
+|3|Initial independent simulation. Force the receiver left during descent and track X and Y during settling.|[Baseline](tune2.json), 6/15 pickups and 0 cycles in 13.9 s of trials. Landing often ends high, and tracking stops the wing guide from correcting the pose. Keep geometry.|
+|4|Increase descent force and use lateral damping at settle instead of position holding. Reduce yaw feedback during the last stroke.|[Second pass](tune3.json), 12/15 cycles in 25.7 s on the same 15 approaches. Misses concentrate at the station. No weight change.|
+|5|Delay the left bias until the carrier enters the funnel. Increase downward force to 0.14 N during landing and give 2.6 s total. Update nominal masses from 3.95/23.8 to 3.94565/23.82571 g and perturb fork spacing.|[Frozen controller tuning](tune4.json), 15/15 pickups and 14/15 cycles in 25.8 s. Tuning seed 944033. The other timing and spacing changes prevent a one-factor causal inference.|
+|6|Hold design fixed for common trials and count success before and after withdrawal.|[Results](rates.json), [parameters](parameters.json). Two workers, 466.59 s, 499/500 pickups and 414/500 cycles. Earlier small samples overstated reliability. Keep the failure data.|
+|7|Test longer dwell, lower yaw torque, ±Y dither, mass, thrust, lost motion and reverse overshoot.|[Sensitivity](sensitivity.json). On the failed tuning reach, 2.45 s without yaw torque failed and 4 Hz dither for 0.75 s at both 0.035 and 0.065 N worked. [Paired checks](paired.json) remain exploratory. The mass probe originally reset poses when updating inertia. Discarded that invalid probe, updated inertia before initialization and verified the regression test. Active supports in [active.json](active.json) reproduce a re-lift. No claim for dither in the primary benchmark.|
+
+The final manufacturing package is a bench article. A release that can lift a jammed reaching brick again cannot be trusted autonomously.
+
+## 8. Test the force assumption
+
+The [body-axis pilot](tilt-pilot.jsonl) reproduced the parent's nominal pickup failure. A small slide force and 4 mN preload recovered centered operation but only [3/20 fresh cycles](tilt-check.json) completed. A second control-only setting used 18 mN preload, 22 mN slide, 4 mN bias, 110 mN landing, damping 1 N·s/m and a three-cycle 35 mN Y oscillation. [All ten pilots](tilt-dither.jsonl) passed, followed by [14/20 on the paired inputs](tilt-dither-check.json). All six losses were pickup misses. Keep the second setting for bench diagnosis only. No revision to CAD, mass or primary evaluation. Reproducible from g4_tilt.py and g4_tilt_check.py using the independent comparison Driver.

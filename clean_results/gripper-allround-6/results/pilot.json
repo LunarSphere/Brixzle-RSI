@@ -1,0 +1,1158 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "config": {
+  "seed": 612334,
+  "n": 2,
+  "workers": 2,
+  "mode": "tune"
+ },
+ "run": "gripper6-tune-20261217T231824Z",
+ "body_g": {
+  "frame": 3.6600606085340615,
+  "P": 1.8597304895026547,
+  "M": 1.8498063220557797
+ },
+ "elapsed_s": 58.41,
+ "summary": {
+  "all": {
+   "pickup": {
+    "ok": 7,
+    "n": 10,
+    "wilson95": [
+     0.39677814534597083,
+     0.892208733443606
+    ]
+   },
+   "transport": {
+    "ok": 7,
+    "n": 10,
+    "wilson95": [
+     0.39677814534597083,
+     0.892208733443606
+    ]
+   },
+   "seat": {
+    "ok": 6,
+    "n": 10,
+    "wilson95": [
+     0.31267376792119533,
+     0.8318196714735931
+    ]
+   },
+   "release": {
+    "ok": 7,
+    "n": 10,
+    "wilson95": [
+     0.39677814534597083,
+     0.892208733443606
+    ]
+   },
+   "withdraw": {
+    "ok": 7,
+    "n": 10,
+    "wilson95": [
+     0.39677814534597083,
+     0.892208733443606
+    ]
+   },
+   "cycle": {
+    "ok": 6,
+    "n": 10,
+    "wilson95": [
+     0.31267376792119533,
+     0.8318196714735931
+    ]
+   },
+   "failures": {
+    "engagement": 3,
+    "seat": 1
+   }
+  },
+  "foundation": {
+   "pickup": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "transport": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "seat": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "release": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "withdraw": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "cycle": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "failures": {
+    "engagement": 1
+   }
+  },
+  "overhang1": {
+   "pickup": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "transport": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "seat": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "release": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "withdraw": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "cycle": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "failures": {}
+  },
+  "overhang2": {
+   "pickup": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "transport": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "seat": {
+    "ok": 0,
+    "n": 2,
+    "wilson95": [
+     0.0,
+     0.6576197760453506
+    ]
+   },
+   "release": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "withdraw": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "cycle": {
+    "ok": 0,
+    "n": 2,
+    "wilson95": [
+     0.0,
+     0.6576197760453506
+    ]
+   },
+   "failures": {
+    "engagement": 1,
+    "seat": 1
+   }
+  },
+  "overhang3": {
+   "pickup": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "transport": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "seat": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "release": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "withdraw": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "cycle": {
+    "ok": 1,
+    "n": 2,
+    "wilson95": [
+     0.09453120463920085,
+     0.9054687953607992
+    ]
+   },
+   "failures": {
+    "engagement": 1
+   }
+  },
+  "stack": {
+   "pickup": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "transport": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "seat": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "release": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "withdraw": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "cycle": {
+    "ok": 2,
+    "n": 2,
+    "wilson95": [
+     0.34238022395464934,
+     1.0
+    ]
+   },
+   "failures": {}
+  }
+ },
+ "rows": [
+  {
+   "inputs": {
+    "layout": "foundation",
+    "i": 0,
+    "mu": 0.2944310186603579,
+    "tolerance_mm": -0.03857227162465736,
+    "accel_m_s2": 1.0976214623916134,
+    "pick_x_mm": -5.564599858530267,
+    "pick_y_mm": 13.717800867937205,
+    "pick_z_mm": -1.4517764514402032,
+    "pick_yaw_deg": 2.3427702864930406,
+    "pick_pitch_deg": 4.485737426317204,
+    "pick_roll_deg": 2.3579617644167428,
+    "place_x_mm": 0.6707194421264623,
+    "place_y_mm": -8.070259257765288,
+    "place_z_mm": -13.90781626909661,
+    "place_yaw_deg": -3.8135469267015387,
+    "place_pitch_deg": -0.34592531264191795,
+    "place_roll_deg": 1.291645399929453
+   },
+   "elapsed_s": 18.79,
+   "trace": "foundation-000",
+   "pickup": false,
+   "transport": false,
+   "seat": false,
+   "release": false,
+   "withdraw": false,
+   "cycle": false,
+   "failure": "engagement",
+   "tries": 1,
+   "landing_mm": [
+    -1.32,
+    0.85,
+    7.14
+   ],
+   "engagement_deg": [
+    -0.13,
+    13.73
+   ],
+   "lift_mm": -0.0,
+   "lift_offset_mm": 398.22,
+   "lift_angle_deg": 0.17,
+   "station_reset_deg": [
+    0.18,
+    0.18
+   ],
+   "max_pre_unload_deg": 0.0,
+   "max_one_end_deg": 0.0,
+   "max_early_sink_mm": 0.0,
+   "outcome": "jammed",
+   "err_mm": [
+    420.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "away_mm": 398.2,
+   "final_arms_deg": [
+    29.9,
+    29.9
+   ],
+   "peak_N": 0.723,
+   "seconds": 3.066
+  },
+  {
+   "inputs": {
+    "layout": "foundation",
+    "i": 1,
+    "mu": 0.41606222521951186,
+    "tolerance_mm": 0.055165310654026384,
+    "accel_m_s2": 1.1181662730999176,
+    "pick_x_mm": 13.122751642319372,
+    "pick_y_mm": 2.1238725330572374,
+    "pick_z_mm": -5.252979841049637,
+    "pick_yaw_deg": -4.34698429807238,
+    "pick_pitch_deg": 2.5360053220854795,
+    "pick_roll_deg": -4.460269967419234,
+    "place_x_mm": 7.504546693735549,
+    "place_y_mm": -6.010055173589381,
+    "place_z_mm": 1.5405384306860448,
+    "place_yaw_deg": 2.868312554355299,
+    "place_pitch_deg": -1.9555082420163217,
+    "place_roll_deg": 1.1675381083251448
+   },
+   "elapsed_s": 19.331,
+   "trace": "foundation-001",
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "failure": "",
+   "tries": 1,
+   "landing_mm": [
+    0.2,
+    0.02,
+    0.3
+   ],
+   "engagement_deg": [
+    0.05,
+    0.06
+   ],
+   "lift_mm": 201.49,
+   "lift_offset_mm": 1.59,
+   "lift_angle_deg": 1.48,
+   "station_reset_deg": [
+    0.18,
+    0.18
+   ],
+   "max_transport_error_mm": 1.63,
+   "max_arm_deg": 0.0,
+   "arrival_offset_mm": [
+    6.55,
+    -6.01,
+    181.51
+   ],
+   "touch_deg": [
+    -0.07,
+    0.09
+   ],
+   "pre_unload_mm": [
+    2.18,
+    1.29,
+    3.93
+   ],
+   "pre_unload_deg": 3.38,
+   "pre_unload_arms_deg": [
+    1.18,
+    -0.47
+   ],
+   "open_deg": [
+    19.61,
+    20.01
+   ],
+   "max_pre_unload_deg": 1.86,
+   "max_one_end_deg": 1.72,
+   "max_early_sink_mm": 8.14,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "away_mm": 168.3,
+   "final_arms_deg": [
+    30.5,
+    30.5
+   ],
+   "peak_N": 0.7454,
+   "seconds": 9.8,
+   "structure_shift_mm": 0
+  },
+  {
+   "inputs": {
+    "layout": "stack",
+    "i": 0,
+    "mu": 0.3747159186376648,
+    "tolerance_mm": -0.018647015532719913,
+    "accel_m_s2": 0.6770838571059673,
+    "pick_x_mm": 14.03726041240082,
+    "pick_y_mm": 2.0784153883097796,
+    "pick_z_mm": -3.3757404247854694,
+    "pick_yaw_deg": -1.434262194735214,
+    "pick_pitch_deg": 2.6017717792636743,
+    "pick_roll_deg": -0.789037777910484,
+    "place_x_mm": 6.224511855405822,
+    "place_y_mm": -14.175216884044822,
+    "place_z_mm": 4.540207209341883,
+    "place_yaw_deg": 1.6296246480379732,
+    "place_pitch_deg": 3.9587455982518787,
+    "place_roll_deg": -1.7199025239524413
+   },
+   "elapsed_s": 6.177,
+   "trace": "stack-000",
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "failure": "",
+   "tries": 1,
+   "landing_mm": [
+    -0.6,
+    -0.3,
+    0.49
+   ],
+   "engagement_deg": [
+    -0.42,
+    -0.38
+   ],
+   "lift_mm": 201.97,
+   "lift_offset_mm": 1.28,
+   "lift_angle_deg": 1.1,
+   "station_reset_deg": [
+    0.18,
+    0.18
+   ],
+   "max_transport_error_mm": 1.73,
+   "max_arm_deg": 0.0,
+   "arrival_offset_mm": [
+    5.33,
+    -14.33,
+    184.53
+   ],
+   "touch_deg": [
+    0.18,
+    -0.86
+   ],
+   "pre_unload_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pre_unload_deg": 0.0,
+   "pre_unload_arms_deg": [
+    -0.15,
+    -0.64
+   ],
+   "open_deg": [
+    3.89,
+    5.02
+   ],
+   "max_pre_unload_deg": 0.43,
+   "max_one_end_deg": 0.02,
+   "max_early_sink_mm": 2.33,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "away_mm": 179.76,
+   "final_arms_deg": [
+    30.0,
+    30.0
+   ],
+   "peak_N": 0.7618,
+   "seconds": 10.488,
+   "structure_shift_mm": 0.0
+  },
+  {
+   "inputs": {
+    "layout": "stack",
+    "i": 1,
+    "mu": 0.43311341843692347,
+    "tolerance_mm": 0.09281873331559196,
+    "accel_m_s2": 1.172814570249425,
+    "pick_x_mm": 1.0090124088582422,
+    "pick_y_mm": -5.993051515457855,
+    "pick_z_mm": -5.686704502451743,
+    "pick_yaw_deg": 0.594227235640977,
+    "pick_pitch_deg": 3.32282388019013,
+    "pick_roll_deg": 0.6841763044601663,
+    "place_x_mm": 6.714195767767188,
+    "place_y_mm": -0.2217336301109036,
+    "place_z_mm": 12.313905186248341,
+    "place_yaw_deg": -2.6655696624018876,
+    "place_pitch_deg": 3.22502135598911,
+    "place_roll_deg": -3.928837098183311
+   },
+   "elapsed_s": 5.19,
+   "trace": "stack-001",
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "failure": "",
+   "tries": 1,
+   "landing_mm": [
+    -0.38,
+    0.22,
+    0.42
+   ],
+   "engagement_deg": [
+    0.38,
+    0.3
+   ],
+   "lift_mm": 202.12,
+   "lift_offset_mm": 1.45,
+   "lift_angle_deg": 1.31,
+   "station_reset_deg": [
+    0.18,
+    0.18
+   ],
+   "max_transport_error_mm": 1.64,
+   "max_arm_deg": 0.0,
+   "arrival_offset_mm": [
+    5.24,
+    -0.49,
+    192.26
+   ],
+   "touch_deg": [
+    1.03,
+    -1.29
+   ],
+   "pre_unload_mm": [
+    0.09,
+    -0.04,
+    0.19
+   ],
+   "pre_unload_deg": 0.22,
+   "pre_unload_arms_deg": [
+    2.1,
+    -0.73
+   ],
+   "open_deg": [
+    20.46,
+    14.63
+   ],
+   "max_pre_unload_deg": 2.09,
+   "max_one_end_deg": 1.3,
+   "max_early_sink_mm": 3.39,
+   "outcome": "seated",
+   "err_mm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.0,
+   "away_mm": 169.93,
+   "final_arms_deg": [
+    30.7,
+    30.7
+   ],
+   "peak_N": 0.7602,
+   "seconds": 9.722,
+   "structure_shift_mm": 0.0
+  },
+  {
+   "inputs": {
+    "layout": "overhang1",
+    "i": 0,
+    "mu": 0.3195101035600192,
+    "tolerance_mm": -0.06846285177913049,
+    "accel_m_s2": 1.1688152514668368,
+    "pick_x_mm": -3.4174629997204646,
+    "pick_y_mm": 0.4713359617765997,
+    "pick_z_mm": 9.779213823198862,
+    "pick_yaw_deg": -2.7888528457819586,
+    "pick_pitch_deg": -4.5572743496458346,
+    "pick_roll_deg": -2.0040990536957004,
+    "place_x_mm": 10.080622379687956,
+    "place_y_mm": -1.215914638310334,
+    "place_z_mm": -12.83384341569629,
+    "place_yaw_deg": 0.3156421260958453,
+    "place_pitch_deg": -0.4316395694069497,
+    "place_roll_deg": -2.2436677182271536
+   },
+   "elapsed_s": 5.39,
+   "trace": "overhang1-000",
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "failure": "",
+   "tries": 1,
+   "landing_mm": [
+    0.03,
+    -0.01,
+    0.22
+   ],
+   "engagement_deg": [
+    -2.17,
+    -0.77
+   ],
+   "lift_mm": 201.61,
+   "lift_offset_mm": 1.87,
+   "lift_angle_deg": 1.74,
+   "station_reset_deg": [
+    0.18,
+    0.18
+   ],
+   "max_transport_error_mm": 1.9,
+   "max_arm_deg": 0.0,
+   "arrival_offset_mm": [
+    8.89,
+    -1.44,
+    167.13
+   ],
+   "touch_deg": [
+    -0.72,
+    -1.88
+   ],
+   "pre_unload_mm": [
+    -0.01,
+    0.0,
+    0.11
+   ],
+   "pre_unload_deg": 0.35,
+   "pre_unload_arms_deg": [
+    -0.63,
+    -1.06
+   ],
+   "open_deg": [
+    16.06,
+    11.65
+   ],
+   "max_pre_unload_deg": 0.0,
+   "max_one_end_deg": 0.0,
+   "max_early_sink_mm": 14.86,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "away_mm": 171.42,
+   "final_arms_deg": [
+    29.7,
+    29.7
+   ],
+   "peak_N": 0.758,
+   "seconds": 9.508,
+   "structure_shift_mm": 0.0
+  },
+  {
+   "inputs": {
+    "layout": "overhang1",
+    "i": 1,
+    "mu": 0.39713513219017216,
+    "tolerance_mm": -0.10810760474370515,
+    "accel_m_s2": 1.860309927796134,
+    "pick_x_mm": -5.490483263757375,
+    "pick_y_mm": 0.4915981417099226,
+    "pick_z_mm": 15.281485606416386,
+    "pick_yaw_deg": 0.8832823062990469,
+    "pick_pitch_deg": 0.5996426248648348,
+    "pick_roll_deg": -0.045120788877477835,
+    "place_x_mm": 5.480484014265892,
+    "place_y_mm": -13.974038671495924,
+    "place_z_mm": 5.10100204838573,
+    "place_yaw_deg": -0.0011269660830270922,
+    "place_pitch_deg": -2.7476457781813677,
+    "place_roll_deg": 3.2555214790833347
+   },
+   "elapsed_s": 4.992,
+   "trace": "overhang1-001",
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "failure": "",
+   "tries": 1,
+   "landing_mm": [
+    -0.15,
+    -0.06,
+    0.72
+   ],
+   "engagement_deg": [
+    -0.96,
+    -1.04
+   ],
+   "lift_mm": 201.34,
+   "lift_offset_mm": 1.72,
+   "lift_angle_deg": 1.5,
+   "station_reset_deg": [
+    0.18,
+    0.18
+   ],
+   "max_transport_error_mm": 1.94,
+   "max_arm_deg": 0.0,
+   "arrival_offset_mm": [
+    3.92,
+    -13.73,
+    184.99
+   ],
+   "touch_deg": [
+    -1.4,
+    -0.9
+   ],
+   "pre_unload_mm": [
+    1.12,
+    1.31,
+    2.12
+   ],
+   "pre_unload_deg": 2.88,
+   "pre_unload_arms_deg": [
+    -0.67,
+    -1.0
+   ],
+   "open_deg": [
+    10.59,
+    21.63
+   ],
+   "max_pre_unload_deg": 0.84,
+   "max_one_end_deg": 0.63,
+   "max_early_sink_mm": 19.78,
+   "outcome": "seated",
+   "err_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "angle_deg": 0.01,
+   "away_mm": 167.32,
+   "final_arms_deg": [
+    29.4,
+    29.4
+   ],
+   "peak_N": 0.751,
+   "seconds": 9.528,
+   "structure_shift_mm": 0.0
+  },
+  {
+   "inputs": {
+    "layout": "overhang2",
+    "i": 0,
+    "mu": 0.44642308654383,
+    "tolerance_mm": 0.13012686930807513,
+    "accel_m_s2": 1.9056195774248526,
+    "pick_x_mm": 5.322654629895647,
+    "pick_y_mm": -2.1052604521183857,
+    "pick_z_mm": -15.993099000435034,
+    "pick_yaw_deg": -4.20037740035337,
+    "pick_pitch_deg": -2.628385850202127,
+    "pick_roll_deg": -0.5563214430498729,
+    "place_x_mm": 4.676565230793993,
+    "place_y_mm": -5.881969437506181,
+    "place_z_mm": 13.371266080013282,
+    "place_yaw_deg": -3.5888431982402027,
+    "place_pitch_deg": -4.813665501198276,
+    "place_roll_deg": -3.8162031643185514
+   },
+   "elapsed_s": 0.321,
+   "trace": "overhang2-000",
+   "pickup": false,
+   "transport": false,
+   "seat": false,
+   "release": false,
+   "withdraw": false,
+   "cycle": false,
+   "failure": "engagement",
+   "tries": 1,
+   "landing_mm": [
+    -0.5,
+    -0.01,
+    0.4
+   ],
+   "engagement_deg": [
+    23.05,
+    28.18
+   ],
+   "lift_mm": -0.0,
+   "lift_offset_mm": 392.13,
+   "lift_angle_deg": 0.17,
+   "station_reset_deg": [
+    0.18,
+    0.18
+   ],
+   "max_pre_unload_deg": 0.0,
+   "max_one_end_deg": 0.0,
+   "max_early_sink_mm": 0.0,
+   "outcome": "jammed",
+   "err_mm": [
+    420.0,
+    0.0,
+    -22.0
+   ],
+   "angle_deg": 0.0,
+   "away_mm": 370.09,
+   "final_arms_deg": [
+    31.0,
+    31.0
+   ],
+   "peak_N": 0.6461,
+   "seconds": 2.752
+  },
+  {
+   "inputs": {
+    "layout": "overhang2",
+    "i": 1,
+    "mu": 0.24868036607783017,
+    "tolerance_mm": -0.06489992193073929,
+    "accel_m_s2": 1.5175150384301688,
+    "pick_x_mm": -11.402216739021506,
+    "pick_y_mm": -2.0517261507621445,
+    "pick_z_mm": -1.6642464864845543,
+    "pick_yaw_deg": 4.2889448646013335,
+    "pick_pitch_deg": -0.6076585225248046,
+    "pick_roll_deg": 0.1290713288168721,
+    "place_x_mm": -5.12649219940375,
+    "place_y_mm": 3.9625104870555883,
+    "place_z_mm": -13.304773280792862,
+    "place_yaw_deg": 4.101661697871135,
+    "place_pitch_deg": 4.758010766211449,
+    "place_roll_deg": -2.895657969613339
+   },
+   "elapsed_s": 6.323,
+   "trace": "overhang2-001",
+   "pickup": true,
+   "transport": true,
+   "seat": false,
+   "release": true,
+   "withdraw": true,
+   "cycle": false,
+   "failure": "seat",
+   "tries": 1,
+   "landing_mm": [
+    0.25,
+    0.2,
+    0.39
+   ],
+   "engagement_deg": [
+    -0.71,
+    -0.75
+   ],
+   "lift_mm": 201.6,
+   "lift_offset_mm": 2.41,
+   "lift_angle_deg": 1.81,
+   "station_reset_deg": [
+    0.18,
+    0.18
+   ],
+   "max_transport_error_mm": 2.95,
+   "max_arm_deg": 0.0,
+   "arrival_offset_mm": [
+    -7.18,
+    3.59,
+    166.6
+   ],
+   "touch_deg": [
+    0.33,
+    -1.88
+   ],
+   "pre_unload_mm": [
+    0.91,
+    0.33,
+    3.45
+   ],
+   "pre_unload_deg": 5.11,
+   "pre_unload_arms_deg": [
+    -0.64,
+    -1.26
+   ],
+   "open_deg": [
+    18.7,
+    10.75
+   ],
+   "max_pre_unload_deg": 0.49,
+   "max_one_end_deg": 0.48,
+   "max_early_sink_mm": 20.62,
+   "outcome": "jammed",
+   "err_mm": [
+    1.07,
+    -0.87,
+    2.9
+   ],
+   "angle_deg": 4.12,
+   "away_mm": 166.02,
+   "final_arms_deg": [
+    29.7,
+    29.7
+   ],
+   "peak_N": 0.7534,
+   "seconds": 9.338,
+   "structure_shift_mm": 0.04
+  },
+  {
+   "inputs": {
+    "layout": "overhang3",
+    "i": 0,
+    "mu": 0.24739806340658527,
+    "tolerance_mm": 0.05686934839827518,
+    "accel_m_s2": 1.9619705609811278,
+    "pick_x_mm": 0.834799133282194,
+    "pick_y_mm": 13.090770761145217,
+    "pick_z_mm": -9.46916853895343,
+    "pick_yaw_deg": 1.6890161430973771,
+    "pick_pitch_deg": -4.557029410710653,
+    "pick_roll_deg": 4.237301971290432,
+    "place_x_mm": -0.30706527584953075,
+    "place_y_mm": 0.1922381156690692,
+    "place_z_mm": -15.276862804354629,
+    "place_yaw_deg": -0.6271856171115324,
+    "place_pitch_deg": 0.3714486628978628,
+    "place_roll_deg": 4.822475994301369
+   },
+   "elapsed_s": 0.617,
+   "trace": "overhang3-000",
+   "pickup": false,
+   "transport": false,
+   "seat": false,
+   "release": false,
+   "withdraw": false,
+   "cycle": false,
+   "failure": "engagement",
+   "tries": 1,
+   "landing_mm": [
+    1.19,
+    1.16,
+    5.27
+   ],
+   "engagement_deg": [
+    6.28,
+    14.87
+   ],
+   "lift_mm": -0.0,
+   "lift_offset_mm": 397.24,
+   "lift_angle_deg": 0.17,
+   "station_reset_deg": [
+    0.2,
+    0.18
+   ],
+   "max_pre_unload_deg": 0.0,
+   "max_one_end_deg": 0.0,
+   "max_early_sink_mm": 0.0,
+   "outcome": "jammed",
+   "err_mm": [
+    420.0,
+    0.0,
+    -32.93
+   ],
+   "angle_deg": 0.03,
+   "away_mm": 364.22,
+   "final_arms_deg": [
+    30.5,
+    30.5
+   ],
+   "peak_N": 0.643,
+   "seconds": 2.962
+  },
+  {
+   "inputs": {
+    "layout": "overhang3",
+    "i": 1,
+    "mu": 0.22295843060825962,
+    "tolerance_mm": 0.01247130845300648,
+    "accel_m_s2": 1.0166988103180077,
+    "pick_x_mm": -6.71387232553372,
+    "pick_y_mm": 10.485055381652952,
+    "pick_z_mm": 15.903019529828143,
+    "pick_yaw_deg": 2.2470708036635756,
+    "pick_pitch_deg": 1.2701303365266892,
+    "pick_roll_deg": -3.90333872811138,
+    "place_x_mm": 9.803310453625869,
+    "place_y_mm": 8.836634100412072,
+    "place_z_mm": 8.775995400955097,
+    "place_yaw_deg": 0.7643526402650282,
+    "place_pitch_deg": 4.4219062088650105,
+    "place_roll_deg": -3.7798172897466564
+   },
+   "elapsed_s": 7.578,
+   "trace": "overhang3-001",
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "failure": "",
+   "tries": 1,
+   "landing_mm": [
+    0.0,
+    -0.0,
+    0.21
+   ],
+   "engagement_deg": [
+    -0.22,
+    -0.21
+   ],
+   "lift_mm": 201.67,
+   "lift_offset_mm": 1.9,
+   "lift_angle_deg": 1.72,
+   "station_reset_deg": [
+    0.2,
+    0.18
+   ],
+   "max_transport_error_mm": 1.96,
+   "max_arm_deg": 0.0,
+   "arrival_offset_mm": [
+    8.35,
+    8.53,
+    188.73
+   ],
+   "touch_deg": [
+    -0.28,
+    -1.38
+   ],
+   "pre_unload_mm": [
+    1.38,
+    -0.56,
+    2.46
+   ],
+   "pre_unload_deg": 2.32,
+   "pre_unload_arms_deg": [
+    -0.28,
+    -1.49
+   ],
+   "open_deg": [
+    18.67,
+    11.38
+   ],
+   "max_pre_unload_deg": 0.09,
+   "max_one_end_deg": 0.08,
+   "max_early_sink_mm": 12.93,
+   "outcome": "seated",
+   "err_mm": [
+    -0.02,
+    0.0,
+    -0.0
+   ],
+   "angle_deg": 0.05,
+   "away_mm": 170.48,
+   "final_arms_deg": [
+    30.2,
+    30.2
+   ],
+   "peak_N": 0.7316,
+   "seconds": 9.954,
+   "structure_shift_mm": 0.24
+  }
+ ]
+}

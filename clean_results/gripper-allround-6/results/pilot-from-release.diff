@@ -1,0 +1,80 @@
+--- release/g6_sim.py
++++ pilot/g6_sim.py
+@@ -189,7 +189,7 @@
+ 
+ 
+ def cycle(row,frames=None,dt=.002,p=D.Params(),drone=Drone(att=(.2,.004)),hinge=5e-6,
+-          settle=.42,unload=.65,creep=.25,stroke=.0035):
++          settle=.30,unload=.45,creep=.22,force_loss=0.):
+     """One continuous contact world. Setpoints depend only on drone pose, rate and time."""
+     ex=lambda k: row['pick_'+k]
+     ey=lambda k: row['place_'+k]
+@@ -224,7 +224,7 @@
+     one_end_deg=0.
+     max_arm=0.
+     worst=0.
+-    for i in range(int(19/dt)):
++    for i in range(int(14/dt)):
+         age=i*dt-t0
+         v=np.zeros(3)
+         u=np.zeros(3)
+@@ -241,7 +241,7 @@
+             if still>.15:
+                 phase,t0='station rest',i*dt
+         elif phase=='station rest':
+-            M=.34*s.mg
++            M=0.
+             tgt=pos.copy()
+             tgt[2]-=.02
+             if age>.43:
+@@ -253,31 +253,15 @@
+             M+=s.mb*min(1.,age/.1)
+             v[2]=.16
+             tgt[2]+=v[2]*dt
+-            if .14<age<.27 and speed>.32 and out["tries"]==1:
+-                # Empty response to the pickup thrust ramp. Re-enter at the same
+-                # horizontal estimate. No brick pose or hinge state is used.
+-                out['tries']=2
+-                out['retry_speed']=float(speed)
+-                out['initial_landing_mm']=out['landing_mm']
+-                phase,t0='retry hover',i*dt
+-                tgt=pos.copy()
+-                tgt[2]+=.04
+-                still=0.
+-                yp=0.
+-                tilt=R.identity()
+-            elif age>1.30:
++            if age>1.30:
+                 off,ang=s.hangs()
+                 h=body_pose(d,s.info,s.j)[0][2]
+                 out.update(lift_mm=round(h,2),lift_offset_mm=round(off,2),lift_angle_deg=round(ang,2),
+                            station_reset_deg=np.degrees(s.frame()['levers']).round(2).tolist())
+                 if off>6 or ang>8 or h<100:
+                     break
+-                out.update(pickup=True,first_pickup=out['tries']==1,failure='transport excursion')
++                out.update(pickup=True,failure='lost transport')
+                 phase,t0='brake lift',i*dt
+-                tgt=pos.copy()
+-        elif phase=='retry hover':
+-            if age>.55:
+-                phase,t0='arrival',i*dt
+                 tgt=pos.copy()
+         elif phase=='brake lift':
+             M+=s.mb
+@@ -300,7 +284,6 @@
+                 worst=max(worst,s.hangs()[0])
+                 max_arm=max(max_arm,float(np.degrees(d.qpos[s.arms]).max()))
+             if age>dur+.36:
+-                out["gross_transport_loss"]=bool(s.hangs()[0]>40)
+                 out.update(max_transport_error_mm=round(worst,2),max_arm_deg=round(max_arm,1),arrival_offset_mm=np.round(pos*1000-target,2).tolist())
+                 if worst>9 or s.hangs()[1]>10:
+                     break
+@@ -327,7 +310,7 @@
+                     tgt=pos.copy()
+         elif phase=='unload':
+             yaw,rt=ya,final
+-            v[2]=-stroke/.15 if age<=.15 else 0.
++            v[2]=-.06
+             tgt[2]+=v[2]*dt
+             if age>unload:
+                 out['open_deg']=np.degrees(d.qpos[s.arms]).round(2).tolist()

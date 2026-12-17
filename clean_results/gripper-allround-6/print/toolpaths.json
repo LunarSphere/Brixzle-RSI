@@ -1,0 +1,51 @@
+{
+  "Arm pivot and toe": {
+    "label": 102,
+    "min_clear_mm_all_layers": [
+      2.226,
+      2.076,
+      2.076
+    ],
+    "display_z": 0.84,
+    "segment_count": 471
+  },
+  "Hub slot and axle": {
+    "label": 110,
+    "min_clear_mm_all_layers": [
+      2.026,
+      2.28,
+      2.28
+    ],
+    "display_z": 0.84,
+    "segment_count": 208
+  },
+  "M2 pad pair": {
+    "label": 116,
+    "min_clear_mm_all_layers": [
+      2.169,
+      2.17
+    ],
+    "display_z": 2.76,
+    "segment_count": 42
+  },
+  "Rocker axle": {
+    "label": 140,
+    "min_clear_mm_all_layers": [
+      2.274
+    ],
+    "display_z": 6.6,
+    "segment_count": 170
+  },
+  "Coupon": {
+    "label": 144,
+    "min_clear_mm_all_layers": [
+      2.027,
+      2.075,
+      2.175,
+      2.225,
+      2.274
+    ],
+    "display_z": 0.84,
+    "segment_count": 686
+  }
+}

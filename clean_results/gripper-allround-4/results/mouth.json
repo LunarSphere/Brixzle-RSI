@@ -1,0 +1,41 @@
+{
+  "label": "Guard cylinders inside bounding mouth only. 72 azimuths every 5 degrees, level approach. No guarantee of alignment.",
+  "inside_by_radius_and_yaw": {
+    "0": {
+      "0": 72,
+      "5": 72
+    },
+    "5": {
+      "0": 72,
+      "5": 72
+    },
+    "10": {
+      "0": 72,
+      "5": 72
+    },
+    "16": {
+      "0": 72,
+      "5": 72
+    },
+    "20": {
+      "0": 72,
+      "5": 72
+    },
+    "25": {
+      "0": 51,
+      "5": 33
+    },
+    "30": {
+      "0": 26,
+      "5": 6
+    },
+    "35": {
+      "0": 4,
+      "5": 0
+    },
+    "40": {
+      "0": 0,
+      "5": 0
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+    "error_string": "Success.",
+    "layer_height": 0.20000000298023224,
+    "peak_rss_mb": 112.171875,
+    "plate_index": 0,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 66.62796020507813,
+                "Bridge": 55.07474899291992,
+                "Custom": 287.3974914550781,
+                "Flush": 29.0,
+                "Gap infill": 59.492347717285156,
+                "Inner wall": 241.7076416015625,
+                "Internal solid infill": 208.72378540039063,
+                "Outer wall": 432.5262145996094,
+                "Sparse infill": 46.276954650878906,
+                "Top surface": 61.62474822998047,
+                "Travel": 246.5067138671875,
+                "Undefined": 238.74075317382813
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFA00",
+                    "id": 1,
+                    "main_used_g": 5.617305278778076,
+                    "total_used_g": 5.617305278778076
+                }
+            ],
+            "id": 1,
+            "layer_filament_change": 0,
+            "main_predication": 1389.5654296875,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 51.29999542236328,
+                        "height": 2.0,
+                        "width": 29.450000762939453,
+                        "x": 14.351699829101563,
+                        "y": 97.55000305175781,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "jaw",
+                    "triangle_count": 968
+                },
+                {
+                    "bbox": {
+                        "depth": 51.29999542236328,
+                        "height": 2.0,
+                        "width": 29.450000762939453,
+                        "x": 42.35169982910156,
+                        "y": 97.55000305175781,
+                        "z": 0.0
+                    },
+                    "id": 9,
+                    "name": "jaw",
+                    "triangle_count": 968
+                },
+                {
+                    "bbox": {
+                        "depth": 51.29999542236328,
+                        "height": 2.0,
+                        "width": 29.450000762939453,
+                        "x": 70.35169982910156,
+                        "y": 97.55000305175781,
+                        "z": 0.0
+                    },
+                    "id": 13,
+                    "name": "jaw",
+                    "triangle_count": 968
+                },
+                {
+                    "bbox": {
+                        "depth": 51.29999542236328,
+                        "height": 2.0,
+                        "width": 29.450000762939453,
+                        "x": 98.35169982910156,
+                        "y": 97.55000305175781,
+                        "z": 0.0
+                    },
+                    "id": 17,
+                    "name": "jaw",
+                    "triangle_count": 968
+                },
+                {
+                    "bbox": {
+                        "depth": 18.699996948242188,
+                        "height": 2.0,
+                        "width": 21.69732093811035,
+                        "x": 116.35163879394531,
+                        "y": 97.55000305175781,
+                        "z": 0.0
+                    },
+                    "id": 21,
+                    "name": "spring-hub",
+                    "triangle_count": 1340
+                },
+                {
+                    "bbox": {
+                        "depth": 18.699996948242188,
+                        "height": 2.0,
+                        "width": 21.69732093811035,
+                        "x": 144.3516387939453,
+                        "y": 97.55000305175781,
+                        "z": 0.0
+                    },
+                    "id": 25,
+                    "name": "stop-hub",
+                    "triangle_count": 2220
+                },
+                {
+                    "bbox": {
+                        "depth": 52.39999771118164,
+                        "height": 4.0,
+                        "width": 13.0,
+                        "x": 172.35169982910156,
+                        "y": 97.55000305175781,
+                        "z": 0.0
+                    },
+                    "id": 29,
+                    "name": "spine",
+                    "triangle_count": 84
+                },
+                {
+                    "bbox": {
+                        "depth": 11.99999713897705,
+                        "height": 3.700000047683716,
+                        "width": 36.0,
+                        "x": 192.35169982910156,
+                        "y": 97.55000305175781,
+                        "z": -2.3841858265427618e-08
+                    },
+                    "id": 33,
+                    "name": "mount",
+                    "triangle_count": 1048
+                },
+                {
+                    "bbox": {
+                        "depth": 42.89999771118164,
+                        "height": 0.6000000238418579,
+                        "width": 7.296625137329102,
+                        "x": 234.3516845703125,
+                        "y": 97.55000305175781,
+                        "z": -1.1920929132713809e-08
+                    },
+                    "id": 37,
+                    "name": "leaf",
+                    "triangle_count": 108
+                },
+                {
+                    "bbox": {
+                        "depth": 42.89999771118164,
+                        "height": 0.6000000238418579,
+                        "width": 7.296625137329102,
+                        "x": 142.3516845703125,
+                        "y": 115.55000305175781,
+                        "z": -1.1920929132713809e-08
+                    },
+                    "id": 41,
+                    "name": "leaf",
+                    "triangle_count": 108
+                }
+            ],
+            "times": {
+                "conflict_check_time": 10,
+                "detect_overhangs_time": 7,
+                "export_gcode_time": 388,
+                "flush_plan_time": 0,
+                "generate_support_material_time": 15,
+                "infill_generate_time": 64,
+                "infill_time": 131,
+                "ironing_time": 0,
+                "make_perimeters_time": 157,
+                "multifilament_segment_2d_time": 0,
+                "other_slice_time": 4,
+                "prepare_infill_time": 66,
+                "region_split_time": 0,
+                "skirt_brim_time": 0,
+                "slice_layers_time": 41,
+                "sliced_time": 774,
+                "sliced_time_with_cache": 388,
+                "support_detect_time": 0,
+                "support_interface_time": 0,
+                "support_normal_generate_time": 0,
+                "support_toolpath_time": 0,
+                "support_tree_generate_time": 0,
+                "toolpath_time": 48,
+                "wall_time": 116,
+                "wipe_tower_time": 12
+            },
+            "total_predication": 1727.1968994140625,
+            "triangle_count": 8780,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 15.0,
+    "times": {
+        "export_3mf_time": 0,
+        "export_slicedata_time": 0,
+        "export_time": 0,
+        "import_time": 34,
+        "load_slicedata_time": 0,
+        "prepare_time": 39
+    },
+    "upward_compatible_machine": [
+        "Bambu Lab A1 0.4 nozzle",
+        "Bambu Lab P2S 0.4 nozzle",
+        "Bambu Lab H2S 0.4 nozzle",
+        "Bambu Lab H2D 0.4 nozzle",
+        "Bambu Lab H2D Pro 0.4 nozzle",
+        "Bambu Lab H2C 0.4 nozzle",
+        "Bambu Lab A2L 0.4 nozzle"
+    ],
+    "wall_loops": 2
+}

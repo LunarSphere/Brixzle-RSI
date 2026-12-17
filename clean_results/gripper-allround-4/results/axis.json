@@ -1,0 +1,1583 @@
+[
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 0,
+   "place_y_mm": 0
+  },
+  "results": {
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.4,
+      -0.0,
+      22.039
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 22.95,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.884,
+      0.0,
+      -3.791
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 7.859,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      0.5,
+      -0.0,
+      -3.789
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 3.821,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      0.032,
+      -0.0,
+      0.032
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "hang_mm": 0.044,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      0.0,
+      -0.0,
+      189.946
+     ],
+     "brick_mm": [
+      0.341,
+      -0.001,
+      189.902
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 296.146,
+     "angle_deg": 0.228
+    },
+    "carry": {
+     "carrier_mm": [
+      0.0,
+      235.916,
+      200.996
+     ],
+     "brick_mm": [
+      0.361,
+      236.935,
+      200.957
+     ],
+     "hang_mm": 0.046,
+     "seat_mm": 189.959,
+     "angle_deg": 0.666
+    },
+    "brake": {
+     "carrier_mm": [
+      0.0,
+      235.936,
+      201.0
+     ],
+     "brick_mm": [
+      0.362,
+      235.954,
+      200.955
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 189.955,
+     "angle_deg": 0.242
+    },
+    "approach stack": {
+     "carrier_mm": [
+      0.0,
+      236.0,
+      59.033
+     ],
+     "brick_mm": [
+      0.376,
+      236.003,
+      58.988
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 47.989,
+     "angle_deg": 0.25
+    },
+    "settle": {
+     "carrier_mm": [
+      0.034,
+      236.0,
+      11.034
+     ],
+     "brick_mm": [
+      -0.0,
+      236.0,
+      11.0
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 0.001,
+     "angle_deg": 0.001
+    },
+    "unload": {
+     "carrier_mm": [
+      0.034,
+      236.0,
+      7.043
+     ],
+     "brick_mm": [
+      -0.001,
+      236.0,
+      10.999
+     ],
+     "hang_mm": 3.956,
+     "seat_mm": 0.002,
+     "angle_deg": 0.003
+    },
+    "back out": {
+     "carrier_mm": [
+      -6.353,
+      236.0,
+      7.043
+     ],
+     "brick_mm": [
+      -0.001,
+      236.0,
+      10.999
+     ],
+     "hang_mm": 7.483,
+     "seat_mm": 0.002,
+     "angle_deg": 0.004
+    },
+    "withdraw": {
+     "carrier_mm": [
+      -6.353,
+      236.0,
+      138.979
+     ],
+     "brick_mm": [
+      -0.001,
+      236.0,
+      10.999
+     ],
+     "hang_mm": 128.138,
+     "seat_mm": 0.002,
+     "angle_deg": 0.004
+    }
+   }
+  },
+  "seconds": 1.2675319580012
+ },
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 5,
+   "place_y_mm": 5
+  },
+  "results": {
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.406,
+      3.55,
+      23.734
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 25.619,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.858,
+      -0.279,
+      -3.794
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 7.878,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      0.501,
+      -0.016,
+      -3.785
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 3.82,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      0.032,
+      0.0,
+      0.032
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      0.0,
+      0.0,
+      189.946
+     ],
+     "brick_mm": [
+      0.341,
+      0.003,
+      189.902
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 296.143,
+     "angle_deg": 0.228
+    },
+    "carry": {
+     "carrier_mm": [
+      0.0,
+      240.915,
+      200.996
+     ],
+     "brick_mm": [
+      0.361,
+      241.955,
+      200.957
+     ],
+     "hang_mm": 0.046,
+     "seat_mm": 190.051,
+     "angle_deg": 0.678
+    },
+    "brake": {
+     "carrier_mm": [
+      0.0,
+      240.935,
+      201.0
+     ],
+     "brick_mm": [
+      0.362,
+      240.953,
+      200.955
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 190.02,
+     "angle_deg": 0.242
+    },
+    "approach stack": {
+     "carrier_mm": [
+      0.0,
+      241.0,
+      59.033
+     ],
+     "brick_mm": [
+      0.376,
+      241.003,
+      58.988
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 48.249,
+     "angle_deg": 0.25
+    },
+    "settle": {
+     "carrier_mm": [
+      0.165,
+      236.013,
+      11.018
+     ],
+     "brick_mm": [
+      -0.036,
+      235.968,
+      11.012
+     ],
+     "hang_mm": 0.723,
+     "seat_mm": 0.049,
+     "angle_deg": 0.113
+    },
+    "unload": {
+     "carrier_mm": [
+      0.165,
+      236.013,
+      7.026
+     ],
+     "brick_mm": [
+      -0.034,
+      236.0,
+      11.002
+     ],
+     "hang_mm": 3.982,
+     "seat_mm": 0.035,
+     "angle_deg": 0.083
+    },
+    "back out": {
+     "carrier_mm": [
+      -6.222,
+      236.013,
+      7.026
+     ],
+     "brick_mm": [
+      -0.023,
+      236.0,
+      11.001
+     ],
+     "hang_mm": 7.365,
+     "seat_mm": 0.023,
+     "angle_deg": 0.055
+    },
+    "withdraw": {
+     "carrier_mm": [
+      -6.222,
+      236.013,
+      138.962
+     ],
+     "brick_mm": [
+      -0.002,
+      236.0,
+      10.999
+     ],
+     "hang_mm": 128.114,
+     "seat_mm": 0.002,
+     "angle_deg": 0.005
+    }
+   }
+  },
+  "seconds": 1.1950659999856725
+ },
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 10,
+   "place_y_mm": 10
+  },
+  "results": {
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.413,
+      5.694,
+      27.134
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 29.549,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.847,
+      -0.37,
+      -3.811
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 7.904,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      0.5,
+      0.014,
+      -3.789
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 3.822,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      0.032,
+      -0.0,
+      0.032
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "hang_mm": 0.044,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      0.0,
+      -0.0,
+      189.946
+     ],
+     "brick_mm": [
+      0.341,
+      -0.001,
+      189.902
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 296.146,
+     "angle_deg": 0.228
+    },
+    "carry": {
+     "carrier_mm": [
+      0.0,
+      245.913,
+      200.996
+     ],
+     "brick_mm": [
+      0.361,
+      246.975,
+      200.957
+     ],
+     "hang_mm": 0.046,
+     "seat_mm": 190.274,
+     "angle_deg": 0.691
+    },
+    "brake": {
+     "carrier_mm": [
+      0.0,
+      245.934,
+      201.0
+     ],
+     "brick_mm": [
+      0.362,
+      245.952,
+      200.955
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 190.216,
+     "angle_deg": 0.242
+    },
+    "approach stack": {
+     "carrier_mm": [
+      0.0,
+      246.0,
+      59.033
+     ],
+     "brick_mm": [
+      0.376,
+      246.003,
+      58.988
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 49.021,
+     "angle_deg": 0.25
+    },
+    "settle": {
+     "carrier_mm": [
+      0.188,
+      236.053,
+      11.031
+     ],
+     "brick_mm": [
+      -0.029,
+      235.923,
+      11.03
+     ],
+     "hang_mm": 0.855,
+     "seat_mm": 0.088,
+     "angle_deg": 0.154
+    },
+    "unload": {
+     "carrier_mm": [
+      0.188,
+      236.053,
+      7.037
+     ],
+     "brick_mm": [
+      -0.035,
+      236.0,
+      11.003
+     ],
+     "hang_mm": 3.972,
+     "seat_mm": 0.036,
+     "angle_deg": 0.085
+    },
+    "back out": {
+     "carrier_mm": [
+      -6.199,
+      236.053,
+      7.037
+     ],
+     "brick_mm": [
+      -0.024,
+      236.0,
+      11.001
+     ],
+     "hang_mm": 7.338,
+     "seat_mm": 0.024,
+     "angle_deg": 0.057
+    },
+    "withdraw": {
+     "carrier_mm": [
+      -6.199,
+      236.053,
+      138.973
+     ],
+     "brick_mm": [
+      -0.002,
+      236.0,
+      10.999
+     ],
+     "hang_mm": 128.125,
+     "seat_mm": 0.002,
+     "angle_deg": 0.005
+    }
+   }
+  },
+  "seconds": 1.1729920410143677
+ },
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 16,
+   "place_y_mm": 16
+  },
+  "results": {
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.425,
+      8.085,
+      31.414
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 34.176,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.901,
+      -0.136,
+      -3.79
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 7.883,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      0.503,
+      0.001,
+      -3.778
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 3.815,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      0.032,
+      -0.001,
+      0.031
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "hang_mm": 0.051,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      0.0,
+      0.0,
+      189.946
+     ],
+     "brick_mm": [
+      0.341,
+      -0.003,
+      189.902
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 296.148,
+     "angle_deg": 0.228
+    },
+    "carry": {
+     "carrier_mm": [
+      0.0,
+      251.911,
+      200.996
+     ],
+     "brick_mm": [
+      0.361,
+      252.999,
+      200.958
+     ],
+     "hang_mm": 0.046,
+     "seat_mm": 190.717,
+     "angle_deg": 0.705
+    },
+    "brake": {
+     "carrier_mm": [
+      0.0,
+      251.932,
+      201.0
+     ],
+     "brick_mm": [
+      0.362,
+      251.951,
+      200.955
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 190.624,
+     "angle_deg": 0.242
+    },
+    "approach stack": {
+     "carrier_mm": [
+      0.0,
+      252.0,
+      59.033
+     ],
+     "brick_mm": [
+      0.376,
+      252.003,
+      58.988
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 50.587,
+     "angle_deg": 0.25
+    },
+    "settle": {
+     "carrier_mm": [
+      0.096,
+      235.992,
+      11.016
+     ],
+     "brick_mm": [
+      -0.02,
+      235.991,
+      11.003
+     ],
+     "hang_mm": 0.582,
+     "seat_mm": 0.022,
+     "angle_deg": 0.054
+    },
+    "unload": {
+     "carrier_mm": [
+      0.096,
+      235.992,
+      7.025
+     ],
+     "brick_mm": [
+      -0.015,
+      236.0,
+      11.0
+     ],
+     "hang_mm": 3.977,
+     "seat_mm": 0.015,
+     "angle_deg": 0.036
+    },
+    "back out": {
+     "carrier_mm": [
+      -6.291,
+      235.992,
+      7.024
+     ],
+     "brick_mm": [
+      -0.003,
+      236.0,
+      10.999
+     ],
+     "hang_mm": 7.438,
+     "seat_mm": 0.004,
+     "angle_deg": 0.009
+    },
+    "withdraw": {
+     "carrier_mm": [
+      -6.291,
+      235.992,
+      138.961
+     ],
+     "brick_mm": [
+      -0.002,
+      236.0,
+      10.999
+     ],
+     "hang_mm": 128.117,
+     "seat_mm": 0.002,
+     "angle_deg": 0.005
+    }
+   }
+  },
+  "seconds": 1.1870714590186253
+ },
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 20,
+   "place_y_mm": 20
+  },
+  "results": {
+   "pickup": true,
+   "transport": true,
+   "seat": true,
+   "release": true,
+   "withdraw": true,
+   "cycle": true,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.474,
+      9.796,
+      34.363
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 37.508,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.872,
+      -0.314,
+      -3.8
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 7.902,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      0.501,
+      0.013,
+      -3.783
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 3.818,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      0.032,
+      0.0,
+      0.032
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "hang_mm": 0.046,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      0.0,
+      0.0,
+      189.946
+     ],
+     "brick_mm": [
+      0.341,
+      0.003,
+      189.902
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 296.143,
+     "angle_deg": 0.228
+    },
+    "carry": {
+     "carrier_mm": [
+      0.0,
+      255.909,
+      200.996
+     ],
+     "brick_mm": [
+      0.361,
+      257.015,
+      200.958
+     ],
+     "hang_mm": 0.046,
+     "seat_mm": 191.117,
+     "angle_deg": 0.715
+    },
+    "brake": {
+     "carrier_mm": [
+      0.0,
+      255.931,
+      201.0
+     ],
+     "brick_mm": [
+      0.362,
+      255.95,
+      200.955
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 191.0,
+     "angle_deg": 0.242
+    },
+    "approach stack": {
+     "carrier_mm": [
+      0.0,
+      256.0,
+      59.033
+     ],
+     "brick_mm": [
+      0.376,
+      256.003,
+      58.988
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 51.991,
+     "angle_deg": 0.25
+    },
+    "settle": {
+     "carrier_mm": [
+      0.109,
+      236.067,
+      11.041
+     ],
+     "brick_mm": [
+      -0.007,
+      235.964,
+      11.027
+     ],
+     "hang_mm": 0.512,
+     "seat_mm": 0.045,
+     "angle_deg": 0.095
+    },
+    "unload": {
+     "carrier_mm": [
+      0.109,
+      236.064,
+      7.048
+     ],
+     "brick_mm": [
+      -0.03,
+      236.0,
+      11.002
+     ],
+     "hang_mm": 3.957,
+     "seat_mm": 0.03,
+     "angle_deg": 0.072
+    },
+    "back out": {
+     "carrier_mm": [
+      -6.278,
+      236.065,
+      7.048
+     ],
+     "brick_mm": [
+      -0.018,
+      236.0,
+      11.0
+     ],
+     "hang_mm": 7.404,
+     "seat_mm": 0.018,
+     "angle_deg": 0.044
+    },
+    "withdraw": {
+     "carrier_mm": [
+      -6.278,
+      236.065,
+      138.984
+     ],
+     "brick_mm": [
+      -0.002,
+      236.0,
+      10.999
+     ],
+     "hang_mm": 128.139,
+     "seat_mm": 0.002,
+     "angle_deg": 0.005
+    }
+   }
+  },
+  "seconds": 1.1564694160188083
+ },
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 25,
+   "place_y_mm": 25
+  },
+  "results": {
+   "pickup": false,
+   "transport": false,
+   "seat": false,
+   "release": false,
+   "withdraw": false,
+   "cycle": false,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.4,
+      28.423,
+      45.174
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 69.509,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.837,
+      5.96,
+      5.622
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 32.395,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      0.57,
+      -0.402,
+      9.106
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 9.206,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      0.402,
+      -0.403,
+      20.11
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 20.119,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      0.002,
+      -0.002,
+      208.482
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 208.482,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    }
+   }
+  },
+  "seconds": 0.6372862499847542
+ },
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 30,
+   "place_y_mm": 30
+  },
+  "results": {
+   "pickup": true,
+   "transport": true,
+   "seat": false,
+   "release": true,
+   "withdraw": true,
+   "cycle": false,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.424,
+      27.148,
+      47.503
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 67.375,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.876,
+      -0.093,
+      -3.79
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 7.856,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      0.501,
+      0.005,
+      -3.788
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 3.821,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      0.032,
+      0.001,
+      0.031
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "hang_mm": 0.052,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      0.0,
+      -0.0,
+      189.946
+     ],
+     "brick_mm": [
+      0.341,
+      0.003,
+      189.902
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 296.143,
+     "angle_deg": 0.228
+    },
+    "carry": {
+     "carrier_mm": [
+      0.0,
+      265.906,
+      200.996
+     ],
+     "brick_mm": [
+      0.361,
+      267.055,
+      200.958
+     ],
+     "hang_mm": 0.046,
+     "seat_mm": 192.48,
+     "angle_deg": 0.74
+    },
+    "brake": {
+     "carrier_mm": [
+      0.0,
+      265.928,
+      201.0
+     ],
+     "brick_mm": [
+      0.362,
+      265.948,
+      200.955
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 192.301,
+     "angle_deg": 0.242
+    },
+    "approach stack": {
+     "carrier_mm": [
+      0.0,
+      266.0,
+      59.033
+     ],
+     "brick_mm": [
+      0.376,
+      266.003,
+      58.988
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 56.596,
+     "angle_deg": 0.25
+    },
+    "settle": {
+     "carrier_mm": [
+      0.574,
+      267.438,
+      35.188
+     ],
+     "brick_mm": [
+      0.022,
+      267.563,
+      35.177
+     ],
+     "hang_mm": 0.309,
+     "seat_mm": 39.759,
+     "angle_deg": 1.261
+    },
+    "unload": {
+     "carrier_mm": [
+      0.679,
+      267.654,
+      31.151
+     ],
+     "brick_mm": [
+      -0.113,
+      266.765,
+      34.978
+     ],
+     "hang_mm": 4.023,
+     "seat_mm": 39.006,
+     "angle_deg": 2.367
+    },
+    "back out": {
+     "carrier_mm": [
+      -5.684,
+      267.7,
+      31.132
+     ],
+     "brick_mm": [
+      -0.103,
+      266.365,
+      34.936
+     ],
+     "hang_mm": 6.881,
+     "seat_mm": 38.664,
+     "angle_deg": 3.153
+    },
+    "withdraw": {
+     "carrier_mm": [
+      -5.684,
+      267.701,
+      163.068
+     ],
+     "brick_mm": [
+      -0.176,
+      265.555,
+      34.869
+     ],
+     "hang_mm": 128.335,
+     "seat_mm": 37.99,
+     "angle_deg": 4.864
+    }
+   }
+  },
+  "seconds": 0.7971542500017677
+ },
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 35,
+   "place_y_mm": 35
+  },
+  "results": {
+   "pickup": true,
+   "transport": true,
+   "seat": false,
+   "release": false,
+   "withdraw": false,
+   "cycle": false,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.432,
+      29.55,
+      50.252
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 71.015,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.858,
+      -0.075,
+      -3.791
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 7.839,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      0.501,
+      -0.015,
+      -3.785
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 3.819,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      0.032,
+      0.001,
+      0.031
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "hang_mm": 0.051,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      0.0,
+      -0.0,
+      189.946
+     ],
+     "brick_mm": [
+      0.341,
+      0.003,
+      189.902
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 296.143,
+     "angle_deg": 0.228
+    },
+    "carry": {
+     "carrier_mm": [
+      0.0,
+      270.904,
+      200.996
+     ],
+     "brick_mm": [
+      0.361,
+      272.074,
+      200.959
+     ],
+     "hang_mm": 0.046,
+     "seat_mm": 193.354,
+     "angle_deg": 0.753
+    },
+    "brake": {
+     "carrier_mm": [
+      0.0,
+      270.927,
+      201.0
+     ],
+     "brick_mm": [
+      0.363,
+      270.947,
+      200.955
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 193.143,
+     "angle_deg": 0.242
+    },
+    "approach stack": {
+     "carrier_mm": [
+      0.0,
+      271.0,
+      59.033
+     ],
+     "brick_mm": [
+      0.376,
+      271.003,
+      58.988
+     ],
+     "hang_mm": 0.045,
+     "seat_mm": 59.399,
+     "angle_deg": 0.25
+    },
+    "settle": {
+     "carrier_mm": [
+      1.363,
+      287.167,
+      6.364
+     ],
+     "brick_mm": [
+      0.95,
+      285.145,
+      6.387
+     ],
+     "hang_mm": 0.819,
+     "seat_mm": 49.37,
+     "angle_deg": 2.228
+    },
+    "unload": {
+     "carrier_mm": [
+      2.03,
+      288.147,
+      5.5
+     ],
+     "brick_mm": [
+      0.718,
+      283.752,
+      5.66
+     ],
+     "hang_mm": 0.444,
+     "seat_mm": 48.055,
+     "angle_deg": 3.775
+    },
+    "back out": {
+     "carrier_mm": [
+      1.774,
+      287.922,
+      5.735
+     ],
+     "brick_mm": [
+      0.575,
+      284.369,
+      5.853
+     ],
+     "hang_mm": 0.4,
+     "seat_mm": 48.646,
+     "angle_deg": 3.045
+    },
+    "withdraw": {
+     "carrier_mm": [
+      1.774,
+      287.924,
+      119.453
+     ],
+     "brick_mm": [
+      2.112,
+      287.608,
+      119.421
+     ],
+     "hang_mm": 0.34,
+     "seat_mm": 120.095,
+     "angle_deg": 0.536
+    }
+   }
+  },
+  "seconds": 0.7864113330142573
+ },
+ {
+  "input": {
+   "layout": "overhang1",
+   "pick_y_mm": 40,
+   "place_y_mm": 40
+  },
+  "results": {
+   "pickup": false,
+   "transport": false,
+   "seat": false,
+   "release": false,
+   "withdraw": false,
+   "cycle": false,
+   "motion_mm": null,
+   "log": {
+    "enter": {
+     "carrier_mm": [
+      -6.4,
+      41.694,
+      54.995
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 86.331,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "approach": {
+     "carrier_mm": [
+      -6.922,
+      9.309,
+      1.784
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 42.586,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "slide": {
+     "carrier_mm": [
+      -3.191,
+      4.594,
+      -1.867
+     ],
+     "brick_mm": [
+      0.0,
+      0.0,
+      -0.001
+     ],
+     "hang_mm": 27.939,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "take-up": {
+     "carrier_mm": [
+      -3.192,
+      4.595,
+      -1.865
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 27.941,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    },
+    "lift": {
+     "carrier_mm": [
+      -0.019,
+      0.027,
+      208.353
+     ],
+     "brick_mm": [
+      0.0,
+      -0.0,
+      -0.001
+     ],
+     "hang_mm": 208.354,
+     "seat_mm": 236.256,
+     "angle_deg": 0.0
+    }
+   }
+  },
+  "seconds": 0.6519010000047274
+ }
+]

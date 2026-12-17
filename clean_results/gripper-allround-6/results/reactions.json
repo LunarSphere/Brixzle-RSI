@@ -1,0 +1,235 @@
+{
+ "label": "simulated, uncalibrated contact. Net carrier force on brick. Other is direct carrier force on rest of world.",
+ "elapsed_s": 50.69129262500792,
+ "run": "gripper6-loads-20261217T233348Z",
+ "records": [
+  {
+   "trace": "foundation-000",
+   "failure": "",
+   "blocks": {
+    "transport": {
+     "steps": 905,
+     "mean_Z_N": 0.24214491210731479,
+     "min_Z_N": 0.23820711582895732,
+     "max_Z_N": 0.24402594157218785,
+     "peak_XY_N": 0.031238348076187906,
+     "peak_other_N": 0.0
+    },
+    "settle": {
+     "steps": 211,
+     "mean_Z_N": 0.13323565884888833,
+     "min_Z_N": 0.0391420223540255,
+     "max_Z_N": 0.2722308784514301,
+     "peak_XY_N": 0.128907790630828,
+     "peak_other_N": 0.0
+    },
+    "unload": {
+     "steps": 326,
+     "mean_Z_N": 0.0021825291469428115,
+     "min_Z_N": 0.0,
+     "max_Z_N": 0.09604386355719993,
+     "peak_XY_N": 0.06304918278046666,
+     "peak_other_N": 0.0
+    },
+    "withdraw": {
+     "steps": 525,
+     "mean_Z_N": 0.0,
+     "min_Z_N": 0.0,
+     "max_Z_N": 0.0,
+     "peak_XY_N": 0.0,
+     "peak_other_N": 0.0
+    }
+   }
+  },
+  {
+   "trace": "stack-000",
+   "failure": "",
+   "blocks": {
+    "transport": {
+     "steps": 936,
+     "mean_Z_N": 0.24213431086443332,
+     "min_Z_N": 0.2382186333098456,
+     "max_Z_N": 0.24326631938137458,
+     "peak_XY_N": 0.028267627687428274,
+     "peak_other_N": 0.0
+    },
+    "settle": {
+     "steps": 211,
+     "mean_Z_N": 0.14374592234657793,
+     "min_Z_N": 0.03325740633409136,
+     "max_Z_N": 0.3944019264639284,
+     "peak_XY_N": 0.2614537302454522,
+     "peak_other_N": 0.0
+    },
+    "unload": {
+     "steps": 325,
+     "mean_Z_N": 0.004128260873060633,
+     "min_Z_N": -0.04541864940741726,
+     "max_Z_N": 0.175677693252422,
+     "peak_XY_N": 0.1596922456420084,
+     "peak_other_N": 0.0
+    },
+    "withdraw": {
+     "steps": 526,
+     "mean_Z_N": 0.0,
+     "min_Z_N": 0.0,
+     "max_Z_N": 0.0,
+     "peak_XY_N": 0.0,
+     "peak_other_N": 0.0
+    }
+   }
+  },
+  {
+   "trace": "overhang1-007",
+   "failure": "",
+   "blocks": {
+    "transport": {
+     "steps": 940,
+     "mean_Z_N": 0.2421258697650413,
+     "min_Z_N": 0.23830258337654392,
+     "max_Z_N": 0.24312774570207857,
+     "peak_XY_N": 0.028954645480454677,
+     "peak_other_N": 0.0
+    },
+    "settle": {
+     "steps": 210,
+     "mean_Z_N": 0.15271050974780412,
+     "min_Z_N": 0.002658436143161262,
+     "max_Z_N": 0.38760225855731323,
+     "peak_XY_N": 0.21017553411251258,
+     "peak_other_N": 0.0
+    },
+    "unload": {
+     "steps": 326,
+     "mean_Z_N": 0.005440714475650182,
+     "min_Z_N": -0.14588905610683423,
+     "max_Z_N": 0.22203835444014583,
+     "peak_XY_N": 0.42561866103353496,
+     "peak_other_N": 0.0
+    },
+    "withdraw": {
+     "steps": 525,
+     "mean_Z_N": 0.0,
+     "min_Z_N": 0.0,
+     "max_Z_N": 0.0,
+     "peak_XY_N": 0.0,
+     "peak_other_N": 0.0
+    }
+   }
+  },
+  {
+   "trace": "overhang2-001",
+   "failure": "seat",
+   "blocks": {
+    "transport": {
+     "steps": 868,
+     "mean_Z_N": 0.24214728585340503,
+     "min_Z_N": 0.21584499954464545,
+     "max_Z_N": 0.2777509726842084,
+     "peak_XY_N": 0.042533822867820106,
+     "peak_other_N": 0.0
+    },
+    "settle": {
+     "steps": 211,
+     "mean_Z_N": 0.13905551607629893,
+     "min_Z_N": 0.011844969890795596,
+     "max_Z_N": 0.32917028901971673,
+     "peak_XY_N": 0.21548200793305317,
+     "peak_other_N": 0.0
+    },
+    "unload": {
+     "steps": 326,
+     "mean_Z_N": 0.0023461047149503523,
+     "min_Z_N": -0.16565939780140507,
+     "max_Z_N": 0.1592228056038224,
+     "peak_XY_N": 0.17264766100901158,
+     "peak_other_N": 0.0
+    },
+    "withdraw": {
+     "steps": 525,
+     "mean_Z_N": 0.0,
+     "min_Z_N": 0.0,
+     "max_Z_N": 0.0,
+     "peak_XY_N": 0.0,
+     "peak_other_N": 0.0
+    }
+   }
+  },
+  {
+   "trace": "overhang2-008",
+   "failure": "",
+   "blocks": {
+    "transport": {
+     "steps": 899,
+     "mean_Z_N": 0.2421490491798106,
+     "min_Z_N": 0.23827972469169847,
+     "max_Z_N": 0.24325918803452998,
+     "peak_XY_N": 0.031190758499640685,
+     "peak_other_N": 0.0
+    },
+    "settle": {
+     "steps": 211,
+     "mean_Z_N": 0.14535357579805874,
+     "min_Z_N": 0.0,
+     "max_Z_N": 0.3947522183781228,
+     "peak_XY_N": 0.40256316343201576,
+     "peak_other_N": 0.0
+    },
+    "unload": {
+     "steps": 325,
+     "mean_Z_N": 0.018414061930269624,
+     "min_Z_N": -0.2115076590221165,
+     "max_Z_N": 0.24867814845697161,
+     "peak_XY_N": 0.45047888504959643,
+     "peak_other_N": 0.7635703345977588
+    },
+    "withdraw": {
+     "steps": 526,
+     "mean_Z_N": 0.0,
+     "min_Z_N": 0.0,
+     "max_Z_N": 0.0,
+     "peak_XY_N": 0.0,
+     "peak_other_N": 0.0
+    }
+   }
+  },
+  {
+   "trace": "overhang3-003",
+   "failure": "",
+   "blocks": {
+    "transport": {
+     "steps": 798,
+     "mean_Z_N": 0.24218373551683237,
+     "min_Z_N": 0.23785982466856012,
+     "max_Z_N": 0.24498821745221358,
+     "peak_XY_N": 0.04592121254943298,
+     "peak_other_N": 0.0
+    },
+    "settle": {
+     "steps": 211,
+     "mean_Z_N": 0.1543597365173087,
+     "min_Z_N": 0.028329091468638767,
+     "max_Z_N": 0.4289116635335839,
+     "peak_XY_N": 0.43806684200673,
+     "peak_other_N": 0.0
+    },
+    "unload": {
+     "steps": 325,
+     "mean_Z_N": 0.005524483600505881,
+     "min_Z_N": -0.23264090718565916,
+     "max_Z_N": 0.27096466583207085,
+     "peak_XY_N": 0.1942936909838306,
+     "peak_other_N": 0.0
+    },
+    "withdraw": {
+     "steps": 525,
+     "mean_Z_N": 0.0,
+     "min_Z_N": 0.0,
+     "max_Z_N": 0.0,
+     "peak_XY_N": 0.0,
+     "peak_other_N": 0.0
+    }
+   }
+  }
+ ]
+}

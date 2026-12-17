@@ -1,0 +1,219 @@
+{
+  "slicer": "Bambu Studio 02.09.02.65",
+  "project_sha256": "3b65f5ac2da34188c9f78093a8d6ee8dc57b970db4c1b9841c846bb112942d0b",
+  "plates": [
+    {
+      "plate": "01 Airborne PLA",
+      "parts": [
+        {
+          "name": "jaw",
+          "g": 0.4670848450672057,
+          "id": 102,
+          "layers": 8
+        },
+        {
+          "name": "jaw",
+          "g": 0.4670848450672057,
+          "id": 104,
+          "layers": 8
+        },
+        {
+          "name": "jaw",
+          "g": 0.4670848450672057,
+          "id": 106,
+          "layers": 8
+        },
+        {
+          "name": "jaw",
+          "g": 0.4670848450672057,
+          "id": 108,
+          "layers": 8
+        },
+        {
+          "name": "spring-hub",
+          "g": 0.4272233322931752,
+          "id": 110,
+          "layers": 8
+        },
+        {
+          "name": "stop-hub",
+          "g": 0.35938768867870013,
+          "id": 112,
+          "layers": 8
+        },
+        {
+          "name": "spine",
+          "g": 1.1948694818915022,
+          "id": 114,
+          "layers": 20
+        },
+        {
+          "name": "mount",
+          "g": 0.9862379856094164,
+          "id": 116,
+          "layers": 19
+        },
+        {
+          "name": "leaf",
+          "g": 0.0753554268962814,
+          "id": 118,
+          "layers": 3
+        },
+        {
+          "name": "leaf",
+          "g": 0.0753554268962814,
+          "id": 120,
+          "layers": 3
+        }
+      ],
+      "filament_g": 4.98676872253418,
+      "seconds": 1562.29052734375,
+      "support_s": 0,
+      "sha256": "71ad990044a7e6c943f37af364972592514fd2b431a2c402574e08ddf79cbbf6"
+    },
+    {
+      "plate": "02 PLA spring and fit coupon",
+      "parts": [
+        {
+          "name": "leaf-coupon",
+          "g": 0.07535615519686895,
+          "id": 122,
+          "layers": 3
+        },
+        {
+          "name": "fit-gauge",
+          "g": 0.7678560320933228,
+          "id": 124,
+          "layers": 8
+        }
+      ],
+      "filament_g": 0.8432121872901917,
+      "seconds": 508.796142578125,
+      "support_s": 0,
+      "sha256": "2dade0694cd01d79bc508c1965caf414c45a5b674375c17fece43399954b389d"
+    },
+    {
+      "plate": "03 Dock floor",
+      "parts": [
+        {
+          "name": "base-plate",
+          "g": 56.291725158691406,
+          "id": 126,
+          "layers": 20
+        }
+      ],
+      "filament_g": 56.291725158691406,
+      "seconds": 8066.6748046875,
+      "support_s": 0,
+      "sha256": "0153c03ff351fd6c7faeb73956c189ccadc25b32e7337c94b9b0f0d3373e3bc1"
+    },
+    {
+      "plate": "04 Four capture ribs",
+      "parts": [
+        {
+          "name": "base-rib",
+          "g": 10.78678377013501,
+          "id": 128,
+          "layers": 40
+        },
+        {
+          "name": "base-rib",
+          "g": 10.815583089259034,
+          "id": 130,
+          "layers": 40
+        },
+        {
+          "name": "base-rib",
+          "g": 10.814466747304932,
+          "id": 132,
+          "layers": 40
+        },
+        {
+          "name": "base-rib",
+          "g": 10.814466747304932,
+          "id": 134,
+          "layers": 40
+        }
+      ],
+      "filament_g": 43.231300354003906,
+      "seconds": 7247.0224609375,
+      "support_s": 0,
+      "sha256": "fa3938e5502cf14aa725938019a33529367f5198ca5b7a8ee6092c8e191a25a8"
+    },
+    {
+      "plate": "05 Four ribs and closure",
+      "parts": [
+        {
+          "name": "base-rib",
+          "g": 10.78678317327057,
+          "id": 136,
+          "layers": 40
+        },
+        {
+          "name": "base-rib",
+          "g": 10.815582490801043,
+          "id": 138,
+          "layers": 40
+        },
+        {
+          "name": "base-rib",
+          "g": 10.814466148908712,
+          "id": 140,
+          "layers": 40
+        },
+        {
+          "name": "base-rib",
+          "g": 10.814466148908712,
+          "id": 142,
+          "layers": 40
+        },
+        {
+          "name": "base-nest",
+          "g": 27.92359600308692,
+          "id": 144,
+          "layers": 248
+        },
+        {
+          "name": "base-see-saw-stand",
+          "g": 20.954835239107485,
+          "id": 146,
+          "layers": 435
+        },
+        {
+          "name": "base-see-saw",
+          "g": 5.608606619882103,
+          "id": 148,
+          "layers": 65
+        },
+        {
+          "name": "base-see-saw",
+          "g": 5.608606619882103,
+          "id": 150,
+          "layers": 65
+        }
+      ],
+      "filament_g": 103.32694244384766,
+      "seconds": 19007.072265625,
+      "support_s": 0,
+      "sha256": "a1d4e23fc0d8d7d68694b5b94a613459bddfffabfb1b0fe618bdd97b4b2ffa40"
+    }
+  ],
+  "total_g": 208.67994886636734,
+  "total_s": 36391.856201171875,
+  "groups_g": {
+    "jaw": 1.8683393802688228,
+    "spring-hub": 0.4272233322931752,
+    "stop-hub": 0.35938768867870013,
+    "spine": 1.1948694818915022,
+    "mount": 0.9862379856094164,
+    "leaf": 0.1507108537925628,
+    "leaf-coupon": 0.07535615519686895,
+    "fit-gauge": 0.7678560320933228,
+    "base-plate": 56.291725158691406,
+    "base-rib": 86.46259831589295,
+    "base-nest": 27.92359600308692,
+    "base-see-saw-stand": 20.954835239107485,
+    "base-see-saw": 11.217213239764206
+  },
+  "method": "Plate prediction allocated by relative positive XY extrusion length by label. Excludes priming, startup and retractions."
+}
