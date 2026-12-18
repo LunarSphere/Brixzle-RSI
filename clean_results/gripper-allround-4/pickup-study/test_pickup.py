@@ -191,3 +191,17 @@ def test_archive_matches_diagnostics():
             assert r<=16.000001
             if group=='rim':
                 assert r==pytest.approx(16)
+
+
+def test_ramp_video_replay():
+    from ramp_video import trial, pose
+    import numpy as np
+    soft, stiff = trial()
+    assert soft['result']['ok'] and not stiff['result']['ok']
+    assert soft['inputs']['tracking'] < stiff['inputs']['tracking']
+    for row in (soft, stiff):
+        t, q = pose(row)
+        assert q.shape == (2520,14)
+        assert np.allclose(t[[0,-1]],[.002,5.04])
+        assert abs(q[-1,2]*1000 - row['result']['brick_height']) < .001
+        assert np.allclose(np.linalg.norm(q[:,3:7],axis=1),1)

@@ -2,9 +2,13 @@
 
 **Bench-test the sloped station with a gentle, force-limited slide. Keep the fork and brick unchanged.** The most damaging condition was trying to hold a wrong horizontal position while the station was trying to center the carrier. A forward approach error was especially costly on the original flat station. Better positioning alone left failed pickups. This is a pickup improvement, with no change to the original [REDESIGN decision](../REPORT.md) for autonomous placement and release.
 
-[Experimental X2D project](print/gripper4-ramp.3mf) · [Print and install](print/PRINT_GUIDE.md) · [Paired results](results/diagnostics.json) · [Reproduction and all run records](REPRODUCE.md)
+[Watch the revised G4 pickup (24 s)](gripper4-ramp.mp4) · [Experimental X2D project](print/gripper4-ramp.3mf) · [Print and install](print/PRINT_GUIDE.md) · [Paired results](results/diagnostics.json) · [Reproduction and all run records](REPRODUCE.md)
 
 ![Paired pickup attempts for original fork, proposed supports and stiff XY hold](results/pickup.png)
+
+## Video guide
+
+The [revised station replay](gripper4-ramp.mp4) shows the sloped supports, guard contact and a cutaway of the fork entering the keyed wing. At **00:14**, compare two runs of trial 56 with the same 15.3 mm forward and 2.1 mm lateral error. Only XY stiffness changes. At **00:19**, watch the brick lift on the left and stay in the station on the right. Both cases use the revised hardware. This is simulated, uncalibrated contact. The [original G4 film](../gripper4-simulation.mp4) uses the flat station.
 
 ## What failed
 

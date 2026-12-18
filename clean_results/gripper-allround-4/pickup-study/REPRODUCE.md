@@ -49,3 +49,18 @@ For a new archive, supply one or more complete run paths to `python evidence.py`
 ## Manufacturing
 
 Run `python saddles.py` with the repository's macOS Studio CLI setup. The generator reuses the [G4 CAD code](../g4_cad.py) in a temporary output tree, checks the project ZIP against the original and invokes the [serialized slicer](../../gripper-comparison-4-5-6/benchmark/slice_locked.py). Run `python audit_lips.py PATH_TO_NEW_PRINT_RUN/slice` to extract the four slope fits and first, middle and last layer plots. The archived Studio [summary](print/slice/result.json), [CLI log](print/slice/cli.log) and [audited project](print/project-audit.json) correspond to the delivered 3MF. No ready-to-send machine G-code is included.
+
+## Revised pickup video
+
+The [renderer](ramp_video.py) reads [confirmation trials](results/confirm/rows.jsonl.gz) 56 soft and 56 stiff. It reruns both cases, asserts identical inputs except for tracking stiffness and checks all archived phase results before rendering. Full rigid-body poses come from the 2 ms solver steps. The first scene illustrates the revised CAD. Subsequent scenes use the simulated motion with nominal CAD surfaces, including the guard reference mesh. The cutaway clips the wing at Y +25 mm and shows only the near portion of that fork. The deck mass is included but its geometry is omitted. The propellers represent their static envelope. There is no flight footage.
+
+From this directory after setting the environment above, use the original G4 C renderer with macOS clang and ffmpeg.
+
+~~~sh
+out=$(mktemp -d "$PWD/../../../runs/g4-pick-movie-XXXXXX")
+clang -O3 -shared ../raster.c -o "$out/raster.dylib"
+python ramp_video.py "$out"
+ffprobe -v error -show_streams "$out/gripper4-ramp.mp4"
+~~~
+
+The output is [a 24-second H.264 video](gripper4-ramp.mp4) at 1280 × 720 and 25 fps. Use the optional second argument `--preview` to make a contact sheet in the same run directory.
