@@ -1,0 +1,77 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "stage": "screen",
+ "seed": 707248,
+ "seconds": 12.369534500001464,
+ "workers": 7,
+ "groups": {
+  "level": {
+   "n": 16,
+   "outcomes": {
+    "pass": 13,
+    "blocked descent": 2,
+    "failed engagement": 1
+   },
+   "lifts": 13,
+   "wilson95": [
+    0.5699111883245088,
+    0.9340840098021131
+   ],
+   "forbidden": 0,
+   "nonpositive_bounds": 0,
+   "min_air_gap_mm": 13.3277,
+   "max_drift_mm": 0.4107
+  },
+  "long": {
+   "n": 16,
+   "outcomes": {
+    "pass": 13,
+    "blocked descent": 2,
+    "failed engagement": 1
+   },
+   "lifts": 13,
+   "wilson95": [
+    0.5699111883245088,
+    0.9340840098021131
+   ],
+   "forbidden": 0,
+   "nonpositive_bounds": 0,
+   "min_air_gap_mm": 13.3123,
+   "max_drift_mm": 0.5122
+  },
+  "soft": {
+   "n": 16,
+   "outcomes": {
+    "pass": 13,
+    "blocked descent": 2,
+    "failed engagement": 1
+   },
+   "lifts": 13,
+   "wilson95": [
+    0.5699111883245088,
+    0.9340840098021131
+   ],
+   "forbidden": 0,
+   "nonpositive_bounds": 0,
+   "min_air_gap_mm": 14.2274,
+   "max_drift_mm": 0.28
+  },
+  "under": {
+   "n": 16,
+   "outcomes": {
+    "pass": 13,
+    "blocked descent": 2,
+    "failed engagement": 1
+   },
+   "lifts": 13,
+   "wilson95": [
+    0.5699111883245088,
+    0.9340840098021131
+   ],
+   "forbidden": 0,
+   "nonpositive_bounds": 0,
+   "min_air_gap_mm": 12.9216,
+   "max_drift_mm": 0.5987
+  }
+ }
+}

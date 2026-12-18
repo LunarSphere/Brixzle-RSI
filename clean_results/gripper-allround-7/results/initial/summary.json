@@ -1,0 +1,28 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "stage": "confirm",
+ "seed": 707249,
+ "seconds": 33.396674958989024,
+ "workers": 7,
+ "groups": {
+  "soft": {
+   "n": 100,
+   "outcomes": {
+    "pass": 54,
+    "failed engagement": 20,
+    "re-lift": 14,
+    "blocked descent": 11,
+    "unseated before unload": 1
+   },
+   "lifts": 69,
+   "wilson95": [
+    0.44264860248278026,
+    0.6343919176157
+   ],
+   "forbidden": 0,
+   "nonpositive_bounds": 6,
+   "min_air_gap_mm": -1.5391,
+   "max_drift_mm": 0.9799
+  }
+ }
+}
