@@ -1,0 +1,369 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "stage": "pilot",
+ "seed": 484191,
+ "dt": 0.002,
+ "workers": 4,
+ "seconds": 138.00923299998976,
+ "groups": {
+  "g4-ramp/cycle/stack": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "pass": 3,
+    "failed engagement": 1,
+    "unseated before unload": 1
+   },
+   "lifted": 4,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "g4-ramp/cycle/all": {
+   "n": 20,
+   "ok": 15,
+   "outcomes": {
+    "pass": 15,
+    "failed engagement": 2,
+    "unseated before unload": 3
+   },
+   "lifted": 18,
+   "released": 15,
+   "wilson95": [
+    0.5312991206074114,
+    0.8881382993000239
+   ]
+  },
+  "4b/cycle/stack": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "unseated before unload": 1
+   },
+   "lifted": 5,
+   "released": 5,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "4b/cycle/all": {
+   "n": 20,
+   "ok": 12,
+   "outcomes": {
+    "pass": 12,
+    "unseated before unload": 2,
+    "failed engagement": 6
+   },
+   "lifted": 14,
+   "released": 14,
+   "wilson95": [
+    0.38658149923475427,
+    0.7811934687282198
+   ]
+  },
+  "steep/cycle/stack": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "failed engagement": 1
+   },
+   "lifted": 4,
+   "released": 4,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "steep/cycle/all": {
+   "n": 20,
+   "ok": 13,
+   "outcomes": {
+    "pass": 13,
+    "failed engagement": 6,
+    "unseated before unload": 1
+   },
+   "lifted": 14,
+   "released": 14,
+   "wilson95": [
+    0.4328542750684442,
+    0.8188081768760169
+   ]
+  },
+  "gravity/cycle/stack": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "pass": 3,
+    "failed engagement": 1,
+    "unseated before unload": 1
+   },
+   "lifted": 4,
+   "released": 4,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "gravity/cycle/all": {
+   "n": 20,
+   "ok": 10,
+   "outcomes": {
+    "pass": 10,
+    "failed engagement": 9,
+    "unseated before unload": 1
+   },
+   "lifted": 11,
+   "released": 11,
+   "wilson95": [
+    0.2992980068701797,
+    0.7007019931298202
+   ]
+  },
+  "dither/cycle/stack": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "unseated before unload": 1
+   },
+   "lifted": 5,
+   "released": 5,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "dither/cycle/all": {
+   "n": 20,
+   "ok": 13,
+   "outcomes": {
+    "pass": 13,
+    "unseated before unload": 1,
+    "failed engagement": 6
+   },
+   "lifted": 14,
+   "released": 14,
+   "wilson95": [
+    0.4328542750684442,
+    0.8188081768760169
+   ]
+  },
+  "g4-ramp/cycle/overhang1": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "unseated before unload": 1
+   },
+   "lifted": 5,
+   "released": 4,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "4b/cycle/overhang1": {
+   "n": 5,
+   "ok": 2,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 2,
+    "unseated before unload": 1
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.11762077314099706,
+    0.7692757205908815
+   ]
+  },
+  "steep/cycle/overhang1": {
+   "n": 5,
+   "ok": 2,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 2,
+    "unseated before unload": 1
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.11762077314099706,
+    0.7692757205908815
+   ]
+  },
+  "gravity/cycle/overhang1": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 3
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "dither/cycle/overhang1": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 3
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "g4-ramp/cycle/overhang2": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "failed engagement": 1
+   },
+   "lifted": 4,
+   "released": 4,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "4b/cycle/overhang2": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 3
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "steep/cycle/overhang2": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 3
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "gravity/cycle/overhang2": {
+   "n": 5,
+   "ok": 1,
+   "outcomes": {
+    "failed engagement": 4,
+    "pass": 1
+   },
+   "lifted": 1,
+   "released": 1,
+   "wilson95": [
+    0.03622410822563068,
+    0.624465372970005
+   ]
+  },
+  "dither/cycle/overhang2": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 3
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "g4-ramp/cycle/overhang3": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "unseated before unload": 1
+   },
+   "lifted": 5,
+   "released": 4,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "4b/cycle/overhang3": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "pass": 3,
+    "failed engagement": 2
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "steep/cycle/overhang3": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "failed engagement": 1
+   },
+   "lifted": 4,
+   "released": 4,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "gravity/cycle/overhang3": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 3
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "dither/cycle/overhang3": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "pass": 3,
+    "failed engagement": 2
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  }
+ }
+}

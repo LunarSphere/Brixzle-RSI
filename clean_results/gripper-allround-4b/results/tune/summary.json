@@ -1,0 +1,225 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "stage": "tune",
+ "seed": 484191,
+ "dt": 0.002,
+ "workers": 4,
+ "seconds": 82.9150235420093,
+ "groups": {
+  "light/cycle/stack": {
+   "n": 5,
+   "ok": 2,
+   "outcomes": {
+    "pass": 2,
+    "failed engagement": 2,
+    "unseated before unload": 1
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.11762077314099706,
+    0.7692757205908815
+   ]
+  },
+  "light/cycle/all": {
+   "n": 20,
+   "ok": 10,
+   "outcomes": {
+    "pass": 10,
+    "failed engagement": 8,
+    "unseated before unload": 2
+   },
+   "lifted": 12,
+   "released": 12,
+   "wilson95": [
+    0.2992980068701797,
+    0.7007019931298202
+   ]
+  },
+  "preload/cycle/stack": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "pass": 3,
+    "failed engagement": 1,
+    "unseated before unload": 1
+   },
+   "lifted": 4,
+   "released": 4,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "preload/cycle/all": {
+   "n": 20,
+   "ok": 15,
+   "outcomes": {
+    "pass": 15,
+    "failed engagement": 3,
+    "unseated before unload": 2
+   },
+   "lifted": 17,
+   "released": 17,
+   "wilson95": [
+    0.5312991206074114,
+    0.8881382993000239
+   ]
+  },
+  "coast/cycle/stack": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "unseated before unload": 1
+   },
+   "lifted": 5,
+   "released": 5,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "coast/cycle/all": {
+   "n": 20,
+   "ok": 14,
+   "outcomes": {
+    "pass": 14,
+    "unseated before unload": 1,
+    "failed engagement": 5
+   },
+   "lifted": 15,
+   "released": 15,
+   "wilson95": [
+    0.48102717994752103,
+    0.8545227559784272
+   ]
+  },
+  "light/cycle/overhang1": {
+   "n": 5,
+   "ok": 2,
+   "outcomes": {
+    "failed engagement": 3,
+    "pass": 2
+   },
+   "lifted": 2,
+   "released": 2,
+   "wilson95": [
+    0.11762077314099706,
+    0.7692757205908815
+   ]
+  },
+  "preload/cycle/overhang1": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "failed engagement": 1,
+    "pass": 4
+   },
+   "lifted": 4,
+   "released": 4,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "coast/cycle/overhang1": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "pass": 3,
+    "failed engagement": 2
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "light/cycle/overhang2": {
+   "n": 5,
+   "ok": 2,
+   "outcomes": {
+    "failed engagement": 3,
+    "pass": 2
+   },
+   "lifted": 2,
+   "released": 2,
+   "wilson95": [
+    0.11762077314099706,
+    0.7692757205908815
+   ]
+  },
+  "preload/cycle/overhang2": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "failed engagement": 1,
+    "pass": 4
+   },
+   "lifted": 4,
+   "released": 4,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "coast/cycle/overhang2": {
+   "n": 5,
+   "ok": 3,
+   "outcomes": {
+    "failed engagement": 2,
+    "pass": 3
+   },
+   "lifted": 3,
+   "released": 3,
+   "wilson95": [
+    0.23072427940911847,
+    0.8823792268590027
+   ]
+  },
+  "light/cycle/overhang3": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "unseated before unload": 1
+   },
+   "lifted": 5,
+   "released": 5,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "preload/cycle/overhang3": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "unseated before unload": 1
+   },
+   "lifted": 5,
+   "released": 5,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  },
+  "coast/cycle/overhang3": {
+   "n": 5,
+   "ok": 4,
+   "outcomes": {
+    "pass": 4,
+    "failed engagement": 1
+   },
+   "lifted": 4,
+   "released": 4,
+   "wilson95": [
+    0.375534627029995,
+    0.9637758917743693
+   ]
+  }
+ }
+}

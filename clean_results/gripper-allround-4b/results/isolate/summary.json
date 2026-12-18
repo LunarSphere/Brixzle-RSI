@@ -1,0 +1,14 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "dt": 0.002,
+ "selection": "16 bearings, pickup 16 mm and release 5 mm",
+ "passes": {
+  "pickup/G4 ramp": 16,
+  "pickup/4B original commands": 12,
+  "pickup/4B revised commands": 11,
+  "release/G4 ramp": 8,
+  "release/4B original commands": 9,
+  "release/4B revised commands": 16
+ },
+ "seconds": 86.03896958299447
+}

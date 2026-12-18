@@ -1,0 +1,92 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "stage": "post-hoc control",
+ "seed": 484195,
+ "dt": 0.002,
+ "workers": 4,
+ "seconds": 432.15259466701536,
+ "groups": {
+  "ramp-settle/cycle/stack": {
+   "n": 100,
+   "ok": 84,
+   "outcomes": {
+    "pass": 84,
+    "blocked descent": 4,
+    "failed engagement": 7,
+    "unseated before unload": 3,
+    "re-lift": 2
+   },
+   "lifted": 89,
+   "released": 86,
+   "wilson95": [
+    0.7557973053553682,
+    0.8990471154817143
+   ]
+  },
+  "ramp-settle/cycle/all": {
+   "n": 400,
+   "ok": 353,
+   "outcomes": {
+    "pass": 353,
+    "blocked descent": 10,
+    "failed engagement": 29,
+    "unseated before unload": 5,
+    "re-lift": 3
+   },
+   "lifted": 361,
+   "released": 357,
+   "wilson95": [
+    0.8472450354772275,
+    0.910478059243329
+   ]
+  },
+  "ramp-settle/cycle/overhang1": {
+   "n": 100,
+   "ok": 86,
+   "outcomes": {
+    "failed engagement": 11,
+    "pass": 86,
+    "unseated before unload": 1,
+    "blocked descent": 2
+   },
+   "lifted": 87,
+   "released": 87,
+   "wilson95": [
+    0.7786281171512964,
+    0.9147365637350263
+   ]
+  },
+  "ramp-settle/cycle/overhang2": {
+   "n": 100,
+   "ok": 96,
+   "outcomes": {
+    "pass": 96,
+    "blocked descent": 2,
+    "failed engagement": 2
+   },
+   "lifted": 96,
+   "released": 96,
+   "wilson95": [
+    0.9016292850152787,
+    0.9843366961172447
+   ]
+  },
+  "ramp-settle/cycle/overhang3": {
+   "n": 100,
+   "ok": 87,
+   "outcomes": {
+    "pass": 87,
+    "failed engagement": 9,
+    "blocked descent": 2,
+    "unseated before unload": 1,
+    "re-lift": 1
+   },
+   "lifted": 89,
+   "released": 88,
+   "wilson95": [
+    0.7901964848675458,
+    0.922428326043397
+   ]
+  }
+ }
+}

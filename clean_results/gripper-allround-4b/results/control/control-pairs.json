@@ -1,0 +1,72 @@
+{
+ "stack": {
+  "g4-flat": {
+   "gains_over_control": 1,
+   "losses_to_control": 73
+  },
+  "g4-ramp": {
+   "gains_over_control": 1,
+   "losses_to_control": 24
+  },
+  "4b": {
+   "gains_over_control": 8,
+   "losses_to_control": 22
+  }
+ },
+ "overhang1": {
+  "g4-flat": {
+   "gains_over_control": 1,
+   "losses_to_control": 72
+  },
+  "g4-ramp": {
+   "gains_over_control": 0,
+   "losses_to_control": 14
+  },
+  "4b": {
+   "gains_over_control": 11,
+   "losses_to_control": 13
+  }
+ },
+ "overhang2": {
+  "g4-flat": {
+   "gains_over_control": 0,
+   "losses_to_control": 82
+  },
+  "g4-ramp": {
+   "gains_over_control": 0,
+   "losses_to_control": 15
+  },
+  "4b": {
+   "gains_over_control": 1,
+   "losses_to_control": 18
+  }
+ },
+ "overhang3": {
+  "g4-flat": {
+   "gains_over_control": 0,
+   "losses_to_control": 71
+  },
+  "g4-ramp": {
+   "gains_over_control": 0,
+   "losses_to_control": 13
+  },
+  "4b": {
+   "gains_over_control": 8,
+   "losses_to_control": 19
+  }
+ },
+ "all": {
+  "g4-flat": {
+   "gains_over_control": 2,
+   "losses_to_control": 298
+  },
+  "g4-ramp": {
+   "gains_over_control": 1,
+   "losses_to_control": 66
+  },
+  "4b": {
+   "gains_over_control": 28,
+   "losses_to_control": 72
+  }
+ }
+}

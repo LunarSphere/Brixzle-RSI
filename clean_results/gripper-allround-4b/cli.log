@@ -1,0 +1,12 @@
+[2026-12-17 21:36:01.552606] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 21:36:01.552676] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 21:36:05.602267] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 21:36:05.602286] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 21:36:07.167521] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 21:36:07.167544] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 21:36:07.694253] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 21:36:07.694269] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 21:36:08.469588] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 21:36:08.469604] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
+[2026-12-17 21:36:08.603638] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65279).
+[2026-12-17 21:36:08.603653] [0x00000001f63c1300] [error]   [GCodeProcessor.cpp:6045 process_T] Invalid T command (T65535).
