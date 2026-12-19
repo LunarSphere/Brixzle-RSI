@@ -1,0 +1,69 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "seconds": 80.22475820800173,
+ "groups": {
+  "shallow": {
+   "shoe": {
+    "frame": true,
+    "y": 4.85,
+    "x": 2.5,
+    "radius": 1.5,
+    "z": 7.0,
+    "lead": 6.4,
+    "spring": 1.0,
+    "preload": 0.012,
+    "drag": 0.3,
+    "bias": 0.0,
+    "stroke_k": 1.0,
+    "stroke_c": 0.27,
+    "stroke": 7.2,
+    "compression": 23.0,
+    "mass": 0.784374
+   },
+   "motion": {
+    "begin": 0.5,
+    "late": 3.0,
+    "wave": 0.0,
+    "wait": 0.8,
+    "ramp": 0.0,
+    "slope": 0.0,
+    "fraction": 0.42,
+    "glide": 8.0,
+    "relief": 0.038,
+    "dragback": 0.0048,
+    "land": 0.067,
+    "approach": 9.4,
+    "pre": 0.038,
+    "push": 0.034,
+    "duration": 1.55,
+    "down": 0.035,
+    "reverse": 0.024,
+    "gain": 0.07,
+    "heading": 0.018,
+    "free": 1.2
+   },
+   "n": 100,
+   "ok": 83,
+   "ci95": [
+    0.7445199515664943,
+    0.8910643392459681
+   ],
+   "outcomes": {
+    "pass": 83,
+    "visual empty": 7,
+    "seat veto": 3,
+    "visual hold": 2,
+    "forbidden contact": 2,
+    "visual unload": 3
+   },
+   "lifted": 86,
+   "unintended": 2,
+   "min_air_gap_mm": -50.5066,
+   "clean_misses": 14,
+   "false_lifts": 0,
+   "boundary_pass": 83
+  }
+ },
+ "stage": "edge",
+ "recenter": false
+}

@@ -1,0 +1,53 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "seconds": 12.704373665997991,
+ "groups": {
+  "basic": {
+   "shoe": {
+    "y": 6.2,
+    "x": 2.5,
+    "radius": 1.5,
+    "z": 7.0,
+    "lead": 6.4,
+    "spring": 1.0,
+    "preload": 0.012,
+    "drag": 0.3,
+    "stroke_k": 1.0,
+    "stroke_c": 0.27,
+    "stroke": 7.2,
+    "compression": 24.0,
+    "mass": 1.2
+   },
+   "motion": {
+    "land": 0.067,
+    "approach": 4.4,
+    "pre": 0.056,
+    "push": 0.034,
+    "duration": 1.55,
+    "reverse": 0.023,
+    "gain": 0.35,
+    "heading": 0.018,
+    "free": 1.2
+   },
+   "n": 16,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.1936076829974049
+   ],
+   "outcomes": {
+    "re-lift": 8,
+    "visual empty": 7,
+    "visual unload": 1
+   },
+   "lifted": 8,
+   "unintended": 0,
+   "min_air_gap_mm": 18.6212,
+   "clean_misses": 8,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  }
+ },
+ "stage": "pilot",
+ "recenter": false
+}
