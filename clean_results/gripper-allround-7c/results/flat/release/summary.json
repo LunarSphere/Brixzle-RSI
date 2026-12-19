@@ -1,0 +1,119 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "guide": {
+  "offset": 12.4,
+  "root": 56,
+  "slope": 0.99,
+  "reach": 71.0,
+  "thickness": 0.84,
+  "height": 0.45029128350435565,
+  "support": "C",
+  "motion": "square",
+  "half_width": 7,
+  "camber": 0.0,
+  "span": 0.0,
+  "ramp": 0.78,
+  "lite": true,
+  "bracket": true
+ },
+ "stage": "release",
+ "workers": 6,
+ "recenter": false,
+ "approach_veto": false,
+ "seconds": 20.26932120800484,
+ "project": "ab43c8c851ee40795ca67f5791af7a62b39849df5f12d56aa8c48ffbce7986c6",
+ "groups": {
+  "0": {
+   "n": 1,
+   "ok": 1,
+   "ci95": [
+    0.20654931179180275,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 1
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.1149,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {},
+   "unclean_ids": []
+  },
+  "20": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0763,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {},
+   "unclean_ids": []
+  },
+  "30": {
+   "n": 16,
+   "ok": 8,
+   "ci95": [
+    0.27999563470387406,
+    0.7200043652961259
+   ],
+   "outcomes": {
+    "seat veto": 7,
+    "pass": 8,
+    "forbidden contact": 1
+   },
+   "lifted": 0,
+   "unintended": 1,
+   "min_air_gap_mm": 19.6702,
+   "clean_misses": 7,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {
+    "vane/lower_course": 1
+   },
+   "unclean_ids": [
+    4
+   ]
+  },
+  "40": {
+   "n": 16,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.1936076829974049
+   ],
+   "outcomes": {
+    "seat veto": 10,
+    "forbidden contact": 6
+   },
+   "lifted": 0,
+   "unintended": 6,
+   "min_air_gap_mm": 19.659,
+   "clean_misses": 10,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {
+    "vane/lower_course": 6
+   },
+   "unclean_ids": [
+    3,
+    4,
+    5,
+    11,
+    12,
+    13
+   ]
+  }
+ }
+}

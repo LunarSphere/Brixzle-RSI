@@ -1,0 +1,111 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "guide": {
+  "offset": 12.4,
+  "root": 56,
+  "slope": 0.99,
+  "reach": 71.0,
+  "thickness": 0.84,
+  "height": 0.45029128350435565,
+  "support": "C",
+  "motion": "square",
+  "half_width": 7,
+  "camber": 0.0,
+  "span": 0.0,
+  "ramp": 0.78,
+  "lite": true,
+  "bracket": true,
+  "rib": true
+ },
+ "stage": "fresh",
+ "workers": 6,
+ "recenter": false,
+ "soft": true,
+ "yaw_s": 3.3,
+ "approach_veto": true,
+ "seconds": 44.72293887502747,
+ "project": "1344c298dbd574ac974418fec96ffc27225453f884b04b1995b150ba55643ad7",
+ "groups": {
+  "20": {
+   "n": 100,
+   "ok": 24,
+   "ci95": [
+    0.1669132550788802,
+    0.3323233642809979
+   ],
+   "outcomes": {
+    "outside mouth": 62,
+    "visual hold": 3,
+    "outside stack": 6,
+    "pass": 24,
+    "visual unload": 1,
+    "failed engagement": 1,
+    "visual empty": 2,
+    "survey loss": 1
+   },
+   "lifted": 31,
+   "unintended": 0,
+   "min_air_gap_mm": 14.9281,
+   "clean_misses": 73,
+   "false_lifts": 1,
+   "boundary_pass": 0,
+   "contacts_by_trial": {},
+   "unclean_ids": [
+    42,
+    55,
+    66
+   ]
+  },
+  "30": {
+   "n": 100,
+   "ok": 7,
+   "ci95": [
+    0.0343192608798127,
+    0.13749514806152413
+   ],
+   "outcomes": {
+    "outside mouth": 81,
+    "outside stack": 6,
+    "pass": 7,
+    "visual empty": 4,
+    "visual hold": 2
+   },
+   "lifted": 13,
+   "unintended": 0,
+   "min_air_gap_mm": 16.6754,
+   "clean_misses": 92,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {},
+   "unclean_ids": [
+    11
+   ]
+  },
+  "40": {
+   "n": 100,
+   "ok": 2,
+   "ci95": [
+    0.005501967500661645,
+    0.07001179131757478
+   ],
+   "outcomes": {
+    "outside mouth": 84,
+    "outside stack": 7,
+    "visual hold": 3,
+    "visual unload": 1,
+    "visual empty": 3,
+    "pass": 2
+   },
+   "lifted": 9,
+   "unintended": 0,
+   "min_air_gap_mm": 13.97,
+   "clean_misses": 97,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {},
+   "unclean_ids": [
+    6
+   ]
+  }
+ }
+}

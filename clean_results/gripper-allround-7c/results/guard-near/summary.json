@@ -1,0 +1,53 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "guide": {
+  "offset": 12.4,
+  "root": 56,
+  "slope": 0.99,
+  "reach": 71.0,
+  "thickness": 0.84,
+  "height": 0.45029128350435565,
+  "support": "C",
+  "motion": "square",
+  "half_width": 7,
+  "camber": 0.0,
+  "span": 0.0,
+  "ramp": 0.78,
+  "lite": true,
+  "bracket": true,
+  "rib": true
+ },
+ "stage": "guard-near",
+ "workers": 6,
+ "recenter": false,
+ "guard": true,
+ "soft": true,
+ "yaw_s": 3.3,
+ "approach_veto": true,
+ "seconds": 63.56831108301412,
+ "project": "1344c298dbd574ac974418fec96ffc27225453f884b04b1995b150ba55643ad7",
+ "groups": {
+  "5": {
+   "n": 100,
+   "ok": 95,
+   "ci95": [
+    0.8882495301258955,
+    0.9784563209820079
+   ],
+   "outcomes": {
+    "pass": 95,
+    "visual hold": 3,
+    "visual unload": 1,
+    "seat veto": 1
+   },
+   "lifted": 96,
+   "unintended": 0,
+   "min_air_gap_mm": 15.878,
+   "clean_misses": 5,
+   "false_lifts": 0,
+   "boundary_pass": 20,
+   "contacts_by_trial": {},
+   "unclean_ids": []
+  }
+ }
+}

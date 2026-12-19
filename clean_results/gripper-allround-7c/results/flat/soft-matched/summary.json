@@ -1,0 +1,100 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "guide": {
+  "offset": 12.4,
+  "root": 56,
+  "slope": 0.99,
+  "reach": 71.0,
+  "thickness": 0.84,
+  "height": 0.45029128350435565,
+  "support": "C",
+  "motion": "square",
+  "half_width": 7,
+  "camber": 0.0,
+  "span": 0.0,
+  "ramp": 0.78,
+  "lite": true,
+  "bracket": true
+ },
+ "stage": "soft-matched",
+ "workers": 6,
+ "recenter": false,
+ "soft": true,
+ "approach_veto": true,
+ "seconds": 36.019135249982355,
+ "project": "ab43c8c851ee40795ca67f5791af7a62b39849df5f12d56aa8c48ffbce7986c6",
+ "groups": {
+  "20": {
+   "n": 100,
+   "ok": 24,
+   "ci95": [
+    0.1669132550788802,
+    0.3323233642809979
+   ],
+   "outcomes": {
+    "outside mouth": 63,
+    "pass": 24,
+    "outside stack": 10,
+    "visual empty": 2,
+    "visual hold": 1
+   },
+   "lifted": 34,
+   "unintended": 0,
+   "min_air_gap_mm": 14.7201,
+   "clean_misses": 76,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {},
+   "unclean_ids": []
+  },
+  "30": {
+   "n": 100,
+   "ok": 7,
+   "ci95": [
+    0.0343192608798127,
+    0.13749514806152413
+   ],
+   "outcomes": {
+    "outside mouth": 74,
+    "visual hold": 7,
+    "seat veto": 1,
+    "outside stack": 8,
+    "pass": 7,
+    "visual empty": 2,
+    "visual unload": 1
+   },
+   "lifted": 16,
+   "unintended": 0,
+   "min_air_gap_mm": 14.3527,
+   "clean_misses": 93,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {},
+   "unclean_ids": []
+  },
+  "40": {
+   "n": 100,
+   "ok": 2,
+   "ci95": [
+    0.005501967500661645,
+    0.07001179131757478
+   ],
+   "outcomes": {
+    "outside mouth": 86,
+    "pass": 2,
+    "outside stack": 5,
+    "visual hold": 5,
+    "visual empty": 1,
+    "visual unload": 1
+   },
+   "lifted": 7,
+   "unintended": 0,
+   "min_air_gap_mm": 14.9573,
+   "clean_misses": 98,
+   "false_lifts": 0,
+   "boundary_pass": 0,
+   "contacts_by_trial": {},
+   "unclean_ids": []
+  }
+ }
+}
