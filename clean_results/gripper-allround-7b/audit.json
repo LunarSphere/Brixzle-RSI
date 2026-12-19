@@ -1,0 +1,215 @@
+{
+ "sha256": "a0dd0eafe31c34f4f56eb9a733240b19f6cff27aa97bc79bbec556eea2e17259",
+ "profile": {
+  "printer_model": "Bambu Lab X2D",
+  "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+  "nozzle_diameter": [
+   "0.4",
+   "0.4"
+  ],
+  "print_settings_id": "0.16mm High Quality @BBL X2D",
+  "layer_height": "0.16",
+  "filament_settings_id": [
+   "Bambu PLA Basic @BBL X2D 0.4 nozzle"
+  ],
+  "filament_type": [
+   "PLA"
+  ],
+  "filament_density": [
+   "1.26"
+  ],
+  "filament_cost": [
+   "19.99"
+  ],
+  "curr_bed_type": "Textured PEI Plate"
+ },
+ "plates": [
+  {
+   "plate": 1,
+   "title": "01 G7B airborne PLA",
+   "parts": {
+    "fork": 2,
+    "spine": 1,
+    "guide": 2,
+    "mount": 1,
+    "heel": 2
+   },
+   "min_gap_mm": 3.806,
+   "objects": [
+    {
+     "name": "fork",
+     "label": 102,
+     "material": "PLA",
+     "depth_mm": 1.6,
+     "volume_mm3": 563.146,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "15%",
+     "support": "0",
+     "g_by_extrusion": 0.6977,
+     "layers": 10,
+     "first_z": 0.2,
+     "last_z": 1.64
+    },
+    {
+     "name": "fork",
+     "label": 104,
+     "material": "PLA",
+     "depth_mm": 1.6,
+     "volume_mm3": 563.146,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "15%",
+     "support": "0",
+     "g_by_extrusion": 0.6977,
+     "layers": 10,
+     "first_z": 0.2,
+     "last_z": 1.64
+    },
+    {
+     "name": "spine",
+     "label": 106,
+     "material": "PLA",
+     "depth_mm": 2.4,
+     "volume_mm3": 1229.104,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "15%",
+     "support": "0",
+     "g_by_extrusion": 1.44843,
+     "layers": 15,
+     "first_z": 0.2,
+     "last_z": 2.44
+    },
+    {
+     "name": "guide",
+     "label": 108,
+     "material": "PLA",
+     "depth_mm": 1.2,
+     "volume_mm3": 244.83,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "15%",
+     "support": "0",
+     "g_by_extrusion": 0.27961,
+     "layers": 7,
+     "first_z": 0.2,
+     "last_z": 1.16
+    },
+    {
+     "name": "guide",
+     "label": 110,
+     "material": "PLA",
+     "depth_mm": 1.2,
+     "volume_mm3": 244.83,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "15%",
+     "support": "0",
+     "g_by_extrusion": 0.27961,
+     "layers": 7,
+     "first_z": 0.2,
+     "last_z": 1.16
+    },
+    {
+     "name": "mount",
+     "label": 112,
+     "material": "PLA",
+     "depth_mm": 3.7,
+     "volume_mm3": 630.885,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "15%",
+     "support": "0",
+     "g_by_extrusion": 0.79495,
+     "layers": 23,
+     "first_z": 0.2,
+     "last_z": 3.72
+    },
+    {
+     "name": "heel",
+     "label": 114,
+     "material": "PLA",
+     "depth_mm": 1.2,
+     "volume_mm3": 144.314,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "15%",
+     "support": "0",
+     "g_by_extrusion": 0.16631,
+     "layers": 7,
+     "first_z": 0.2,
+     "last_z": 1.16
+    },
+    {
+     "name": "heel",
+     "label": 116,
+     "material": "PLA",
+     "depth_mm": 1.2,
+     "volume_mm3": 144.314,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "15%",
+     "support": "0",
+     "g_by_extrusion": 0.16631,
+     "layers": 7,
+     "first_z": 0.2,
+     "last_z": 1.16
+    }
+   ],
+   "g": 4.5306172370910645,
+   "seconds": 1397.2127685546875,
+   "support_g": 0.0,
+   "other_g": 0.0,
+   "toolpaths": 2356
+  },
+  {
+   "plate": 2,
+   "title": "02 G7B flat keel brick",
+   "parts": {
+    "flat-key": 1
+   },
+   "min_gap_mm": null,
+   "objects": [
+    {
+     "name": "flat-key",
+     "label": 118,
+     "material": "PLA",
+     "depth_mm": 62.235,
+     "volume_mm3": 19225.244,
+     "watertight": true,
+     "islands": 1,
+     "loops": "3",
+     "infill": "12%",
+     "support": "1",
+     "g_by_extrusion": 23.40552,
+     "layers": 387,
+     "first_z": 0.2,
+     "last_z": 61.96
+    }
+   ],
+   "g": 24.255369186401367,
+   "seconds": 8585.0517578125,
+   "support_g": 0.7582,
+   "other_g": 0.0917,
+   "toolpaths": 416
+  }
+ ],
+ "seconds": 5.112545750016579,
+ "source": "runs/gripper-7b-build-E-20261219T015541569273Z/gripper7b.3mf",
+ "hardware_g": 0.2,
+ "adhesive_g": 0.1,
+ "assembled_g": 4.830617237091064,
+ "brick_g": 23.40552,
+ "deck_g": 2.7,
+ "payload_g": 30.936137237091064,
+ "delta_solid_g": -0.814828321782242
+}

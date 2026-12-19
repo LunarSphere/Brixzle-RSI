@@ -1,0 +1,289 @@
+{
+ "stage": "probe",
+ "label": "simulated, uncalibrated contact",
+ "seconds": 24.731084208004177,
+ "workers": 8,
+ "groups": {
+  "G7/mechanical/stock/0": {
+   "n": 1,
+   "ok": 1,
+   "ci95": [
+    0.20654931179180275,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 1
+   },
+   "lifted": 1,
+   "unintended": 0,
+   "min_air_gap_mm": 17.7234,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "G7/mechanical/stock/16": {
+   "n": 8,
+   "ok": 4,
+   "ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "outcomes": {
+    "proof rejection": 4,
+    "pass": 4
+   },
+   "lifted": 4,
+   "unintended": 0,
+   "min_air_gap_mm": 13.9558,
+   "clean_misses": 4,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "G7/mechanical/stock/25": {
+   "n": 8,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "outcomes": {
+    "proof rejection": 7,
+    "failed engagement": 1
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 14.1523,
+   "clean_misses": 7,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "G7/mechanical/stock/40": {
+   "n": 8,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "outcomes": {
+    "proof rejection": 6,
+    "forbidden contact": 2
+   },
+   "lifted": 0,
+   "unintended": 2,
+   "min_air_gap_mm": -7.3988,
+   "clean_misses": 6,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "B/mechanical/saddle/0": {
+   "n": 1,
+   "ok": 1,
+   "ci95": [
+    0.20654931179180275,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 1
+   },
+   "lifted": 1,
+   "unintended": 0,
+   "min_air_gap_mm": 17.8808,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "B/mechanical/saddle/16": {
+   "n": 8,
+   "ok": 3,
+   "ci95": [
+    0.13684428473912288,
+    0.6942576073462291
+   ],
+   "outcomes": {
+    "proof rejection": 5,
+    "pass": 3
+   },
+   "lifted": 3,
+   "unintended": 0,
+   "min_air_gap_mm": 15.4813,
+   "clean_misses": 5,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "B/mechanical/saddle/25": {
+   "n": 8,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "outcomes": {
+    "proof rejection": 8
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 16.4458,
+   "clean_misses": 8,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "B/mechanical/saddle/40": {
+   "n": 8,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "outcomes": {
+    "proof rejection": 6,
+    "forbidden contact": 2
+   },
+   "lifted": 0,
+   "unintended": 2,
+   "min_air_gap_mm": -3.8799,
+   "clean_misses": 6,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "C/mechanical/saddle/0": {
+   "n": 1,
+   "ok": 1,
+   "ci95": [
+    0.20654931179180275,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 1
+   },
+   "lifted": 1,
+   "unintended": 0,
+   "min_air_gap_mm": 17.6931,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "C/mechanical/saddle/16": {
+   "n": 8,
+   "ok": 5,
+   "ci95": [
+    0.305742392653771,
+    0.8631557152608772
+   ],
+   "outcomes": {
+    "proof rejection": 3,
+    "pass": 5
+   },
+   "lifted": 5,
+   "unintended": 0,
+   "min_air_gap_mm": 15.4695,
+   "clean_misses": 3,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "C/mechanical/saddle/25": {
+   "n": 8,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "outcomes": {
+    "proof rejection": 8
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.6051,
+   "clean_misses": 8,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "C/mechanical/saddle/40": {
+   "n": 8,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "outcomes": {
+    "proof rejection": 6,
+    "forbidden contact": 2
+   },
+   "lifted": 0,
+   "unintended": 2,
+   "min_air_gap_mm": -3.4219,
+   "clean_misses": 6,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "D/mechanical/sweep/0": {
+   "n": 1,
+   "ok": 1,
+   "ci95": [
+    0.20654931179180275,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 1
+   },
+   "lifted": 1,
+   "unintended": 0,
+   "min_air_gap_mm": 17.6634,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "D/mechanical/sweep/16": {
+   "n": 8,
+   "ok": 5,
+   "ci95": [
+    0.305742392653771,
+    0.8631557152608772
+   ],
+   "outcomes": {
+    "proof rejection": 3,
+    "pass": 5
+   },
+   "lifted": 5,
+   "unintended": 0,
+   "min_air_gap_mm": 15.9047,
+   "clean_misses": 3,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "D/mechanical/sweep/25": {
+   "n": 8,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "outcomes": {
+    "proof rejection": 8
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.641,
+   "clean_misses": 8,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "D/mechanical/sweep/40": {
+   "n": 8,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "outcomes": {
+    "proof rejection": 6,
+    "forbidden contact": 2
+   },
+   "lifted": 0,
+   "unintended": 2,
+   "min_air_gap_mm": -3.2555,
+   "clean_misses": 6,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  }
+ }
+}

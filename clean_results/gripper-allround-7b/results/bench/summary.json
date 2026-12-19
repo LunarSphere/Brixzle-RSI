@@ -1,0 +1,28 @@
+{
+ "stage": "bench",
+ "label": "simulated, uncalibrated contact",
+ "seconds": 64.27265837500454,
+ "workers": 4,
+ "groups": {
+  "E/gate/paired/5": {
+   "n": 100,
+   "ok": 92,
+   "ci95": [
+    0.8500189223072279,
+    0.9589065387268154
+   ],
+   "outcomes": {
+    "pass": 92,
+    "visual empty": 5,
+    "visual unload": 2,
+    "visual hold": 1
+   },
+   "lifted": 92,
+   "unintended": 0,
+   "min_air_gap_mm": 13.9515,
+   "clean_misses": 7,
+   "false_lifts": 0,
+   "boundary_pass": 17
+  }
+ }
+}

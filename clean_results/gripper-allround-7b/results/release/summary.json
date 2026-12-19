@@ -1,0 +1,473 @@
+{
+ "stage": "release",
+ "label": "simulated, uncalibrated contact",
+ "seconds": 297.8995686249982,
+ "workers": 4,
+ "groups": {
+  "E/gate/sweep/0": {
+   "n": 1,
+   "ok": 1,
+   "ci95": [
+    0.20654931179180275,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 1
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0047,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/gate/sweep/5": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0067,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/gate/sweep/10": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0034,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/gate/sweep/16": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0027,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/gate/sweep/20": {
+   "n": 16,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.1936076829974049
+   ],
+   "outcomes": {
+    "outside stack": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 25.287,
+   "clean_misses": 16,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/gate/sweep/25": {
+   "n": 16,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.1936076829974049
+   ],
+   "outcomes": {
+    "outside stack": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 25.2864,
+   "clean_misses": 16,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/gate/sweep/30": {
+   "n": 16,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.1936076829974049
+   ],
+   "outcomes": {
+    "outside stack": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 25.3201,
+   "clean_misses": 16,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/gate/sweep/35": {
+   "n": 16,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.1936076829974049
+   ],
+   "outcomes": {
+    "outside stack": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 25.3161,
+   "clean_misses": 16,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/gate/sweep/40": {
+   "n": 16,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.1936076829974049
+   ],
+   "outcomes": {
+    "outside stack": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 25.3214,
+   "clean_misses": 16,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/0": {
+   "n": 1,
+   "ok": 1,
+   "ci95": [
+    0.20654931179180275,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 1
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.007,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/5": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0042,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/10": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0054,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/16": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0066,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/20": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0086,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/25": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0049,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/30": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0028,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/35": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 19.9942,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/track/sweep/40": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.005,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/0": {
+   "n": 1,
+   "ok": 1,
+   "ci95": [
+    0.20654931179180275,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 1
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0055,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/5": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0051,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/10": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0037,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/16": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.006,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/20": {
+   "n": 16,
+   "ok": 16,
+   "ci95": [
+    0.8063923170025952,
+    1.0
+   ],
+   "outcomes": {
+    "pass": 16
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 20.0095,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/25": {
+   "n": 16,
+   "ok": 13,
+   "ci95": [
+    0.5699111883245088,
+    0.9340840098021131
+   ],
+   "outcomes": {
+    "pass": 13,
+    "unseated before unload": 3
+   },
+   "lifted": 0,
+   "unintended": 0,
+   "min_air_gap_mm": 18.7767,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/30": {
+   "n": 16,
+   "ok": 7,
+   "ci95": [
+    0.2309865228140567,
+    0.6682144375606189
+   ],
+   "outcomes": {
+    "unseated before unload": 7,
+    "pass": 7,
+    "forbidden contact": 2
+   },
+   "lifted": 0,
+   "unintended": 2,
+   "min_air_gap_mm": 13.955,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/35": {
+   "n": 16,
+   "ok": 2,
+   "ci95": [
+    0.03497748742626901,
+    0.3602282748217847
+   ],
+   "outcomes": {
+    "unseated before unload": 8,
+    "forbidden contact": 6,
+    "pass": 2
+   },
+   "lifted": 0,
+   "unintended": 6,
+   "min_air_gap_mm": 4.0658,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "E/mechanical/sweep/40": {
+   "n": 16,
+   "ok": 0,
+   "ci95": [
+    0.0,
+    0.1936076829974049
+   ],
+   "outcomes": {
+    "unseated before unload": 11,
+    "forbidden contact": 5
+   },
+   "lifted": 0,
+   "unintended": 5,
+   "min_air_gap_mm": 4.1051,
+   "clean_misses": 0,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  }
+ }
+}

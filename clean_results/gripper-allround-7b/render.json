@@ -1,0 +1,23 @@
+{
+ "seconds": 57.094273542024894,
+ "cases": [
+  [
+   "E/gate/paired",
+   30,
+   13,
+   "pass"
+  ],
+  [
+   "E/gate/paired",
+   40,
+   14,
+   "outside stack"
+  ],
+  [
+   "E/track/paired",
+   40,
+   0,
+   "pass"
+  ]
+ ]
+}

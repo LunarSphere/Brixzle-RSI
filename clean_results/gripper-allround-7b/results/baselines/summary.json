@@ -1,0 +1,135 @@
+{
+ "stage": "confirm",
+ "label": "simulated, uncalibrated contact",
+ "seconds": 105.77991983300308,
+ "workers": 8,
+ "groups": {
+  "G7/mechanical/stock/20": {
+   "n": 100,
+   "ok": 34,
+   "ci95": [
+    0.2546152073669388,
+    0.4372227122391401
+   ],
+   "outcomes": {
+    "failed retreat": 4,
+    "proof rejection": 56,
+    "pass": 34,
+    "failed engagement": 2,
+    "unseated before unload": 4
+   },
+   "lifted": 38,
+   "unintended": 0,
+   "min_air_gap_mm": 11.2325,
+   "clean_misses": 54,
+   "false_lifts": 0,
+   "boundary_pass": 3
+  },
+  "G7/mechanical/stock/30": {
+   "n": 100,
+   "ok": 11,
+   "ci95": [
+    0.06254196329419368,
+    0.18631296574562342
+   ],
+   "outcomes": {
+    "proof rejection": 77,
+    "failed engagement": 1,
+    "pass": 11,
+    "unseated before unload": 5,
+    "failed retreat": 6
+   },
+   "lifted": 16,
+   "unintended": 0,
+   "min_air_gap_mm": -5.1152,
+   "clean_misses": 74,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "G7/mechanical/stock/40": {
+   "n": 100,
+   "ok": 5,
+   "ci95": [
+    0.021543679017992166,
+    0.1117504698741045
+   ],
+   "outcomes": {
+    "proof rejection": 76,
+    "unseated before unload": 3,
+    "failed engagement": 2,
+    "pass": 5,
+    "forbidden contact": 9,
+    "failed retreat": 5
+   },
+   "lifted": 8,
+   "unintended": 9,
+   "min_air_gap_mm": -9.2134,
+   "clean_misses": 74,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "C/mechanical/saddle/20": {
+   "n": 100,
+   "ok": 44,
+   "ci95": [
+    0.34672026560951685,
+    0.5377189542427627
+   ],
+   "outcomes": {
+    "proof rejection": 48,
+    "pass": 44,
+    "forbidden contact": 3,
+    "failed retreat": 2,
+    "unseated before unload": 3
+   },
+   "lifted": 47,
+   "unintended": 3,
+   "min_air_gap_mm": -0.4109,
+   "clean_misses": 46,
+   "false_lifts": 0,
+   "boundary_pass": 3
+  },
+  "C/mechanical/saddle/30": {
+   "n": 100,
+   "ok": 18,
+   "ci95": [
+    0.11700225458662546,
+    0.2666735846255322
+   ],
+   "outcomes": {
+    "proof rejection": 74,
+    "pass": 18,
+    "unseated before unload": 6,
+    "failed retreat": 1,
+    "forbidden contact": 1
+   },
+   "lifted": 24,
+   "unintended": 1,
+   "min_air_gap_mm": -4.4613,
+   "clean_misses": 70,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  },
+  "C/mechanical/saddle/40": {
+   "n": 100,
+   "ok": 5,
+   "ci95": [
+    0.021543679017992166,
+    0.1117504698741045
+   ],
+   "outcomes": {
+    "proof rejection": 71,
+    "unseated before unload": 5,
+    "forbidden contact": 14,
+    "pass": 5,
+    "failed retreat": 5
+   },
+   "lifted": 10,
+   "unintended": 14,
+   "min_air_gap_mm": -87.4694,
+   "clean_misses": 68,
+   "false_lifts": 0,
+   "boundary_pass": 0
+  }
+ }
+}

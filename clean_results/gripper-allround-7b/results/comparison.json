@@ -1,0 +1,5086 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "baselines": {
+  "seconds": 105.77991983300308,
+  "groups": {
+   "G7/mechanical/stock/20": {
+    "n": 100,
+    "ok": 34,
+    "ci95": [
+     0.2546152073669388,
+     0.4372227122391401
+    ],
+    "outcomes": {
+     "failed retreat": 4,
+     "proof rejection": 56,
+     "pass": 34,
+     "failed engagement": 2,
+     "unseated before unload": 4
+    },
+    "lifted": 38,
+    "unintended": 0,
+    "min_air_gap_mm": 11.2325,
+    "clean_misses": 54,
+    "false_lifts": 0,
+    "boundary_pass": 3,
+    "uncleared_ids": [
+     0,
+     4,
+     28,
+     33,
+     43,
+     45,
+     46,
+     57,
+     76,
+     89,
+     98,
+     99
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "G7/mechanical/stock/30": {
+    "n": 100,
+    "ok": 11,
+    "ci95": [
+     0.06254196329419368,
+     0.18631296574562342
+    ],
+    "outcomes": {
+     "proof rejection": 77,
+     "failed engagement": 1,
+     "pass": 11,
+     "unseated before unload": 5,
+     "failed retreat": 6
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": -5.1152,
+    "clean_misses": 74,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     1,
+     7,
+     22,
+     27,
+     28,
+     37,
+     61,
+     66,
+     68,
+     70,
+     77,
+     81,
+     84,
+     93,
+     98
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "G7/mechanical/stock/40": {
+    "n": 100,
+    "ok": 5,
+    "ci95": [
+     0.021543679017992166,
+     0.1117504698741045
+    ],
+    "outcomes": {
+     "proof rejection": 76,
+     "unseated before unload": 3,
+     "failed engagement": 2,
+     "pass": 5,
+     "forbidden contact": 9,
+     "failed retreat": 5
+    },
+    "lifted": 8,
+    "unintended": 9,
+    "min_air_gap_mm": -9.2134,
+    "clean_misses": 74,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     3,
+     4,
+     11,
+     15,
+     17,
+     18,
+     19,
+     20,
+     25,
+     30,
+     37,
+     39,
+     55,
+     61,
+     66,
+     67,
+     68,
+     69,
+     77,
+     81,
+     92
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/guide_-8.0_-1_2/static_0": 6,
+     "pickup/guide_-8.0_1_2/static_0": 6,
+     "pickup/airframe/brick": 1
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "C/mechanical/saddle/20": {
+    "n": 100,
+    "ok": 44,
+    "ci95": [
+     0.34672026560951685,
+     0.5377189542427627
+    ],
+    "outcomes": {
+     "proof rejection": 48,
+     "pass": 44,
+     "forbidden contact": 3,
+     "failed retreat": 2,
+     "unseated before unload": 3
+    },
+    "lifted": 47,
+    "unintended": 3,
+    "min_air_gap_mm": -0.4109,
+    "clean_misses": 46,
+    "false_lifts": 0,
+    "boundary_pass": 3,
+    "uncleared_ids": [
+     15,
+     17,
+     33,
+     35,
+     44,
+     45,
+     54,
+     68,
+     75,
+     98
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/airframe/brick": 3
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "C/mechanical/saddle/30": {
+    "n": 100,
+    "ok": 18,
+    "ci95": [
+     0.11700225458662546,
+     0.2666735846255322
+    ],
+    "outcomes": {
+     "proof rejection": 74,
+     "pass": 18,
+     "unseated before unload": 6,
+     "failed retreat": 1,
+     "forbidden contact": 1
+    },
+    "lifted": 24,
+    "unintended": 1,
+    "min_air_gap_mm": -4.4613,
+    "clean_misses": 70,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     7,
+     22,
+     27,
+     30,
+     37,
+     56,
+     66,
+     68,
+     73,
+     84,
+     94,
+     96
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/guide_-8.0_-1_0/static_0": 1,
+     "pickup/guide_-8.0_1_0/static_0": 1
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "C/mechanical/saddle/40": {
+    "n": 100,
+    "ok": 5,
+    "ci95": [
+     0.021543679017992166,
+     0.1117504698741045
+    ],
+    "outcomes": {
+     "proof rejection": 71,
+     "unseated before unload": 5,
+     "forbidden contact": 14,
+     "pass": 5,
+     "failed retreat": 5
+    },
+    "lifted": 10,
+    "unintended": 14,
+    "min_air_gap_mm": -87.4694,
+    "clean_misses": 68,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     3,
+     4,
+     5,
+     15,
+     16,
+     17,
+     18,
+     20,
+     25,
+     30,
+     34,
+     36,
+     39,
+     45,
+     47,
+     48,
+     50,
+     52,
+     53,
+     55,
+     60,
+     61,
+     67,
+     75,
+     80,
+     92,
+     99
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/guide_-8.0_-1_2/static_0": 1,
+     "pickup/guide_-8.0_-1_0/static_0": 8,
+     "pickup/guide_-8.0_1_0/static_0": 8,
+     "pickup/guide_-8.0_1_2/static_0": 4,
+     "pickup/airframe/floor": 5,
+     "pickup/spoke_20/floor": 5,
+     "pickup/spoke_23/floor": 5,
+     "pickup/spoke_8/floor": 5,
+     "pickup/spoke_17/floor": 5,
+     "pickup/frame/floor": 5,
+     "pickup/spoke_2/floor": 5,
+     "pickup/spoke_5/floor": 5,
+     "pickup/spoke_14/floor": 5,
+     "pickup/spoke_11/floor": 5,
+     "pickup/airframe/brick": 1
+    },
+    "visibility": {},
+    "after_approach": {}
+   }
+  }
+ },
+ "confirm": {
+  "seconds": 176.4095004159899,
+  "groups": {
+   "E/gate/sweep/20": {
+    "n": 100,
+    "ok": 8,
+    "ci95": [
+     0.04109346127318457,
+     0.14998107769277233
+    ],
+    "outcomes": {
+     "outside mouth": 82,
+     "visual empty": 6,
+     "visual hold": 1,
+     "outside stack": 3,
+     "pass": 8
+    },
+    "lifted": 11,
+    "unintended": 0,
+    "min_air_gap_mm": 16.0499,
+    "clean_misses": 89,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     6,
+     27,
+     33
+    ],
+    "retained": 3,
+    "returned": 0,
+    "accepted_proofs": 11,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1457,
+     "survey/lost": 43,
+     "deck/visible": 1387,
+     "fork/visible": 833,
+     "wing/visible": 827,
+     "deck/lost": 31,
+     "fork/lost": 19,
+     "wing/lost": 25,
+     "fork/outside": 11,
+     "wing/outside": 11,
+     "disagree": 9
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 20.169154173553164
+     },
+     "check stack": {
+      "n": 11,
+      "p95_mm": 19.56888873334404
+     }
+    }
+   },
+   "E/gate/sweep/30": {
+    "n": 100,
+    "ok": 2,
+    "ci95": [
+     0.005501967500661645,
+     0.07001179131757478
+    ],
+    "outcomes": {
+     "outside mouth": 93,
+     "outside stack": 3,
+     "pass": 2,
+     "visual unload": 1,
+     "visual empty": 1
+    },
+    "lifted": 5,
+    "unintended": 0,
+    "min_air_gap_mm": 16.7439,
+    "clean_misses": 94,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     3,
+     23,
+     57,
+     68
+    ],
+    "retained": 3,
+    "returned": 0,
+    "accepted_proofs": 5,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1467,
+     "deck/lost": 23,
+     "deck/visible": 778,
+     "fork/visible": 264,
+     "wing/visible": 263,
+     "fork/outside": 5,
+     "wing/outside": 5,
+     "survey/lost": 33,
+     "wing/lost": 8,
+     "fork/lost": 7,
+     "disagree": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 30.22992295694319
+     },
+     "check stack": {
+      "n": 5,
+      "p95_mm": 30.085591041156988
+     }
+    }
+   },
+   "E/gate/sweep/40": {
+    "n": 100,
+    "ok": 1,
+    "ci95": [
+     0.001767432044609646,
+     0.0544861967490067
+    ],
+    "outcomes": {
+     "outside mouth": 95,
+     "outside stack": 3,
+     "pass": 1,
+     "visual unload": 1
+    },
+    "lifted": 4,
+    "unintended": 0,
+    "min_air_gap_mm": 16.6735,
+    "clean_misses": 96,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     24,
+     42,
+     92
+    ],
+    "retained": 3,
+    "returned": 0,
+    "accepted_proofs": 4,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1457,
+     "deck/visible": 672,
+     "deck/lost": 18,
+     "survey/lost": 43,
+     "fork/visible": 164,
+     "wing/visible": 164,
+     "fork/outside": 4,
+     "wing/outside": 4,
+     "fork/lost": 2,
+     "wing/occluded": 1,
+     "disagree": 1,
+     "wing/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 40.263590128157915
+     },
+     "check stack": {
+      "n": 4,
+      "p95_mm": 26.279244950852288
+     }
+    }
+   },
+   "E/track/sweep/20": {
+    "n": 100,
+    "ok": 91,
+    "ci95": [
+     0.8377378707781101,
+     0.951927460231313
+    ],
+    "outcomes": {
+     "pass": 91,
+     "visual empty": 8,
+     "visual hold": 1
+    },
+    "lifted": 91,
+    "unintended": 0,
+    "min_air_gap_mm": 16.0488,
+    "clean_misses": 9,
+    "false_lifts": 0,
+    "boundary_pass": 19,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 91,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1457,
+     "survey/lost": 43,
+     "deck/visible": 14204,
+     "fork/visible": 7545,
+     "wing/visible": 7588,
+     "fork/lost": 215,
+     "fork/outside": 122,
+     "wing/outside": 94,
+     "deck/lost": 363,
+     "wing/lost": 191,
+     "disagree": 66,
+     "wing/occluded": 9
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.6663981115205554
+     },
+     "check stack": {
+      "n": 91,
+      "p95_mm": 0.7757842772048762
+     }
+    }
+   },
+   "E/track/sweep/30": {
+    "n": 100,
+    "ok": 96,
+    "ci95": [
+     0.9016292850152787,
+     0.9843366961172447
+    ],
+    "outcomes": {
+     "visual empty": 3,
+     "pass": 96,
+     "visual hold": 1
+    },
+    "lifted": 96,
+    "unintended": 0,
+    "min_air_gap_mm": 16.263,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 19,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 96,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1467,
+     "deck/lost": 371,
+     "deck/visible": 14602,
+     "fork/visible": 7770,
+     "wing/visible": 7765,
+     "wing/lost": 218,
+     "fork/lost": 225,
+     "fork/outside": 118,
+     "wing/outside": 99,
+     "disagree": 61,
+     "survey/lost": 33,
+     "wing/occluded": 31
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.7504583234567244
+     },
+     "check stack": {
+      "n": 96,
+      "p95_mm": 0.8527185338884992
+     }
+    }
+   },
+   "E/track/sweep/40": {
+    "n": 100,
+    "ok": 86,
+    "ci95": [
+     0.7786281171512964,
+     0.9147365637350263
+    ],
+    "outcomes": {
+     "pass": 86,
+     "visual empty": 12,
+     "seat veto": 1,
+     "visual unload": 1
+    },
+    "lifted": 87,
+    "unintended": 0,
+    "min_air_gap_mm": 16.2128,
+    "clean_misses": 13,
+    "false_lifts": 0,
+    "boundary_pass": 15,
+    "uncleared_ids": [
+     27
+    ],
+    "retained": 1,
+    "returned": 0,
+    "accepted_proofs": 87,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1457,
+     "deck/visible": 13661,
+     "fork/visible": 7177,
+     "wing/visible": 7149,
+     "wing/lost": 196,
+     "fork/outside": 104,
+     "wing/outside": 91,
+     "disagree": 60,
+     "deck/lost": 346,
+     "fork/lost": 181,
+     "wing/occluded": 26,
+     "survey/lost": 43
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.6699721404324923
+     },
+     "check stack": {
+      "n": 87,
+      "p95_mm": 0.9519563592480682
+     }
+    }
+   },
+   "E/mechanical/sweep/20": {
+    "n": 100,
+    "ok": 32,
+    "ci95": [
+     0.23669147266401064,
+     0.4166261868928281
+    ],
+    "outcomes": {
+     "forbidden contact": 6,
+     "proof rejection": 40,
+     "failed retreat": 20,
+     "pass": 32,
+     "unseated before unload": 2
+    },
+    "lifted": 34,
+    "unintended": 6,
+    "min_air_gap_mm": -0.9945,
+    "clean_misses": 40,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     2,
+     9,
+     10,
+     14,
+     15,
+     17,
+     18,
+     33,
+     35,
+     38,
+     40,
+     44,
+     45,
+     50,
+     52,
+     53,
+     54,
+     55,
+     56,
+     59,
+     61,
+     70,
+     75,
+     76,
+     94,
+     95,
+     99
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/spine_1/brick": 6
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/30": {
+    "n": 100,
+    "ok": 10,
+    "ci95": [
+     0.0552291368050726,
+     0.17436566221012448
+    ],
+    "outcomes": {
+     "failed retreat": 26,
+     "pass": 10,
+     "proof rejection": 57,
+     "forbidden contact": 5,
+     "unseated before unload": 2
+    },
+    "lifted": 12,
+    "unintended": 5,
+    "min_air_gap_mm": -7.6237,
+    "clean_misses": 54,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     5,
+     12,
+     22,
+     27,
+     28,
+     30,
+     31,
+     35,
+     37,
+     39,
+     40,
+     50,
+     52,
+     53,
+     58,
+     59,
+     61,
+     62,
+     66,
+     68,
+     70,
+     73,
+     75,
+     78,
+     81,
+     83,
+     84,
+     93,
+     94,
+     96,
+     97,
+     98,
+     99
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/spine_1/brick": 4,
+     "pickup/guide_-8.0_-1_0/static_0": 1,
+     "pickup/guide_-8.0_-1_2/static_0": 1
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/40": {
+    "n": 100,
+    "ok": 4,
+    "ci95": [
+     0.01566330388275538,
+     0.09837071498472119
+    ],
+    "outcomes": {
+     "proof rejection": 59,
+     "forbidden contact": 18,
+     "failed retreat": 18,
+     "pass": 4,
+     "unseated before unload": 1
+    },
+    "lifted": 5,
+    "unintended": 18,
+    "min_air_gap_mm": -86.2516,
+    "clean_misses": 56,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     3,
+     4,
+     5,
+     10,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     25,
+     26,
+     30,
+     34,
+     35,
+     36,
+     38,
+     39,
+     40,
+     44,
+     45,
+     47,
+     48,
+     49,
+     50,
+     52,
+     53,
+     55,
+     60,
+     61,
+     62,
+     67,
+     68,
+     71,
+     81,
+     82,
+     86,
+     87,
+     94,
+     99
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/spine_1/brick": 3,
+     "pickup/guide_-8.0_-1_2/static_0": 9,
+     "pickup/guide_-8.0_1_2/static_0": 9,
+     "pickup/guide_-8.0_-1_0/static_0": 7,
+     "pickup/guide_-8.0_1_0/static_0": 7,
+     "pickup/rotor_disc_2/floor": 2,
+     "pickup/spoke_5/floor": 2,
+     "pickup/rotor_disc_1/floor": 2,
+     "pickup/spoke_20/floor": 2,
+     "pickup/spoke_23/floor": 2,
+     "pickup/spoke_11/floor": 2,
+     "pickup/rotor_disc_3/floor": 2,
+     "pickup/rotor_disc_4/floor": 2,
+     "pickup/spoke_8/floor": 2,
+     "pickup/spoke_14/floor": 2,
+     "pickup/spoke_17/floor": 2,
+     "pickup/frame/floor": 2,
+     "pickup/spoke_2/floor": 1
+    },
+    "visibility": {},
+    "after_approach": {}
+   }
+  }
+ },
+ "verify": {
+  "seconds": 301.9777912910213,
+  "groups": {
+   "E/gate/return/20": {
+    "n": 100,
+    "ok": 15,
+    "ci95": [
+     0.09305985248417561,
+     0.2328355966541218
+    ],
+    "outcomes": {
+     "outside mouth": 82,
+     "pass": 15,
+     "outside stack": 2,
+     "failed engagement": 1
+    },
+    "lifted": 17,
+    "unintended": 0,
+    "min_air_gap_mm": 14.8402,
+    "clean_misses": 84,
+    "false_lifts": 1,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     96
+    ],
+    "retained": 0,
+    "returned": 2,
+    "accepted_proofs": 18,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1462,
+     "deck/visible": 1845,
+     "survey/lost": 38,
+     "fork/visible": 1246,
+     "wing/visible": 1253,
+     "fork/lost": 36,
+     "deck/lost": 39,
+     "fork/outside": 17,
+     "wing/outside": 17,
+     "disagree": 5,
+     "wing/lost": 29
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 20.231648742671222
+     },
+     "check stack": {
+      "n": 17,
+      "p95_mm": 18.800261136528707
+     }
+    }
+   },
+   "E/gate/return/30": {
+    "n": 100,
+    "ok": 1,
+    "ci95": [
+     0.001767432044609646,
+     0.0544861967490067
+    ],
+    "outcomes": {
+     "outside mouth": 94,
+     "pass": 1,
+     "outside stack": 4,
+     "visual empty": 1
+    },
+    "lifted": 5,
+    "unintended": 0,
+    "min_air_gap_mm": 17.2702,
+    "clean_misses": 99,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 4,
+    "accepted_proofs": 5,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1462,
+     "survey/lost": 38,
+     "deck/visible": 695,
+     "fork/visible": 171,
+     "wing/visible": 179,
+     "fork/lost": 10,
+     "fork/outside": 5,
+     "wing/outside": 5,
+     "disagree": 3,
+     "deck/lost": 16,
+     "wing/lost": 2
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 30.068221429198594
+     },
+     "check stack": {
+      "n": 5,
+      "p95_mm": 26.401932626492776
+     }
+    }
+   },
+   "E/gate/return/40": {
+    "n": 100,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.03699349876899627
+    ],
+    "outcomes": {
+     "outside mouth": 95,
+     "outside stack": 3,
+     "visual empty": 1,
+     "visual unload": 1
+    },
+    "lifted": 3,
+    "unintended": 0,
+    "min_air_gap_mm": 13.5649,
+    "clean_misses": 100,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 3,
+    "accepted_proofs": 3,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 40,
+     "survey/visible": 1460,
+     "deck/visible": 606,
+     "deck/lost": 15,
+     "fork/visible": 100,
+     "wing/visible": 102,
+     "fork/outside": 3,
+     "wing/outside": 3,
+     "disagree": 1,
+     "fork/lost": 3,
+     "wing/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 40.15938850541071
+     },
+     "check stack": {
+      "n": 3,
+      "p95_mm": 37.50397067410994
+     }
+    }
+   },
+   "E/track/return/20": {
+    "n": 100,
+    "ok": 97,
+    "ci95": [
+     0.9154806351014251,
+     0.9897454760557186
+    ],
+    "outcomes": {
+     "pass": 97,
+     "visual empty": 2,
+     "visual unload": 1
+    },
+    "lifted": 97,
+    "unintended": 0,
+    "min_air_gap_mm": 16.2749,
+    "clean_misses": 3,
+    "false_lifts": 0,
+    "boundary_pass": 20,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 97,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1462,
+     "deck/visible": 14708,
+     "fork/visible": 7885,
+     "wing/visible": 7924,
+     "wing/lost": 180,
+     "fork/outside": 121,
+     "wing/outside": 100,
+     "deck/lost": 391,
+     "fork/lost": 198,
+     "survey/lost": 38,
+     "disagree": 69
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.5770864185386705
+     },
+     "check stack": {
+      "n": 97,
+      "p95_mm": 0.8415705826314946
+     }
+    }
+   },
+   "E/track/return/30": {
+    "n": 100,
+    "ok": 98,
+    "ci95": [
+     0.9299882086824252,
+     0.9944980324993383
+    ],
+    "outcomes": {
+     "pass": 98,
+     "visual empty": 2
+    },
+    "lifted": 98,
+    "unintended": 0,
+    "min_air_gap_mm": 16.2584,
+    "clean_misses": 2,
+    "false_lifts": 0,
+    "boundary_pass": 19,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 98,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1462,
+     "survey/lost": 38,
+     "deck/visible": 14811,
+     "fork/visible": 7918,
+     "wing/visible": 7971,
+     "deck/lost": 374,
+     "fork/outside": 124,
+     "wing/outside": 106,
+     "fork/lost": 213,
+     "wing/lost": 178,
+     "disagree": 69
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.644228889644475
+     },
+     "check stack": {
+      "n": 98,
+      "p95_mm": 0.8430884359550403
+     }
+    }
+   },
+   "E/track/return/40": {
+    "n": 100,
+    "ok": 94,
+    "ci95": [
+     0.8752318448839115,
+     0.9722138761993719
+    ],
+    "outcomes": {
+     "pass": 94,
+     "visual empty": 5,
+     "visual unload": 1
+    },
+    "lifted": 94,
+    "unintended": 0,
+    "min_air_gap_mm": 15.7732,
+    "clean_misses": 6,
+    "false_lifts": 0,
+    "boundary_pass": 20,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 94,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 40,
+     "survey/visible": 1460,
+     "deck/visible": 14394,
+     "deck/lost": 399,
+     "fork/visible": 7662,
+     "wing/visible": 7687,
+     "fork/outside": 127,
+     "wing/outside": 107,
+     "disagree": 68,
+     "fork/lost": 214,
+     "wing/lost": 209
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.675251507841928
+     },
+     "check stack": {
+      "n": 94,
+      "p95_mm": 0.8882058879464639
+     }
+    }
+   }
+  }
+ },
+ "final": {
+  "seconds": 230.05709979101084,
+  "groups": {
+   "E/gate/paired/20": {
+    "n": 100,
+    "ok": 11,
+    "ci95": [
+     0.06254196329419368,
+     0.18631296574562342
+    ],
+    "outcomes": {
+     "outside mouth": 84,
+     "pass": 11,
+     "outside stack": 4,
+     "visual empty": 1
+    },
+    "lifted": 15,
+    "unintended": 0,
+    "min_air_gap_mm": 15.0061,
+    "clean_misses": 89,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 4,
+    "accepted_proofs": 15,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1455,
+     "deck/visible": 1560,
+     "survey/lost": 45,
+     "fork/visible": 992,
+     "wing/visible": 983,
+     "fork/outside": 15,
+     "wing/outside": 15,
+     "disagree": 8,
+     "deck/lost": 43,
+     "fork/lost": 21,
+     "wing/lost": 30
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 20.091875920475957
+     },
+     "check stack": {
+      "n": 15,
+      "p95_mm": 20.120847638761436
+     }
+    }
+   },
+   "E/gate/paired/30": {
+    "n": 100,
+    "ok": 4,
+    "ci95": [
+     0.01566330388275538,
+     0.09837071498472119
+    ],
+    "outcomes": {
+     "outside mouth": 89,
+     "pass": 4,
+     "outside stack": 6,
+     "visual hold": 1
+    },
+    "lifted": 10,
+    "unintended": 0,
+    "min_air_gap_mm": 13.1219,
+    "clean_misses": 96,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 6,
+    "accepted_proofs": 10,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1466,
+     "deck/visible": 996,
+     "deck/lost": 32,
+     "survey/lost": 34,
+     "fork/visible": 458,
+     "wing/visible": 459,
+     "wing/lost": 9,
+     "fork/outside": 10,
+     "wing/outside": 10,
+     "disagree": 5,
+     "fork/lost": 10
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 30.079940347051636
+     },
+     "check stack": {
+      "n": 10,
+      "p95_mm": 28.5029057787219
+     }
+    }
+   },
+   "E/gate/paired/40": {
+    "n": 100,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.03699349876899627
+    ],
+    "outcomes": {
+     "outside mouth": 99,
+     "outside stack": 1
+    },
+    "lifted": 1,
+    "unintended": 0,
+    "min_air_gap_mm": 16.6876,
+    "clean_misses": 100,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 1,
+    "accepted_proofs": 1,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1453,
+     "deck/visible": 515,
+     "survey/lost": 47,
+     "deck/lost": 12,
+     "fork/visible": 19,
+     "wing/visible": 21,
+     "fork/lost": 2,
+     "fork/outside": 1,
+     "wing/outside": 1,
+     "disagree": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 40.11671713977695
+     },
+     "check stack": {
+      "n": 1,
+      "p95_mm": 30.115619278074124
+     }
+    }
+   },
+   "E/track/paired/20": {
+    "n": 100,
+    "ok": 98,
+    "ci95": [
+     0.9299882086824252,
+     0.9944980324993383
+    ],
+    "outcomes": {
+     "pass": 98,
+     "visual empty": 2
+    },
+    "lifted": 98,
+    "unintended": 0,
+    "min_air_gap_mm": 16.1131,
+    "clean_misses": 2,
+    "false_lifts": 0,
+    "boundary_pass": 20,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 98,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1455,
+     "deck/visible": 14780,
+     "deck/lost": 368,
+     "fork/visible": 7890,
+     "wing/visible": 7904,
+     "fork/lost": 204,
+     "wing/lost": 212,
+     "fork/outside": 124,
+     "wing/outside": 102,
+     "survey/lost": 45,
+     "disagree": 65
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.6727259482894111
+     },
+     "check stack": {
+      "n": 98,
+      "p95_mm": 0.8455572495725875
+     }
+    }
+   },
+   "E/track/paired/30": {
+    "n": 100,
+    "ok": 95,
+    "ci95": [
+     0.8882495301258955,
+     0.9784563209820079
+    ],
+    "outcomes": {
+     "pass": 95,
+     "visual empty": 3,
+     "visual hold": 1,
+     "visual unload": 1
+    },
+    "lifted": 95,
+    "unintended": 0,
+    "min_air_gap_mm": 16.0713,
+    "clean_misses": 5,
+    "false_lifts": 0,
+    "boundary_pass": 18,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 95,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1466,
+     "deck/visible": 14522,
+     "deck/lost": 360,
+     "fork/visible": 7768,
+     "wing/visible": 7751,
+     "wing/lost": 204,
+     "fork/outside": 124,
+     "wing/outside": 102,
+     "disagree": 68,
+     "fork/lost": 165,
+     "survey/lost": 34
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.6644884735054418
+     },
+     "check stack": {
+      "n": 95,
+      "p95_mm": 0.8514429470621062
+     }
+    }
+   },
+   "E/track/paired/40": {
+    "n": 100,
+    "ok": 99,
+    "ci95": [
+     0.9455138032509934,
+     0.9982325679553906
+    ],
+    "outcomes": {
+     "pass": 99,
+     "visual hold": 1
+    },
+    "lifted": 99,
+    "unintended": 0,
+    "min_air_gap_mm": 15.5476,
+    "clean_misses": 1,
+    "false_lifts": 0,
+    "boundary_pass": 20,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 99,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1453,
+     "deck/visible": 14858,
+     "fork/visible": 7939,
+     "wing/visible": 7963,
+     "deck/lost": 383,
+     "fork/outside": 131,
+     "wing/outside": 109,
+     "fork/lost": 206,
+     "disagree": 63,
+     "wing/lost": 204,
+     "survey/lost": 47
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 0.7271382155396428
+     },
+     "check stack": {
+      "n": 99,
+      "p95_mm": 0.8935572098899833
+     }
+    }
+   }
+  }
+ },
+ "open": {
+  "seconds": 66.5715821670019,
+  "groups": {
+   "E/open/paired/20": {
+    "n": 100,
+    "ok": 29,
+    "ci95": [
+     0.21014835693844294,
+     0.3853889125445355
+    ],
+    "outcomes": {
+     "visual empty": 49,
+     "visual unload": 8,
+     "pass": 29,
+     "visual hold": 7,
+     "forbidden contact": 7
+    },
+    "lifted": 29,
+    "unintended": 7,
+    "min_air_gap_mm": -2.9054,
+    "clean_misses": 37,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     6,
+     8,
+     16,
+     18,
+     20,
+     23,
+     24,
+     26,
+     32,
+     35,
+     36,
+     40,
+     43,
+     45,
+     46,
+     50,
+     55,
+     56,
+     57,
+     60,
+     61,
+     68,
+     69,
+     74,
+     75,
+     79,
+     83,
+     84,
+     85,
+     87,
+     92,
+     93,
+     95,
+     96
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 29,
+    "contacts_by_trial": {
+     "pickup/spine_1/brick": 7
+    },
+    "visibility": {
+     "survey/visible": 1455,
+     "deck/visible": 4396,
+     "fork/visible": 3752,
+     "wing/visible": 3717,
+     "deck/lost": 129,
+     "fork/lost": 99,
+     "survey/lost": 45,
+     "wing/lost": 91,
+     "fork/outside": 29,
+     "wing/outside": 29,
+     "disagree": 174,
+     "wing/occluded": 43
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 20.091875920475957
+     },
+     "check stack": {
+      "n": 29,
+      "p95_mm": 20.34677319791099
+     }
+    }
+   },
+   "E/open/paired/30": {
+    "n": 100,
+    "ok": 16,
+    "ci95": [
+     0.10095288451828571,
+     0.24420269464463182
+    ],
+    "outcomes": {
+     "forbidden contact": 1,
+     "visual empty": 60,
+     "pass": 16,
+     "visual hold": 11,
+     "seat veto": 7,
+     "visual unload": 5
+    },
+    "lifted": 23,
+    "unintended": 1,
+    "min_air_gap_mm": 0.3882,
+    "clean_misses": 56,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     7,
+     14,
+     17,
+     20,
+     22,
+     35,
+     36,
+     39,
+     46,
+     47,
+     48,
+     50,
+     52,
+     57,
+     59,
+     60,
+     64,
+     67,
+     72,
+     74,
+     78,
+     79,
+     83,
+     91,
+     92
+    ],
+    "retained": 0,
+    "returned": 7,
+    "accepted_proofs": 23,
+    "contacts_by_trial": {
+     "pickup/spine_1/brick": 1
+    },
+    "visibility": {
+     "survey/visible": 1466,
+     "deck/visible": 3943,
+     "fork/visible": 3338,
+     "wing/visible": 3296,
+     "fork/lost": 71,
+     "wing/lost": 77,
+     "deck/lost": 104,
+     "fork/outside": 23,
+     "wing/outside": 23,
+     "disagree": 234,
+     "survey/lost": 34,
+     "wing/occluded": 36
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 30.079940347051636
+     },
+     "check stack": {
+      "n": 23,
+      "p95_mm": 26.97029919819961
+     }
+    }
+   },
+   "E/open/paired/40": {
+    "n": 100,
+    "ok": 2,
+    "ci95": [
+     0.005501967500661645,
+     0.07001179131757478
+    ],
+    "outcomes": {
+     "visual hold": 14,
+     "visual empty": 57,
+     "forbidden contact": 14,
+     "seat veto": 3,
+     "visual unload": 10,
+     "pass": 2
+    },
+    "lifted": 7,
+    "unintended": 14,
+    "min_air_gap_mm": -12.6942,
+    "clean_misses": 57,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     5,
+     6,
+     8,
+     10,
+     11,
+     13,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     24,
+     30,
+     31,
+     33,
+     36,
+     38,
+     41,
+     48,
+     49,
+     50,
+     51,
+     54,
+     57,
+     59,
+     60,
+     62,
+     65,
+     70,
+     72,
+     74,
+     77,
+     78,
+     80,
+     83,
+     85,
+     88,
+     94,
+     99
+    ],
+    "retained": 0,
+    "returned": 5,
+    "accepted_proofs": 7,
+    "contacts_by_trial": {
+     "pickup/guide_-8.0_1_2/static_0": 8,
+     "pickup/guide_-8.0_1_0/static_0": 3,
+     "pickup/guide_-8.0_-1_2/static_0": 4,
+     "pickup/guide_-8.0_-1_0/static_0": 2,
+     "settle/fork_1_6/static_178": 1,
+     "settle/fork_1_6/static_184": 1,
+     "settle/fork_0_6/static_107": 1,
+     "settle/fork_0_6/static_113": 1,
+     "clear stack/fork_0_6/static_107": 1,
+     "clear stack/fork_0_6/static_113": 1,
+     "clear stack/fork_1_6/static_178": 1,
+     "clear stack/fork_1_6/static_184": 1,
+     "pickup/spine_1/brick": 4,
+     "backout/guide_-8.0_-1_0/static_0": 1,
+     "backout/guide_-8.0_-1_2/static_0": 1,
+     "backout/guide_-8.0_1_0/static_0": 1,
+     "backout/guide_-8.0_1_2/static_0": 1,
+     "settle/fork_1_2/static_177": 1,
+     "settle/fork_1_2/static_181": 1,
+     "settle/fork_0_2/static_106": 1,
+     "settle/fork_0_2/static_110": 1,
+     "clear stack/fork_0_2/static_106": 1,
+     "clear stack/fork_0_2/static_110": 1
+    },
+    "visibility": {
+     "survey/visible": 1453,
+     "deck/visible": 2881,
+     "fork/visible": 2285,
+     "wing/occluded": 55,
+     "wing/lost": 75,
+     "deck/lost": 71,
+     "wing/visible": 2280,
+     "survey/lost": 47,
+     "fork/lost": 66,
+     "disagree": 286,
+     "fork/occluded": 59,
+     "fork/outside": 7,
+     "wing/outside": 7
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 40.11671713977695
+     },
+     "check stack": {
+      "n": 7,
+      "p95_mm": 35.57906188788255
+     }
+    }
+   }
+  }
+ },
+ "bench": {
+  "seconds": 64.27265837500454,
+  "groups": {
+   "E/gate/paired/5": {
+    "n": 100,
+    "ok": 92,
+    "ci95": [
+     0.8500189223072279,
+     0.9589065387268154
+    ],
+    "outcomes": {
+     "pass": 92,
+     "visual empty": 5,
+     "visual unload": 2,
+     "visual hold": 1
+    },
+    "lifted": 92,
+    "unintended": 0,
+    "min_air_gap_mm": 13.9515,
+    "clean_misses": 7,
+    "false_lifts": 0,
+    "boundary_pass": 17,
+    "uncleared_ids": [
+     21
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 92,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 1471,
+     "deck/visible": 8582,
+     "fork/visible": 7558,
+     "wing/visible": 7574,
+     "deck/lost": 230,
+     "fork/outside": 92,
+     "wing/outside": 92,
+     "disagree": 60,
+     "wing/lost": 185,
+     "fork/lost": 202,
+     "survey/lost": 29,
+     "wing/occluded": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 100,
+      "p95_mm": 5.37389131416285
+     },
+     "check stack": {
+      "n": 92,
+      "p95_mm": 9.01465824048703
+     }
+    }
+   }
+  }
+ },
+ "faults": {
+  "seconds": 60.995312917017145,
+  "groups": {
+   "E/gate/return/blackout": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "survey loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 40
+    },
+    "after_approach": {}
+   },
+   "E/gate/return/conflict": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "visual hold": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 2,
+     "deck/visible": 98,
+     "fork/visible": 76,
+     "wing/visible": 79,
+     "disagree": 75,
+     "fork/lost": 4,
+     "wing/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.30605998152722447
+     }
+    }
+   },
+   "E/gate/return/delay": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "deck loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 1,
+     "deck/visible": 19
+    },
+    "after_approach": {}
+   },
+   "E/gate/return/noise": {
+    "n": 4,
+    "ok": 2,
+    "ci95": [
+     0.15003898774401983,
+     0.8499610122559802
+    ],
+    "outcomes": {
+     "visual unload": 2,
+     "pass": 2
+    },
+    "lifted": 2,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 2,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 2,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 12,
+     "deck/visible": 226,
+     "fork/visible": 200,
+     "wing/visible": 203,
+     "fork/lost": 6,
+     "wing/lost": 3,
+     "fork/outside": 2,
+     "wing/outside": 2
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.6136229996957241
+     },
+     "check stack": {
+      "n": 2,
+      "p95_mm": 2.064650717835875
+     }
+    }
+   },
+   "E/gate/return/nominal": {
+    "n": 4,
+    "ok": 4,
+    "ci95": [
+     0.5101091596030786,
+     0.9999999999999999
+    ],
+    "outcomes": {
+     "pass": 4
+    },
+    "lifted": 4,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 4,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 16,
+     "deck/visible": 360,
+     "fork/visible": 324,
+     "wing/visible": 326,
+     "fork/lost": 8,
+     "fork/outside": 4,
+     "wing/outside": 4,
+     "wing/lost": 6
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.30605998152722447
+     },
+     "check stack": {
+      "n": 4,
+      "p95_mm": 2.1541121558059055
+     }
+    }
+   },
+   "E/gate/return/occlusion": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "visual hold": 3,
+     "seat veto": 1
+    },
+    "lifted": 1,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 3,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     1
+    ],
+    "retained": 1,
+    "returned": 0,
+    "accepted_proofs": 1,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 16,
+     "survey/visible": 39,
+     "deck/visible": 103,
+     "deck/lost": 63,
+     "fork/visible": 94,
+     "wing/lost": 43,
+     "fork/lost": 46,
+     "wing/visible": 97,
+     "fork/outside": 1,
+     "wing/outside": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.5831916060178524
+     },
+     "check stack": {
+      "n": 1,
+      "p95_mm": 1.1098710860747567
+     }
+    }
+   },
+   "E/gate/return/stale": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "deck loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 1,
+     "deck/visible": 19
+    },
+    "after_approach": {}
+   },
+   "E/track/return/blackout": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "survey loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 40
+    },
+    "after_approach": {}
+   },
+   "E/track/return/conflict": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "visual hold": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3689,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 9,
+     "deck/visible": 211,
+     "fork/visible": 79,
+     "wing/visible": 79,
+     "disagree": 76,
+     "wing/lost": 1,
+     "fork/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.43141433768295784
+     }
+    }
+   },
+   "E/track/return/delay": {
+    "n": 4,
+    "ok": 3,
+    "ci95": [
+     0.30064184009690814,
+     0.954412739704631
+    ],
+    "outcomes": {
+     "pass": 3,
+     "deck loss": 1
+    },
+    "lifted": 3,
+    "unintended": 0,
+    "min_air_gap_mm": 17.5012,
+    "clean_misses": 1,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 3,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 17,
+     "deck/visible": 480,
+     "fork/visible": 243,
+     "wing/visible": 243,
+     "fork/outside": 3,
+     "wing/outside": 3,
+     "wing/lost": 6,
+     "fork/lost": 6
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 3,
+      "p95_mm": 0.5635940509252735
+     },
+     "check stack": {
+      "n": 3,
+      "p95_mm": 1.1731442564274688
+     }
+    }
+   },
+   "E/track/return/noise": {
+    "n": 4,
+    "ok": 3,
+    "ci95": [
+     0.30064184009690814,
+     0.954412739704631
+    ],
+    "outcomes": {
+     "pass": 3,
+     "visual unload": 1
+    },
+    "lifted": 3,
+    "unintended": 0,
+    "min_air_gap_mm": 17.1044,
+    "clean_misses": 1,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 3,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 18,
+     "deck/visible": 499,
+     "fork/visible": 264,
+     "wing/visible": 264,
+     "fork/outside": 3,
+     "wing/outside": 3,
+     "wing/lost": 5,
+     "fork/lost": 5
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.8306784985348146
+     },
+     "check stack": {
+      "n": 3,
+      "p95_mm": 1.3848488850565062
+     }
+    }
+   },
+   "E/track/return/nominal": {
+    "n": 4,
+    "ok": 4,
+    "ci95": [
+     0.5101091596030786,
+     0.9999999999999999
+    ],
+    "outcomes": {
+     "pass": 4
+    },
+    "lifted": 4,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3689,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 4,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 23,
+     "deck/visible": 593,
+     "fork/visible": 325,
+     "wing/visible": 326,
+     "fork/outside": 4,
+     "wing/outside": 4,
+     "wing/lost": 6,
+     "fork/lost": 7
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.43141433768295784
+     },
+     "check stack": {
+      "n": 4,
+      "p95_mm": 0.7544534323714418
+     }
+    }
+   },
+   "E/track/return/occlusion": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "visual hold": 3,
+     "seat veto": 1
+    },
+    "lifted": 1,
+    "unintended": 0,
+    "min_air_gap_mm": 17.4962,
+    "clean_misses": 3,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     1
+    ],
+    "retained": 1,
+    "returned": 0,
+    "accepted_proofs": 1,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 16,
+     "survey/visible": 39,
+     "deck/visible": 202,
+     "deck/lost": 114,
+     "fork/lost": 49,
+     "wing/lost": 41,
+     "wing/visible": 99,
+     "fork/visible": 91,
+     "fork/outside": 1,
+     "wing/outside": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.5199160602363273
+     },
+     "check stack": {
+      "n": 1,
+      "p95_mm": 0.6031300591532475
+     }
+    }
+   },
+   "E/track/return/stale": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "deck loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 7,
+     "deck/visible": 133
+    },
+    "after_approach": {}
+   }
+  }
+ },
+ "recovery": {
+  "seconds": 25.141545708000194,
+  "groups": {
+   "E/gate/paired/blackout": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "survey loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 40
+    },
+    "after_approach": {}
+   },
+   "E/gate/paired/conflict": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "visual hold": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 2,
+     "deck/visible": 98,
+     "fork/visible": 76,
+     "wing/visible": 79,
+     "disagree": 75,
+     "fork/lost": 4,
+     "wing/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.30605998152722447
+     }
+    }
+   },
+   "E/gate/paired/delay": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "deck loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 1,
+     "deck/visible": 19
+    },
+    "after_approach": {}
+   },
+   "E/gate/paired/noise": {
+    "n": 4,
+    "ok": 2,
+    "ci95": [
+     0.15003898774401983,
+     0.8499610122559802
+    ],
+    "outcomes": {
+     "visual unload": 2,
+     "pass": 2
+    },
+    "lifted": 2,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 2,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 2,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 12,
+     "deck/visible": 226,
+     "fork/visible": 200,
+     "wing/visible": 203,
+     "fork/lost": 6,
+     "wing/lost": 3,
+     "fork/outside": 2,
+     "wing/outside": 2
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.6136229996957241
+     },
+     "check stack": {
+      "n": 2,
+      "p95_mm": 2.064650717835875
+     }
+    }
+   },
+   "E/gate/paired/nominal": {
+    "n": 4,
+    "ok": 4,
+    "ci95": [
+     0.5101091596030786,
+     0.9999999999999999
+    ],
+    "outcomes": {
+     "pass": 4
+    },
+    "lifted": 4,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 4,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 16,
+     "deck/visible": 360,
+     "fork/visible": 324,
+     "wing/visible": 326,
+     "fork/lost": 8,
+     "fork/outside": 4,
+     "wing/outside": 4,
+     "wing/lost": 6
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.30605998152722447
+     },
+     "check stack": {
+      "n": 4,
+      "p95_mm": 2.1541121558059055
+     }
+    }
+   },
+   "E/gate/paired/occlusion": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "visual hold": 3,
+     "seat veto": 1
+    },
+    "lifted": 1,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 1,
+    "accepted_proofs": 1,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 16,
+     "survey/visible": 39,
+     "deck/visible": 103,
+     "deck/lost": 63,
+     "fork/visible": 94,
+     "wing/lost": 43,
+     "fork/lost": 46,
+     "wing/visible": 97,
+     "fork/outside": 1,
+     "wing/outside": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.5831916060178524
+     },
+     "check stack": {
+      "n": 1,
+      "p95_mm": 1.1098710860747567
+     }
+    }
+   },
+   "E/gate/paired/stale": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "deck loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 1,
+     "deck/visible": 19
+    },
+    "after_approach": {}
+   },
+   "E/track/paired/blackout": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "survey loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 40
+    },
+    "after_approach": {}
+   },
+   "E/track/paired/conflict": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "visual hold": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3689,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 9,
+     "deck/visible": 211,
+     "fork/visible": 79,
+     "wing/visible": 79,
+     "disagree": 76,
+     "wing/lost": 1,
+     "fork/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.43141433768295784
+     }
+    }
+   },
+   "E/track/paired/delay": {
+    "n": 4,
+    "ok": 3,
+    "ci95": [
+     0.30064184009690814,
+     0.954412739704631
+    ],
+    "outcomes": {
+     "pass": 3,
+     "deck loss": 1
+    },
+    "lifted": 3,
+    "unintended": 0,
+    "min_air_gap_mm": 17.5012,
+    "clean_misses": 1,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 3,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 17,
+     "deck/visible": 480,
+     "fork/visible": 243,
+     "wing/visible": 243,
+     "fork/outside": 3,
+     "wing/outside": 3,
+     "wing/lost": 6,
+     "fork/lost": 6
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 3,
+      "p95_mm": 0.5635940509252735
+     },
+     "check stack": {
+      "n": 3,
+      "p95_mm": 1.1731442564274688
+     }
+    }
+   },
+   "E/track/paired/noise": {
+    "n": 4,
+    "ok": 3,
+    "ci95": [
+     0.30064184009690814,
+     0.954412739704631
+    ],
+    "outcomes": {
+     "pass": 3,
+     "visual unload": 1
+    },
+    "lifted": 3,
+    "unintended": 0,
+    "min_air_gap_mm": 17.1044,
+    "clean_misses": 1,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 3,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 18,
+     "deck/visible": 499,
+     "fork/visible": 264,
+     "wing/visible": 264,
+     "fork/outside": 3,
+     "wing/outside": 3,
+     "wing/lost": 5,
+     "fork/lost": 5
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.8306784985348146
+     },
+     "check stack": {
+      "n": 3,
+      "p95_mm": 1.3848488850565062
+     }
+    }
+   },
+   "E/track/paired/nominal": {
+    "n": 4,
+    "ok": 4,
+    "ci95": [
+     0.5101091596030786,
+     0.9999999999999999
+    ],
+    "outcomes": {
+     "pass": 4
+    },
+    "lifted": 4,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3689,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 4,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 23,
+     "deck/visible": 593,
+     "fork/visible": 325,
+     "wing/visible": 326,
+     "fork/outside": 4,
+     "wing/outside": 4,
+     "wing/lost": 6,
+     "fork/lost": 7
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.43141433768295784
+     },
+     "check stack": {
+      "n": 4,
+      "p95_mm": 0.7544534323714418
+     }
+    }
+   },
+   "E/track/paired/occlusion": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "visual hold": 3,
+     "seat veto": 1
+    },
+    "lifted": 1,
+    "unintended": 0,
+    "min_air_gap_mm": 17.4962,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 1,
+    "accepted_proofs": 1,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 16,
+     "survey/visible": 39,
+     "deck/visible": 202,
+     "deck/lost": 114,
+     "fork/lost": 49,
+     "wing/lost": 41,
+     "wing/visible": 99,
+     "fork/visible": 91,
+     "fork/outside": 1,
+     "wing/outside": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 4,
+      "p95_mm": 0.5199160602363273
+     },
+     "check stack": {
+      "n": 1,
+      "p95_mm": 0.6031300591532475
+     }
+    }
+   },
+   "E/track/paired/stale": {
+    "n": 4,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.4898908403969213
+    ],
+    "outcomes": {
+     "deck loss": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 4,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 60,
+     "deck/lost": 7,
+     "deck/visible": 133
+    },
+    "after_approach": {}
+   }
+  }
+ },
+ "historical": {
+  "seconds": 79.37703216698719,
+  "groups": {
+   "E/gate/sweep/historical": {
+    "n": 24,
+    "ok": 5,
+    "ci95": [
+     0.0924482529436571,
+     0.40470453421128416
+    ],
+    "outcomes": {
+     "outside mouth": 19,
+     "pass": 5
+    },
+    "lifted": 5,
+    "unintended": 0,
+    "min_air_gap_mm": 16.3888,
+    "clean_misses": 19,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 5,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 346,
+     "survey/lost": 14,
+     "deck/visible": 546,
+     "deck/lost": 14,
+     "fork/visible": 406,
+     "wing/visible": 400,
+     "fork/outside": 5,
+     "wing/outside": 5,
+     "disagree": 4,
+     "wing/lost": 8,
+     "fork/lost": 4,
+     "wing/occluded": 2
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 24,
+      "p95_mm": 27.294999594800977
+     },
+     "check stack": {
+      "n": 5,
+      "p95_mm": 12.004159928332054
+     }
+    }
+   },
+   "E/track/sweep/historical": {
+    "n": 24,
+    "ok": 22,
+    "ci95": [
+     0.7415119762950234,
+     0.9768411849122033
+    ],
+    "outcomes": {
+     "pass": 22,
+     "visual empty": 2
+    },
+    "lifted": 22,
+    "unintended": 0,
+    "min_air_gap_mm": 16.5129,
+    "clean_misses": 2,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 22,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 346,
+     "survey/lost": 14,
+     "deck/visible": 3426,
+     "deck/lost": 88,
+     "fork/visible": 1821,
+     "wing/visible": 1830,
+     "wing/occluded": 4,
+     "fork/outside": 29,
+     "wing/outside": 22,
+     "disagree": 17,
+     "fork/lost": 54,
+     "wing/lost": 48
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 24,
+      "p95_mm": 0.5944810552950163
+     },
+     "check stack": {
+      "n": 22,
+      "p95_mm": 0.7557988928553088
+     }
+    }
+   },
+   "E/mechanical/sweep/historical": {
+    "n": 24,
+    "ok": 10,
+    "ci95": [
+     0.24467602500194352,
+     0.6116533427566111
+    ],
+    "outcomes": {
+     "proof rejection": 9,
+     "failed retreat": 4,
+     "pass": 10,
+     "unseated before unload": 1
+    },
+    "lifted": 11,
+    "unintended": 0,
+    "min_air_gap_mm": 1.485,
+    "clean_misses": 7,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     4,
+     5,
+     6,
+     11,
+     20
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   }
+  }
+ },
+ "pickup": {
+  "seconds": 62.1780219579814,
+  "groups": {
+   "E/gate/sweep/0": {
+    "n": 1,
+    "ok": 1,
+    "ci95": [
+     0.20654931179180275,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 1
+    },
+    "lifted": 1,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 1,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 15,
+     "deck/lost": 1,
+     "deck/visible": 24,
+     "fork/visible": 19,
+     "wing/visible": 20,
+     "fork/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 1,
+      "p95_mm": 0.3354322054119352
+     }
+    }
+   },
+   "E/gate/sweep/5": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 15.113,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 16,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 229,
+     "deck/visible": 383,
+     "fork/visible": 311,
+     "wing/visible": 315,
+     "deck/lost": 17,
+     "fork/lost": 9,
+     "survey/lost": 11,
+     "wing/lost": 5
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 5.5898173788536845
+     }
+    }
+   },
+   "E/gate/sweep/10": {
+    "n": 16,
+    "ok": 7,
+    "ci95": [
+     0.2309865228140567,
+     0.6682144375606189
+    ],
+    "outcomes": {
+     "outside mouth": 9,
+     "pass": 7
+    },
+    "lifted": 7,
+    "unintended": 0,
+    "min_air_gap_mm": 17.119,
+    "clean_misses": 9,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 7,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 10,
+     "survey/visible": 230,
+     "deck/visible": 215,
+     "fork/visible": 138,
+     "wing/visible": 136,
+     "wing/lost": 4,
+     "deck/lost": 5,
+     "fork/lost": 2
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 10.70708705003188
+     }
+    }
+   },
+   "E/gate/sweep/16": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside mouth": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 16,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 236,
+     "deck/visible": 79,
+     "survey/lost": 4,
+     "deck/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 16.420746093452856
+     }
+    }
+   },
+   "E/gate/sweep/20": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside mouth": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 16,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "deck/visible": 79,
+     "survey/lost": 5,
+     "deck/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 20.541081058435978
+     }
+    }
+   },
+   "E/gate/sweep/25": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside mouth": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 16,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "deck/visible": 79,
+     "survey/lost": 5,
+     "deck/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 25.492956908293273
+     }
+    }
+   },
+   "E/gate/sweep/30": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside mouth": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 16,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "survey/lost": 5,
+     "deck/visible": 80
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 30.6472050617483
+     }
+    }
+   },
+   "E/gate/sweep/35": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside mouth": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 16,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "deck/visible": 79,
+     "survey/lost": 5,
+     "deck/lost": 1
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 35.78171247532286
+     }
+    }
+   },
+   "E/gate/sweep/40": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside mouth": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 113.16,
+    "clean_misses": 16,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "deck/visible": 78,
+     "survey/lost": 5,
+     "deck/lost": 2
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 40.44347844070647
+     }
+    }
+   },
+   "E/track/sweep/0": {
+    "n": 1,
+    "ok": 1,
+    "ci95": [
+     0.20654931179180275,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 1
+    },
+    "lifted": 1,
+    "unintended": 0,
+    "min_air_gap_mm": 17.6346,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 1,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 15,
+     "deck/lost": 2,
+     "deck/visible": 53,
+     "fork/visible": 20,
+     "wing/visible": 20
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 1,
+      "p95_mm": 0.12640831002547848
+     }
+    }
+   },
+   "E/track/sweep/5": {
+    "n": 16,
+    "ok": 15,
+    "ci95": [
+     0.7167126220185179,
+     0.9888806553587528
+    ],
+    "outcomes": {
+     "pass": 15,
+     "visual hold": 1
+    },
+    "lifted": 15,
+    "unintended": 0,
+    "min_air_gap_mm": 17.1474,
+    "clean_misses": 1,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 15,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 229,
+     "deck/visible": 850,
+     "deck/lost": 30,
+     "fork/visible": 310,
+     "wing/visible": 309,
+     "fork/lost": 10,
+     "wing/lost": 11,
+     "survey/lost": 11
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 0.6053306099698564
+     }
+    }
+   },
+   "E/track/sweep/10": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3014,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 16,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 10,
+     "survey/visible": 230,
+     "deck/visible": 856,
+     "deck/lost": 24,
+     "fork/visible": 312,
+     "wing/visible": 313,
+     "wing/lost": 7,
+     "fork/lost": 8
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 0.5032392018543829
+     }
+    }
+   },
+   "E/track/sweep/16": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 17.26,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 16,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 236,
+     "deck/visible": 859,
+     "deck/lost": 21,
+     "fork/lost": 14,
+     "wing/visible": 314,
+     "fork/visible": 306,
+     "survey/lost": 4,
+     "wing/lost": 6
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 0.6577710633491309
+     }
+    }
+   },
+   "E/track/sweep/20": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3197,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 16,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "deck/visible": 857,
+     "fork/visible": 309,
+     "wing/visible": 315,
+     "deck/lost": 23,
+     "fork/lost": 11,
+     "survey/lost": 5,
+     "wing/lost": 5
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 0.6615501434892668
+     }
+    }
+   },
+   "E/track/sweep/25": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3298,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 16,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "deck/visible": 862,
+     "deck/lost": 18,
+     "fork/visible": 311,
+     "wing/lost": 7,
+     "wing/visible": 313,
+     "fork/lost": 9,
+     "survey/lost": 5
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 0.6834798886744238
+     }
+    }
+   },
+   "E/track/sweep/30": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3029,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 16,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "survey/lost": 5,
+     "deck/visible": 862,
+     "deck/lost": 18,
+     "fork/visible": 314,
+     "wing/visible": 312,
+     "fork/lost": 6,
+     "wing/lost": 8
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 0.578231416699504
+     }
+    }
+   },
+   "E/track/sweep/35": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 17.4406,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 16,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "deck/visible": 860,
+     "fork/visible": 315,
+     "wing/visible": 313,
+     "deck/lost": 20,
+     "fork/lost": 5,
+     "wing/lost": 7,
+     "survey/lost": 5
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 0.5684583142572662
+     }
+    }
+   },
+   "E/track/sweep/40": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 17.3904,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 16,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "deck/visible": 855,
+     "fork/visible": 316,
+     "wing/visible": 312,
+     "wing/lost": 8,
+     "survey/lost": 5,
+     "deck/lost": 25,
+     "fork/lost": 4
+    },
+    "after_approach": {
+     "check pickup": {
+      "n": 16,
+      "p95_mm": 0.6587104479788799
+     }
+    }
+   },
+   "E/mechanical/sweep/0": {
+    "n": 1,
+    "ok": 1,
+    "ci95": [
+     0.20654931179180275,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 1
+    },
+    "lifted": 1,
+    "unintended": 0,
+    "min_air_gap_mm": 17.638,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/5": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 15.1129,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/10": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 16,
+    "unintended": 0,
+    "min_air_gap_mm": 14.4916,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/16": {
+    "n": 16,
+    "ok": 5,
+    "ci95": [
+     0.14164643765150897,
+     0.5559564434725178
+    ],
+    "outcomes": {
+     "proof rejection": 6,
+     "pass": 5,
+     "failed retreat": 3,
+     "forbidden contact": 2
+    },
+    "lifted": 5,
+    "unintended": 2,
+    "min_air_gap_mm": 0.6436,
+    "clean_misses": 6,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     3,
+     4,
+     5,
+     11,
+     12
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/spine_1/brick": 2
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/20": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "proof rejection": 8,
+     "failed retreat": 6,
+     "forbidden contact": 2
+    },
+    "lifted": 0,
+    "unintended": 2,
+    "min_air_gap_mm": -0.9819,
+    "clean_misses": 8,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     3,
+     4,
+     5,
+     6,
+     10,
+     11,
+     12,
+     13
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/spine_1/brick": 2
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/25": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "proof rejection": 12,
+     "failed retreat": 4
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 15.6186,
+    "clean_misses": 12,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     2,
+     5,
+     11,
+     14
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/30": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "proof rejection": 14,
+     "failed retreat": 2
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 14.4322,
+    "clean_misses": 14,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     1,
+     15
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/35": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "proof rejection": 8,
+     "failed retreat": 5,
+     "forbidden contact": 3
+    },
+    "lifted": 0,
+    "unintended": 3,
+    "min_air_gap_mm": -9.3348,
+    "clean_misses": 8,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     1,
+     3,
+     4,
+     7,
+     9,
+     12,
+     13,
+     15
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/guide_-8.0_-1_0/static_0": 1,
+     "pickup/guide_-8.0_-1_2/static_0": 3,
+     "pickup/guide_-8.0_1_2/static_0": 2
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/40": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "proof rejection": 7,
+     "failed retreat": 3,
+     "forbidden contact": 6
+    },
+    "lifted": 0,
+    "unintended": 6,
+    "min_air_gap_mm": -4.5755,
+    "clean_misses": 7,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     11,
+     12,
+     13,
+     15
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "pickup/guide_-8.0_-1_0/static_0": 4,
+     "pickup/guide_-8.0_1_0/static_0": 4,
+     "pickup/guide_-8.0_1_2/static_0": 5,
+     "pickup/guide_-8.0_-1_2/static_0": 5
+    },
+    "visibility": {},
+    "after_approach": {}
+   }
+  }
+ },
+ "release": {
+  "seconds": 297.8995686249982,
+  "groups": {
+   "E/gate/sweep/0": {
+    "n": 1,
+    "ok": 1,
+    "ci95": [
+     0.20654931179180275,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 1
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0047,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 15,
+     "fork/outside": 1,
+     "wing/outside": 1,
+     "deck/lost": 3,
+     "fork/visible": 62,
+     "wing/visible": 62,
+     "deck/visible": 66,
+     "wing/lost": 1,
+     "fork/lost": 1
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 1,
+      "p95_mm": 1.5273402082943994
+     }
+    }
+   },
+   "E/gate/sweep/5": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0067,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 229,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1078,
+     "fork/visible": 978,
+     "wing/visible": 977,
+     "wing/lost": 31,
+     "deck/lost": 26,
+     "fork/lost": 30,
+     "survey/lost": 11,
+     "disagree": 1
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 7.038266963981475
+     }
+    }
+   },
+   "E/gate/sweep/10": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0034,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 10,
+     "survey/visible": 230,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1082,
+     "fork/visible": 976,
+     "wing/visible": 983,
+     "disagree": 2,
+     "deck/lost": 22,
+     "fork/lost": 32,
+     "wing/lost": 25
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 11.344917960085825
+     }
+    }
+   },
+   "E/gate/sweep/16": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0027,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 236,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1071,
+     "fork/visible": 972,
+     "wing/visible": 992,
+     "deck/lost": 33,
+     "fork/lost": 36,
+     "survey/lost": 4,
+     "disagree": 3,
+     "wing/lost": 16
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 17.559372136571266
+     }
+    }
+   },
+   "E/gate/sweep/20": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside stack": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 25.287,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "retained": 16,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 108,
+     "fork/visible": 15,
+     "wing/visible": 16,
+     "deck/lost": 4,
+     "survey/lost": 5,
+     "fork/lost": 1,
+     "disagree": 1
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 21.485918140026403
+     }
+    }
+   },
+   "E/gate/sweep/25": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside stack": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 25.2864,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "retained": 16,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 111,
+     "fork/visible": 15,
+     "wing/visible": 16,
+     "survey/lost": 5,
+     "fork/lost": 1,
+     "deck/lost": 1,
+     "disagree": 2
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 26.197426197501393
+     }
+    }
+   },
+   "E/gate/sweep/30": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside stack": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 25.3201,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "retained": 16,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "survey/lost": 5,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 112,
+     "fork/visible": 16,
+     "wing/visible": 16,
+     "disagree": 5
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 31.456299285091383
+     }
+    }
+   },
+   "E/gate/sweep/35": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside stack": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 25.3161,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "retained": 16,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 109,
+     "fork/visible": 16,
+     "wing/visible": 16,
+     "survey/lost": 5,
+     "disagree": 3,
+     "deck/lost": 3
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 36.61089746783706
+     }
+    }
+   },
+   "E/gate/sweep/40": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "outside stack": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 25.3214,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "retained": 16,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 108,
+     "fork/visible": 16,
+     "wing/visible": 15,
+     "survey/lost": 5,
+     "disagree": 4,
+     "deck/lost": 4,
+     "wing/lost": 1
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 41.37484399243176
+     }
+    }
+   },
+   "E/track/sweep/0": {
+    "n": 1,
+    "ok": 1,
+    "ci95": [
+     0.20654931179180275,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 1
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.007,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 15,
+     "fork/outside": 1,
+     "wing/outside": 1,
+     "deck/lost": 3,
+     "fork/visible": 61,
+     "wing/visible": 60,
+     "deck/visible": 96,
+     "wing/lost": 3,
+     "fork/lost": 2
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 1,
+      "p95_mm": 0.4751311489538394
+     }
+    }
+   },
+   "E/track/sweep/5": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0042,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 229,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1543,
+     "fork/visible": 975,
+     "wing/visible": 984,
+     "deck/lost": 41,
+     "wing/lost": 24,
+     "fork/lost": 33,
+     "survey/lost": 11,
+     "disagree": 1
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 0.7183539202328145
+     }
+    }
+   },
+   "E/track/sweep/10": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0054,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/lost": 10,
+     "survey/visible": 230,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1547,
+     "fork/visible": 975,
+     "wing/visible": 986,
+     "disagree": 3,
+     "deck/lost": 37,
+     "fork/lost": 33,
+     "wing/lost": 22
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 0.7792888153243223
+     }
+    }
+   },
+   "E/track/sweep/16": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0066,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 236,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1540,
+     "fork/visible": 967,
+     "wing/visible": 992,
+     "deck/lost": 44,
+     "fork/lost": 41,
+     "survey/lost": 4,
+     "disagree": 4,
+     "wing/lost": 16
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 0.736936248321916
+     }
+    }
+   },
+   "E/track/sweep/20": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0086,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1541,
+     "fork/visible": 971,
+     "wing/visible": 986,
+     "disagree": 2,
+     "wing/lost": 22,
+     "deck/lost": 43,
+     "fork/lost": 37,
+     "survey/lost": 5
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 0.744622836333131
+     }
+    }
+   },
+   "E/track/sweep/25": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0049,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1548,
+     "fork/visible": 972,
+     "wing/visible": 988,
+     "deck/lost": 36,
+     "fork/lost": 36,
+     "wing/lost": 20,
+     "survey/lost": 5,
+     "disagree": 2
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 0.8775909296974783
+     }
+    }
+   },
+   "E/track/sweep/30": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0028,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "survey/lost": 5,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1547,
+     "fork/visible": 973,
+     "wing/visible": 984,
+     "disagree": 5,
+     "deck/lost": 37,
+     "wing/lost": 24,
+     "fork/lost": 35
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 0.8127127495313243
+     }
+    }
+   },
+   "E/track/sweep/35": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 19.9942,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1540,
+     "fork/visible": 976,
+     "wing/visible": 984,
+     "wing/lost": 24,
+     "deck/lost": 44,
+     "fork/lost": 32,
+     "survey/lost": 5,
+     "disagree": 3
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 0.88507421380422
+     }
+    }
+   },
+   "E/track/sweep/40": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.005,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {
+     "survey/visible": 235,
+     "fork/outside": 16,
+     "wing/outside": 16,
+     "deck/visible": 1537,
+     "fork/visible": 977,
+     "wing/visible": 982,
+     "fork/lost": 31,
+     "wing/lost": 26,
+     "deck/lost": 47,
+     "survey/lost": 5,
+     "disagree": 4
+    },
+    "after_approach": {
+     "check stack": {
+      "n": 16,
+      "p95_mm": 1.048848878005289
+     }
+    }
+   },
+   "E/mechanical/sweep/0": {
+    "n": 1,
+    "ok": 1,
+    "ci95": [
+     0.20654931179180275,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 1
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0055,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/5": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0051,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/10": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0037,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/16": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.006,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/20": {
+    "n": 16,
+    "ok": 16,
+    "ci95": [
+     0.8063923170025952,
+     1.0
+    ],
+    "outcomes": {
+     "pass": 16
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 20.0095,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/25": {
+    "n": 16,
+    "ok": 13,
+    "ci95": [
+     0.5699111883245088,
+     0.9340840098021131
+    ],
+    "outcomes": {
+     "pass": 13,
+     "unseated before unload": 3
+    },
+    "lifted": 0,
+    "unintended": 0,
+    "min_air_gap_mm": 18.7767,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     4,
+     8,
+     12
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {},
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/30": {
+    "n": 16,
+    "ok": 7,
+    "ci95": [
+     0.2309865228140567,
+     0.6682144375606189
+    ],
+    "outcomes": {
+     "unseated before unload": 7,
+     "pass": 7,
+     "forbidden contact": 2
+    },
+    "lifted": 0,
+    "unintended": 2,
+    "min_air_gap_mm": 13.955,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11,
+     12,
+     13
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "unload/fork_0_6/static_107": 1,
+     "unload/fork_0_6/static_113": 1,
+     "reverse/fork_0_6/static_107": 1,
+     "reverse/fork_0_6/static_113": 1,
+     "withdraw/fork_0_6/static_107": 1,
+     "withdraw/fork_0_6/static_113": 1,
+     "reverse/fork_0_2/static_106": 1,
+     "reverse/fork_0_2/static_110": 1,
+     "withdraw/fork_0_2/static_106": 1,
+     "withdraw/fork_0_2/static_110": 1
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/35": {
+    "n": 16,
+    "ok": 2,
+    "ci95": [
+     0.03497748742626901,
+     0.3602282748217847
+    ],
+    "outcomes": {
+     "unseated before unload": 8,
+     "forbidden contact": 6,
+     "pass": 2
+    },
+    "lifted": 0,
+    "unintended": 6,
+    "min_air_gap_mm": 4.0658,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "settle/fork_1_6/static_178": 2,
+     "settle/fork_1_6/static_184": 2,
+     "settle/fork_0_6/static_107": 2,
+     "settle/fork_0_6/static_113": 2,
+     "unload/fork_0_6/static_107": 2,
+     "unload/fork_0_6/static_113": 2,
+     "unload/fork_1_6/static_178": 2,
+     "unload/fork_1_6/static_184": 2,
+     "reverse/fork_0_6/static_107": 2,
+     "reverse/fork_0_6/static_113": 2,
+     "reverse/fork_1_6/static_178": 2,
+     "reverse/fork_1_6/static_184": 2,
+     "withdraw/fork_0_6/static_107": 2,
+     "withdraw/fork_0_6/static_113": 2,
+     "withdraw/fork_1_6/static_178": 2,
+     "withdraw/fork_1_6/static_184": 2,
+     "settle/fork_1_5/base0_136": 1,
+     "settle/fork_1_6/base0_136": 1,
+     "settle/fork_0_5/base0_140": 1,
+     "settle/fork_0_6/base0_140": 1,
+     "unload/fork_1_5/base0_136": 1,
+     "unload/fork_1_6/base0_136": 1,
+     "unload/fork_0_5/base0_140": 1,
+     "unload/fork_0_6/base0_140": 1,
+     "reverse/fork_1_5/base0_136": 1,
+     "reverse/fork_1_6/base0_136": 1,
+     "withdraw/fork_0_5/static_112": 1,
+     "settle/fork_1_1/base0_135": 1,
+     "settle/fork_1_2/base0_135": 1,
+     "settle/fork_0_2/static_106": 2,
+     "settle/fork_0_2/static_110": 2,
+     "settle/fork_1_2/static_177": 2,
+     "settle/fork_1_2/static_181": 2,
+     "unload/fork_0_2/static_106": 2,
+     "unload/fork_0_2/static_110": 2,
+     "unload/fork_1_2/static_177": 2,
+     "unload/fork_1_2/static_181": 2,
+     "reverse/fork_0_2/static_106": 2,
+     "reverse/fork_0_2/static_110": 2,
+     "reverse/fork_1_2/static_177": 2,
+     "reverse/fork_1_2/static_181": 2,
+     "withdraw/fork_0_2/static_106": 2,
+     "withdraw/fork_0_2/static_110": 2,
+     "withdraw/fork_1_2/static_177": 2,
+     "withdraw/fork_1_2/static_181": 2
+    },
+    "visibility": {},
+    "after_approach": {}
+   },
+   "E/mechanical/sweep/40": {
+    "n": 16,
+    "ok": 0,
+    "ci95": [
+     0.0,
+     0.1936076829974049
+    ],
+    "outcomes": {
+     "unseated before unload": 11,
+     "forbidden contact": 5
+    },
+    "lifted": 0,
+    "unintended": 5,
+    "min_air_gap_mm": 4.1051,
+    "clean_misses": 0,
+    "false_lifts": 0,
+    "boundary_pass": 0,
+    "uncleared_ids": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "retained": 0,
+    "returned": 0,
+    "accepted_proofs": 0,
+    "contacts_by_trial": {
+     "settle/fork_1_6/static_178": 2,
+     "settle/fork_0_6/static_107": 2,
+     "settle/fork_0_5/static_107": 1,
+     "settle/fork_0_5/base0_138": 1,
+     "settle/fork_0_6/base0_138": 1,
+     "settle/fork_1_5/base0_134": 1,
+     "settle/fork_1_6/base0_134": 1,
+     "unload/fork_0_5/base0_138": 1,
+     "unload/fork_0_6/base0_138": 1,
+     "unload/fork_0_0/static_107": 1,
+     "unload/fork_0_5/static_107": 1,
+     "reverse/fork_0_5/base0_138": 1,
+     "reverse/fork_0_6/base0_138": 1,
+     "reverse/fork_1_5/base0_134": 1,
+     "reverse/fork_1_6/base0_134": 1,
+     "reverse/fork_0_0/static_107": 1,
+     "reverse/fork_1_5/static_178": 1,
+     "reverse/fork_1_0/static_178": 1,
+     "withdraw/fork_1_5/base0_134": 1,
+     "withdraw/fork_1_6/base0_134": 1,
+     "withdraw/fork_0_5/base0_138": 1,
+     "withdraw/fork_0_0/static_107": 1,
+     "withdraw/fork_1_0/static_178": 1,
+     "withdraw/fork_1_5/static_178": 1,
+     "withdraw/fork_0_6/base0_138": 1,
+     "withdraw/fork_0_5/static_107": 1,
+     "withdraw/fork_0_6/static_107": 2,
+     "settle/fork_0_6/static_113": 1,
+     "settle/fork_1_6/static_184": 1,
+     "unload/fork_0_6/static_107": 1,
+     "unload/fork_0_6/static_113": 1,
+     "reverse/fork_0_6/static_107": 1,
+     "reverse/fork_0_6/static_113": 1,
+     "withdraw/fork_0_6/static_113": 1,
+     "withdraw/fork_1_6/static_178": 1,
+     "withdraw/fork_1_6/static_184": 1,
+     "settle/fork_1_1/base0_135": 1,
+     "settle/fork_1_2/base0_135": 1,
+     "settle/fork_0_2/static_106": 2,
+     "settle/fork_0_2/static_110": 2,
+     "settle/fork_1_2/static_177": 2,
+     "settle/fork_1_2/static_181": 2,
+     "unload/fork_0_2/static_106": 2,
+     "unload/fork_0_2/static_110": 2,
+     "unload/fork_1_2/static_177": 2,
+     "unload/fork_1_2/static_181": 2,
+     "reverse/fork_0_2/static_106": 2,
+     "reverse/fork_0_2/static_110": 2,
+     "reverse/fork_1_2/static_177": 2,
+     "reverse/fork_1_2/static_181": 2,
+     "withdraw/fork_0_2/static_106": 2,
+     "withdraw/fork_0_2/static_110": 2,
+     "withdraw/fork_1_2/static_177": 2,
+     "withdraw/fork_1_2/static_181": 2
+    },
+    "visibility": {},
+    "after_approach": {}
+   }
+  }
+ },
+ "chart_seconds": 0.6448421250097454
+}
