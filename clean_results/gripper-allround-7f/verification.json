@@ -1,0 +1,282 @@
+{
+ "hook_slide_mm": 1.8,
+ "guide_centres_mm": [
+  -7.5,
+  7.5
+ ],
+ "fork_centres_mm": [
+  -8.0,
+  50.0
+ ],
+ "mount_pair_volume_mm3": 464.4432164672373,
+ "side_shift_overlap_mm3_at_plus_minus_half_mm": {
+  "guide_L": [
+   2.5200033473975054,
+   2.519999914169148
+  ],
+  "guide_R": [
+   2.519999914169148,
+   2.5200033473975054
+  ],
+  "heel_L": [
+   2.5200003433201346,
+   2.5199969100958697
+  ],
+  "heel_R": [
+   2.5199969100958697,
+   2.5200003433201346
+  ]
+ },
+ "g7e": {
+  "mount": {
+   "wall_mm2": 30.69,
+   "seat_mm2": 4.32,
+   "walls_by_axis_mm2": [
+    7.44,
+    23.25
+   ],
+   "gap_mm": 0.15
+  },
+  "near_fork": {
+   "wall_mm2": 14.4,
+   "seat_mm2": 0.0,
+   "walls_by_axis_mm2": [
+    8.64,
+    5.76
+   ],
+   "gap_mm": 0.15
+  },
+  "far_fork": {
+   "wall_mm2": 14.4,
+   "seat_mm2": 0.0,
+   "walls_by_axis_mm2": [
+    8.64,
+    5.76
+   ],
+   "gap_mm": 0.15
+  },
+  "guide_L": {
+   "wall_mm2": 6.72,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    6.72,
+    0.0
+   ],
+   "gap_mm": 0.15
+  },
+  "guide_R": {
+   "wall_mm2": 6.72,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    6.72,
+    0.0
+   ],
+   "gap_mm": 0.15
+  },
+  "heel_L": {
+   "wall_mm2": 6.72,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    6.72,
+    0.0
+   ],
+   "gap_mm": 0.15
+  },
+  "heel_R": {
+   "wall_mm2": 6.72,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    6.72,
+    0.0
+   ],
+   "gap_mm": 0.15
+  }
+ },
+ "g7f": {
+  "mount": {
+   "wall_mm2": 67.872,
+   "seat_mm2": 18.24,
+   "walls_by_axis_mm2": [
+    15.552,
+    52.32
+   ],
+   "gap_mm": 0.15
+  },
+  "near_fork": {
+   "wall_mm2": 34.24,
+   "seat_mm2": 3.84,
+   "walls_by_axis_mm2": [
+    24.0,
+    10.24
+   ],
+   "gap_mm": 0.15
+  },
+  "far_fork": {
+   "wall_mm2": 34.24,
+   "seat_mm2": 3.84,
+   "walls_by_axis_mm2": [
+    24.0,
+    10.24
+   ],
+   "gap_mm": 0.15
+  },
+  "guide_L": {
+   "wall_mm2": 27.12,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    12.72,
+    14.4
+   ],
+   "gap_mm": 0.15
+  },
+  "guide_R": {
+   "wall_mm2": 27.12,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    12.72,
+    14.4
+   ],
+   "gap_mm": 0.15
+  },
+  "heel_L": {
+   "wall_mm2": 27.12,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    12.72,
+    14.4
+   ],
+   "gap_mm": 0.15
+  },
+  "heel_R": {
+   "wall_mm2": 27.12,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    12.72,
+    14.4
+   ],
+   "gap_mm": 0.15
+  }
+ },
+ "fit_set": {
+  "mount": {
+   "wall_mm2": 67.872,
+   "seat_mm2": 18.24,
+   "walls_by_axis_mm2": [
+    15.552,
+    52.32
+   ],
+   "gap_mm": 0.15
+  },
+  "near_fork": {
+   "wall_mm2": 34.24,
+   "seat_mm2": 3.84,
+   "walls_by_axis_mm2": [
+    24.0,
+    10.24
+   ],
+   "gap_mm": 0.15
+  },
+  "guide_L": {
+   "wall_mm2": 27.12,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    12.72,
+    14.4
+   ],
+   "gap_mm": 0.15
+  },
+  "heel_R": {
+   "wall_mm2": 27.12,
+   "seat_mm2": 1.92,
+   "walls_by_axis_mm2": [
+    12.72,
+    14.4
+   ],
+   "gap_mm": 0.15
+  }
+ },
+ "insertion_paths": {
+  "near_fork": {
+   "max_interference_mm3": 0.0,
+   "past_stop_mm3": 0.7680002136230542
+  },
+  "far_fork": {
+   "max_interference_mm3": 0.0,
+   "past_stop_mm3": 0.7679992980956802
+  },
+  "guide_L": {
+   "max_interference_mm3": 0.0,
+   "past_stop_mm3": 0.3840001831054892
+  },
+  "guide_R": {
+   "max_interference_mm3": 0.0,
+   "past_stop_mm3": 0.38400018310549106
+  },
+  "heel_L": {
+   "max_interference_mm3": 0.0,
+   "past_stop_mm3": 0.38399972534171467
+  },
+  "heel_R": {
+   "max_interference_mm3": 0.0,
+   "past_stop_mm3": 0.38399972534171445
+  },
+  "mount": {
+   "max_interference_mm3": 0.0,
+   "past_stop_mm3": 2.7839999790192684
+  }
+ },
+ "mount_retention": {
+  "entry_mm3": 0.0,
+  "slide_mm3": 0.0,
+  "pull_off_mm3": 2.692771210095959,
+  "overslide_mm3": 5.443197902296504,
+  "blocked_direct_entry_mm3": 11.404771902463498
+ },
+ "fit_retention": {
+  "entry_mm3": 0.0,
+  "slide_mm3": 0.0,
+  "pull_off_mm3": 2.692771210095959,
+  "overslide_mm3": 5.443197902296504,
+  "blocked_direct_entry_mm3": 11.404771902463498
+ },
+ "frame_floor_minus_boss_mm": 0.05169682502746298,
+ "frame_floor_minus_collar_mm": 0.3116968250274681,
+ "plates": 3,
+ "max_joint_overlap_mm3": 0.0,
+ "nearest_row_mm3": 9.42138467246393,
+ "seated_mm3": {
+  "stock on stock": 0,
+  "g7e on stock": 0,
+  "stock on g7e": 0,
+  "g7e on g7e": 0
+ },
+ "stroke_mm3": {
+  "0.00,0.00": 0,
+  "0.00,-2.00": 0,
+  "0.00,-4.00": 0,
+  "-0.80,-4.00": 0,
+  "-1.60,-4.00": 0,
+  "-2.40,-4.00": 0,
+  "-3.20,-4.00": 0,
+  "-4.00,-4.00": 0,
+  "-4.80,-4.00": 0,
+  "-5.60,-4.00": 0,
+  "-6.40,-4.00": 0,
+  "-6.40,-2.00": 0,
+  "-6.40,0.00": 0,
+  "-6.40,2.00": 0,
+  "-6.40,4.00": 0,
+  "-6.40,8.00": 0,
+  "-6.40,16.00": 0,
+  "-6.40,24.00": 0,
+  "-6.40,36.00": 0
+ },
+ "max_overlap_mm3": 0,
+ "unloaded_vertical_gap_mm": {
+  "guards": 21.43020725250244,
+  "props": 46.0545711517334,
+  "frame": 35.51696705818176
+ },
+ "table_to_fork_mm": 20.125668174071002,
+ "seconds": 45.22240112500731
+}
