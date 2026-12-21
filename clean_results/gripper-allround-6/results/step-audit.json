@@ -1,0 +1,72 @@
+{
+ "gripper/arm-x4.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 591.8461200217105,
+  "stl_mm3": 591.8461330015863,
+  "stl_volume": true
+ },
+ "gripper/hub-x2.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 302.47061849168335,
+  "stl_mm3": 302.47062570214047,
+  "stl_volume": true
+ },
+ "gripper/pin-gauge-x1.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 626.1337852730187,
+  "stl_mm3": 626.1337946493214,
+  "stl_volume": true
+ },
+ "gripper/plate-x1.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 854.6165449298664,
+  "stl_mm3": 854.5573863983909,
+  "stl_volume": true
+ },
+ "gripper/spine-x1.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 1287.0400000000002,
+  "stl_mm3": 1287.0400399303437,
+  "stl_volume": true
+ },
+ "station/base-x1.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 67595.71473282023,
+  "stl_mm3": 67595.71436102595,
+  "stl_volume": true
+ },
+ "station/nest-x1.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 44248.11345976862,
+  "stl_mm3": 44248.11268907067,
+  "stl_volume": true
+ },
+ "station/rib-x8.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 19385.162862478646,
+  "stl_mm3": 19385.162900321233,
+  "stl_volume": true
+ },
+ "station/see-saw-stand-x1.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 50184.34938335443,
+  "stl_mm3": 50184.392265425304,
+  "stl_volume": true
+ },
+ "station/see-saw-x2.step": {
+  "valid": true,
+  "solids": 1,
+  "step_mm3": 5615.698126574356,
+  "stl_mm3": 5615.698229900058,
+  "stl_volume": true
+ }
+}

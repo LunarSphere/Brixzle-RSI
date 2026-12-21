@@ -1,0 +1,20 @@
+{
+  "gripper": 6,
+  "seed": 892306,
+  "n_layout": 2,
+  "label": "simulated, uncalibrated contact",
+  "ok": 10,
+  "n": 10,
+  "wilson95": [
+    0.7224671969739421,
+    0.9999999999999999
+  ],
+  "source_sha256": {
+    "g6_sim.py": "fbfe406334487490054f042cfd5ad96777d63c0b3e06bc14ee96426f0c914105",
+    "g6_design.py": "1be0ca6728ac74d2bbc69bb6fb52335f8420c575ad235fef5a1be71b359c7c9d",
+    "g6_station.py": "0ca3bf87dd4319771bd65b920ed7542cb0b910dabcabace0e4a0ead1e990b318"
+  },
+  "seconds": 74.36484687498887,
+  "full_record_commit": "d60e5117c8f6e3036d9cadce8fd619a314bc24aa",
+  "trials_count": 10
+}

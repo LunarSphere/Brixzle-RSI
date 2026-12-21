@@ -1,0 +1,17 @@
+{
+  "label": "simulated, uncalibrated contact",
+  "seed": 610249,
+  "elapsed_s": 69.76635041701957,
+  "full_record_commit": "d60e5117c8f6e3036d9cadce8fd619a314bc24aa",
+  "trials_count": 8,
+  "direct_contact_by_stroke": [
+    {
+      "stroke_mm": 1.75,
+      "contacts": 6
+    },
+    {
+      "stroke_mm": 3.5,
+      "contacts": 6
+    }
+  ]
+}

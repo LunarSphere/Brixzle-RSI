@@ -1,0 +1,177 @@
+{
+ "rails": {
+  "slope": 0.957,
+  "rise": 0.2,
+  "rear": 13.0,
+  "ledge": 2.4,
+  "reach": 25.0,
+  "heel": 23.0,
+  "stock": false,
+  "reinforced": true,
+  "original": true,
+  "aim": 3.0,
+  "tail": 0.0,
+  "taper": 0.94
+ },
+ "seconds": 10.390411415981362,
+ "project": {
+  "sha256": "322fac1bd50cbefdee1303e202f7f41996c1215e54a81e4965fec2c3ab4c8921",
+  "profile": {
+   "printer_model": "Bambu Lab X2D",
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "print_settings_id": "0.16mm High Quality @BBL X2D",
+   "layer_height": "0.16",
+   "filament_settings_id": [
+    "Bambu PLA Basic @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_density": [
+    "1.26"
+   ],
+   "filament_cost": [
+    "19.99"
+   ],
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "plates": [
+   {
+    "plate": 1,
+    "title": "01 G7E airborne PLA",
+    "parts": {
+     "fork": 2,
+     "spine": 1,
+     "guide": 2,
+     "mount": 1,
+     "heel": 2
+    },
+    "min_gap_mm": 1.4,
+    "objects": [
+     {
+      "name": "fork",
+      "label": 102,
+      "material": "PLA",
+      "depth_mm": 1.6,
+      "volume_mm3": 563.146,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "15%",
+      "support": "0"
+     },
+     {
+      "name": "fork",
+      "label": 104,
+      "material": "PLA",
+      "depth_mm": 1.6,
+      "volume_mm3": 563.146,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "15%",
+      "support": "0"
+     },
+     {
+      "name": "spine",
+      "label": 106,
+      "material": "PLA",
+      "depth_mm": 2.4,
+      "volume_mm3": 1229.104,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "15%",
+      "support": "0"
+     },
+     {
+      "name": "guide",
+      "label": 108,
+      "material": "PLA",
+      "depth_mm": 1.2,
+      "volume_mm3": 244.824,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "15%",
+      "support": "0"
+     },
+     {
+      "name": "guide",
+      "label": 110,
+      "material": "PLA",
+      "depth_mm": 1.2,
+      "volume_mm3": 244.824,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "15%",
+      "support": "0"
+     },
+     {
+      "name": "mount",
+      "label": 112,
+      "material": "PLA",
+      "depth_mm": 3.7,
+      "volume_mm3": 630.885,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "15%",
+      "support": "0"
+     },
+     {
+      "name": "heel",
+      "label": 114,
+      "material": "PLA",
+      "depth_mm": 1.2,
+      "volume_mm3": 149.066,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "15%",
+      "support": "0"
+     },
+     {
+      "name": "heel",
+      "label": 116,
+      "material": "PLA",
+      "depth_mm": 1.2,
+      "volume_mm3": 149.066,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "15%",
+      "support": "0"
+     }
+    ]
+   },
+   {
+    "plate": 2,
+    "title": "02 G7E flat keel brick",
+    "parts": {
+     "flat-key": 1
+    },
+    "min_gap_mm": null,
+    "objects": [
+     {
+      "name": "flat-key",
+      "label": 118,
+      "material": "PLA",
+      "depth_mm": 59.235,
+      "volume_mm3": 18758.913,
+      "watertight": true,
+      "islands": 1,
+      "loops": "3",
+      "infill": "12%",
+      "support": "1"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+"""Seeded MuJoCo holdout and perturbations. Run directories are append-only."""
+import json
+import argparse
+import time
+import gzip
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from datetime import datetime,timezone
+
+import g6_sim as G
+from g6_review import cases,interval,HERE
+
+STAGES=['pickup','transport','seat','release','withdraw','cycle']
+
+
+def totals(rows):
+    def stage(name,group):
+        k=sum(int(r[name]) for r in group)
+        return dict(ok=k,n=len(group),wilson95=interval(k,len(group)))
+    out={}
+    for layout in ['all',*sorted({r['inputs']['layout'] for r in rows})]:
+        group=[r for r in rows if layout=='all' or r['inputs']['layout']==layout]
+        out[layout]={name:stage(name,group) for name in STAGES}
+        out[layout]['failures']=Counter(r['failure'] for r in group if r['failure'])
+    return out
+
+
+def run(job):
+    row,folder=job
+    frames=[]
+    t=time.monotonic()
+    result=G.cycle(row,frames)
+    elapsed=time.monotonic()-t
+    name=f"{row['layout']}-{row['i']:03d}"
+    with gzip.open(folder/f'{name}.json.gz','wt') as f:
+        json.dump(frames,f,allow_nan=False,separators=(',',':'))
+    return dict(inputs=row,elapsed_s=round(elapsed,3),trace=name,**result)
+
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--seed',type=int,default=249617)
+    ap.add_argument('--n',type=int,default=8)
+    ap.add_argument('--workers',type=int,choices=[1,2],default=2)
+    ap.add_argument('--mode',choices=['holdout'],default='holdout')
+    args=ap.parse_args()
+    t=time.monotonic()
+    out=HERE.parents[1]/'runs'/f'gripper6-{args.mode}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}'
+    out.mkdir()
+    print(out,flush=True)
+    sample = [row for row in cases(seed=args.seed) if row['i'] < args.n]
+    jobs = [(row, out) for row in sample]
+    rows=[]
+    with ProcessPoolExecutor(args.workers) as ex:
+        with (out/'rows.jsonl').open('w') as logfile:
+            for r in ex.map(run,jobs):
+                print(r['trace'],r['failure'] or 'ok',r['elapsed_s'],flush=True)
+                logfile.write(json.dumps(r,allow_nan=False)+'\n')
+                logfile.flush()
+                rows.append(r)
+    report=dict(label="simulated, uncalibrated contact",config=vars(args),run=out.name,
+                body_g={k:v[0] for k,v in G.D.body_props(G.D.Params()).items()},
+                elapsed_s=round(time.monotonic()-t,2),summary=totals(rows),rows=rows)
+    (out/'result.json').write_text(json.dumps(report,indent=1,allow_nan=False))

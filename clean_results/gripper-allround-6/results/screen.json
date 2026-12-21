@@ -1,0 +1,57 @@
+{
+  "label": "predicted, quasi-static 2D. Gates only, no rates.",
+  "seed": 249617,
+  "screen": {
+    "unresolved contact": 500
+  },
+  "elapsed_cumulative_s": 13.287222000013571,
+  "full_record_commit": "d60e5117c8f6e3036d9cadce8fd619a314bc24aa",
+  "rows_count": 500,
+  "radial_counts": {
+    "0": {
+      "n": 24,
+      "capture": 24,
+      "target_basin": 24
+    },
+    "5": {
+      "n": 24,
+      "capture": 24,
+      "target_basin": 24
+    },
+    "10": {
+      "n": 24,
+      "capture": 24,
+      "target_basin": 24
+    },
+    "16": {
+      "n": 24,
+      "capture": 24,
+      "target_basin": 24
+    },
+    "20": {
+      "n": 24,
+      "capture": 24,
+      "target_basin": 24
+    },
+    "25": {
+      "n": 24,
+      "capture": 24,
+      "target_basin": 18
+    },
+    "30": {
+      "n": 24,
+      "capture": 21,
+      "target_basin": 6
+    },
+    "35": {
+      "n": 24,
+      "capture": 6,
+      "target_basin": 4
+    },
+    "40": {
+      "n": 24,
+      "capture": 3,
+      "target_basin": 0
+    }
+  }
+}

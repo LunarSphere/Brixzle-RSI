@@ -1,0 +1,228 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "seconds": 39.300558791001095,
+ "groups": {
+  "tail": {
+   "rails": {
+    "slope": 0.957,
+    "rise": 0.2,
+    "rear": 13.0,
+    "ledge": 2.4,
+    "reach": 25.0,
+    "heel": 23.0,
+    "stock": false,
+    "original": true,
+    "aim": 3.2,
+    "tail": 34.0,
+    "taper": 0.94
+   },
+   "motion": {
+    "begin": 0.5,
+    "late": 6.38,
+    "wave": 0.0,
+    "wait": 0.8,
+    "ramp": 0.0,
+    "slope": 0.0,
+    "fraction": 0.42,
+    "glide": 7.0,
+    "relief": 0.038,
+    "dragback": 0.078,
+    "land": 0.067,
+    "approach": 9.4,
+    "pre": 0.035,
+    "push": 0.033,
+    "duration": 1.55,
+    "down": 0.008,
+    "reverse": 0.019,
+    "gain": 0.07,
+    "heading": 0.018,
+    "free": 1.2
+   },
+   "n": 12,
+   "ok": 8,
+   "ci95": [
+    0.39062208694049394,
+    0.86187990987514
+   ],
+   "outcomes": {
+    "pass": 8,
+    "visual unload": 1,
+    "visual empty": 1,
+    "visual hold": 2
+   },
+   "lifted": 8,
+   "unintended": 0,
+   "min_air_gap_mm": 10.7771,
+   "clean_misses": 4,
+   "false_lifts": 0,
+   "boundary_pass": 8
+  },
+  "long": {
+   "rails": {
+    "slope": 0.957,
+    "rise": 0.2,
+    "rear": 13.0,
+    "ledge": 2.4,
+    "reach": 25.0,
+    "heel": 23.0,
+    "stock": false,
+    "original": true,
+    "aim": 3.2,
+    "tail": 34.0,
+    "taper": 0.94
+   },
+   "motion": {
+    "begin": 0.5,
+    "late": 6.21,
+    "wave": 0.0,
+    "wait": 0.8,
+    "ramp": 0.0,
+    "slope": 0.0,
+    "fraction": 0.42,
+    "glide": 7.0,
+    "relief": 0.038,
+    "dragback": 0.078,
+    "land": 0.067,
+    "approach": 9.4,
+    "pre": 0.035,
+    "push": 0.033,
+    "duration": 1.55,
+    "down": 0.008,
+    "reverse": 0.019,
+    "gain": 0.07,
+    "heading": 0.018,
+    "free": 1.2
+   },
+   "n": 12,
+   "ok": 6,
+   "ci95": [
+    0.2537815961625239,
+    0.7462184038374762
+   ],
+   "outcomes": {
+    "pass": 6,
+    "visual unload": 2,
+    "forbidden contact": 1,
+    "visual empty": 2,
+    "visual hold": 1
+   },
+   "lifted": 6,
+   "unintended": 1,
+   "min_air_gap_mm": -30.5497,
+   "clean_misses": 4,
+   "false_lifts": 0,
+   "boundary_pass": 6
+  },
+  "smooth": {
+   "rails": {
+    "slope": 0.957,
+    "rise": 0.2,
+    "rear": 13.0,
+    "ledge": 2.4,
+    "reach": 25.0,
+    "heel": 23.0,
+    "stock": false,
+    "original": true,
+    "aim": 3.2,
+    "tail": 34.0,
+    "taper": 0.89
+   },
+   "motion": {
+    "begin": 0.5,
+    "late": 6.3,
+    "wave": 0.0,
+    "wait": 0.8,
+    "ramp": 0.0,
+    "slope": 0.0,
+    "fraction": 0.42,
+    "glide": 7.0,
+    "relief": 0.038,
+    "dragback": 0.068,
+    "land": 0.067,
+    "approach": 9.4,
+    "pre": 0.035,
+    "push": 0.033,
+    "duration": 1.55,
+    "down": 0.008,
+    "reverse": 0.019,
+    "gain": 0.07,
+    "heading": 0.018,
+    "free": 1.2
+   },
+   "n": 12,
+   "ok": 6,
+   "ci95": [
+    0.2537815961625239,
+    0.7462184038374762
+   ],
+   "outcomes": {
+    "pass": 6,
+    "visual unload": 1,
+    "visual empty": 3,
+    "visual hold": 2
+   },
+   "lifted": 6,
+   "unintended": 0,
+   "min_air_gap_mm": 11.0642,
+   "clean_misses": 6,
+   "false_lifts": 0,
+   "boundary_pass": 6
+  },
+  "control": {
+   "rails": {
+    "slope": 0.957,
+    "rise": 0.2,
+    "rear": 13.0,
+    "ledge": 2.4,
+    "reach": 25.0,
+    "heel": 23.0,
+    "stock": false,
+    "original": true,
+    "aim": 3.2,
+    "tail": 0,
+    "taper": 0.94
+   },
+   "motion": {
+    "begin": 0.5,
+    "late": 6.38,
+    "wave": 0.0,
+    "wait": 0.8,
+    "ramp": 0.0,
+    "slope": 0.0,
+    "fraction": 0.42,
+    "glide": 7.0,
+    "relief": 0.038,
+    "dragback": 0.078,
+    "land": 0.067,
+    "approach": 9.4,
+    "pre": 0.035,
+    "push": 0.033,
+    "duration": 1.55,
+    "down": 0.008,
+    "reverse": 0.019,
+    "gain": 0.07,
+    "heading": 0.018,
+    "free": 1.2
+   },
+   "n": 12,
+   "ok": 9,
+   "ci95": [
+    0.4676946629183366,
+    0.9110583323051143
+   ],
+   "outcomes": {
+    "pass": 9,
+    "visual unload": 1,
+    "visual empty": 2
+   },
+   "lifted": 9,
+   "unintended": 0,
+   "min_air_gap_mm": 10.7229,
+   "clean_misses": 3,
+   "false_lifts": 0,
+   "boundary_pass": 9
+  }
+ },
+ "stage": "probe",
+ "recenter": false
+}

@@ -1,0 +1,168 @@
+{
+ "project": "77d5ddda355fb43d793560a9ee8223fd22bd4ec1a5aea9301653ab235564140a",
+ "plates": [
+  {
+   "plate": 1,
+   "status": "Success.",
+   "zfiller": 0,
+   "tool_warnings": 2
+  },
+  {
+   "plate": 2,
+   "status": "Success.",
+   "zfiller": 4,
+   "tool_warnings": 2
+  },
+  {
+   "plate": 3,
+   "status": "Success.",
+   "zfiller": 0,
+   "tool_warnings": 2
+  },
+  {
+   "plate": 4,
+   "status": "Success.",
+   "zfiller": 0,
+   "tool_warnings": 2
+  },
+  {
+   "plate": 5,
+   "status": "Success.",
+   "zfiller": 0,
+   "tool_warnings": 2
+  },
+  {
+   "plate": 6,
+   "status": "Success.",
+   "zfiller": 0,
+   "tool_warnings": 2
+  }
+ ],
+ "filament_length_mm_by_z": {
+  "0.2": {
+   "wall_mm": 68.01827999999998,
+   "bridge_mm": 0.0,
+   "extruded_mm": 1569.1795700000393
+  },
+  "0.36": {
+   "wall_mm": 45.883420000000044,
+   "bridge_mm": 0.0,
+   "extruded_mm": 1272.4936800000185
+  },
+  "0.52": {
+   "wall_mm": 45.88385000000001,
+   "bridge_mm": 0.0,
+   "extruded_mm": 1272.5524800000271
+  },
+  "0.68": {
+   "wall_mm": 45.88622000000005,
+   "bridge_mm": 0.0,
+   "extruded_mm": 1272.6771300000269
+  },
+  "0.84": {
+   "wall_mm": 45.885390000000044,
+   "bridge_mm": 0.0,
+   "extruded_mm": 249.28148000000905
+  },
+  "1.0": {
+   "wall_mm": 45.88543000000002,
+   "bridge_mm": 0.0,
+   "extruded_mm": 606.4959099999942
+  },
+  "1.16": {
+   "wall_mm": 45.88580000000005,
+   "bridge_mm": 553.6246099999929,
+   "extruded_mm": 1041.591000000003
+  },
+  "1.32": {
+   "wall_mm": 45.884990000000045,
+   "bridge_mm": 0.0,
+   "extruded_mm": 620.7847700000082
+  },
+  "1.48": {
+   "wall_mm": 45.88486000000004,
+   "bridge_mm": 0.0,
+   "extruded_mm": 610.7301500000041
+  },
+  "1.64": {
+   "wall_mm": 45.88516000000002,
+   "bridge_mm": 0.0,
+   "extruded_mm": 608.5098999999974
+  },
+  "1.8": {
+   "wall_mm": 45.88450000000003,
+   "bridge_mm": 0.0,
+   "extruded_mm": 606.9877300000127
+  },
+  "1.96": {
+   "wall_mm": 45.885160000000006,
+   "bridge_mm": 0.0,
+   "extruded_mm": 601.7829900000041
+  },
+  "2.12": {
+   "wall_mm": 66.54639000000005,
+   "bridge_mm": 0.0,
+   "extruded_mm": 271.9604399999932
+  },
+  "2.28": {
+   "wall_mm": 66.54716000000003,
+   "bridge_mm": 0.0,
+   "extruded_mm": 270.87501000000407
+  },
+  "2.44": {
+   "wall_mm": 66.54543000000002,
+   "bridge_mm": 0.0,
+   "extruded_mm": 270.44077000000084
+  },
+  "2.6": {
+   "wall_mm": 66.54631000000003,
+   "bridge_mm": 0.0,
+   "extruded_mm": 251.07765999999842
+  },
+  "2.76": {
+   "wall_mm": 66.54637000000004,
+   "bridge_mm": 0.0,
+   "extruded_mm": 252.36014999999693
+  },
+  "2.92": {
+   "wall_mm": 66.54552000000004,
+   "bridge_mm": 0.0,
+   "extruded_mm": 304.71843000000246
+  },
+  "3.08": {
+   "wall_mm": 66.54707000000005,
+   "bridge_mm": 1755.6337600000186,
+   "extruded_mm": 1894.8433200000236
+  },
+  "3.24": {
+   "wall_mm": 66.54691999999999,
+   "bridge_mm": 0.0,
+   "extruded_mm": 943.600509999952
+  },
+  "3.4": {
+   "wall_mm": 66.54640000000005,
+   "bridge_mm": 0.0,
+   "extruded_mm": 943.4123799999717
+  },
+  "3.56": {
+   "wall_mm": 66.54479000000003,
+   "bridge_mm": 0.0,
+   "extruded_mm": 943.5931799999553
+  },
+  "3.72": {
+   "wall_mm": 66.54458000000004,
+   "bridge_mm": 0.0,
+   "extruded_mm": 943.4066999999817
+  },
+  "3.88": {
+   "wall_mm": 66.54445000000004,
+   "bridge_mm": 0.0,
+   "extruded_mm": 943.7812999999537
+  },
+  "4.04": {
+   "wall_mm": 66.54439000000002,
+   "bridge_mm": 0.0,
+   "extruded_mm": 929.9339900000243
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "label": "simulated, uncalibrated contact",
+ "seconds": 91.3016521249956,
+ "groups": {
+  "rigid": {
+   "rails": {
+    "slope": 0.957,
+    "rise": 0.2,
+    "rear": 13.0,
+    "ledge": 2.4,
+    "reach": 25.0,
+    "heel": 23.0,
+    "stock": false,
+    "reinforced": true,
+    "sway": 0.049,
+    "relief_ratio": 1.15,
+    "check_sweep": true,
+    "wait_frames": true,
+    "sliced_g": 22.82844,
+    "original": true,
+    "aim": 1.5,
+    "tail": 0.0,
+    "taper": 0.94
+   },
+   "motion": {
+    "begin": 0.5,
+    "late": 7.1,
+    "wave": 0.0,
+    "wait": 0.8,
+    "ramp": 0.0,
+    "slope": 0.0,
+    "fraction": 0.52,
+    "glide": 7.45,
+    "relief": 0.038,
+    "dragback": 0.065,
+    "land": 0.067,
+    "approach": 10.0,
+    "pre": 0.032,
+    "push": 0.03,
+    "duration": 1.55,
+    "down": 0.012,
+    "reverse": 0.019,
+    "gain": 0.07,
+    "heading": 0.043,
+    "free": 6.9
+   },
+   "n": 100,
+   "ok": 96,
+   "ci95": [
+    0.9016292850152787,
+    0.9843366961172447
+   ],
+   "outcomes": {
+    "pass": 96,
+    "visual unload": 1,
+    "visual empty": 1,
+    "seat veto": 1,
+    "sweep veto": 1
+   },
+   "lifted": 97,
+   "unintended": 0,
+   "min_air_gap_mm": 14.5256,
+   "clean_misses": 3,
+   "false_lifts": 0,
+   "boundary_pass": 19
+  }
+ },
+ "stage": "confirm",
+ "recenter": false
+}

@@ -1,0 +1,112 @@
+{
+  "arm": {
+    "count": 4,
+    "CAD_g_each": 0.7338891888268395,
+    "settings": {
+      "wall_loops": "2",
+      "sparse_infill_density": "12%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "hub": {
+    "count": 2,
+    "CAD_g_each": 0.3750635669298272,
+    "settings": {
+      "wall_loops": "2",
+      "sparse_infill_density": "12%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "spine": {
+    "count": 1,
+    "CAD_g_each": 1.5959296000000003,
+    "settings": {
+      "wall_loops": "2",
+      "sparse_infill_density": "12%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "plate": {
+    "count": 1,
+    "CAD_g_each": 1.0596511544699183,
+    "settings": {
+      "wall_loops": "2",
+      "sparse_infill_density": "12%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "nest": {
+    "count": 1,
+    "CAD_g_each": 54.86766069011352,
+    "settings": {
+      "wall_loops": "3",
+      "sparse_infill_density": "12%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "rib": {
+    "count": 8,
+    "CAD_g_each": 24.037601949476382,
+    "settings": {
+      "wall_loops": "3",
+      "sparse_infill_density": "12%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "see-saw": {
+    "count": 2,
+    "CAD_g_each": 6.9634656769522065,
+    "settings": {
+      "wall_loops": "3",
+      "sparse_infill_density": "100%",
+      "sparse_infill_pattern": "zig-zag",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "see-saw-stand": {
+    "count": 1,
+    "CAD_g_each": 62.22864857786816,
+    "settings": {
+      "wall_loops": "3",
+      "sparse_infill_density": "12%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "base": {
+    "count": 1,
+    "CAD_g_each": 83.81868626872186,
+    "settings": {
+      "wall_loops": "2",
+      "sparse_infill_density": "12%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  },
+  "pin-gauge": {
+    "count": 1,
+    "CAD_g_each": 0.7764058937385467,
+    "settings": {
+      "wall_loops": "3",
+      "sparse_infill_density": "20%",
+      "sparse_infill_pattern": "gyroid",
+      "enable_support": "0",
+      "brim_type": "no_brim"
+    }
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "attempts": 50,
+  "no_lift": 1,
+  "jammed_after_release": 5,
+  "first_lifts": 45,
+  "no_retry_cycles": 40,
+  "positive_one_end": 39,
+  "max_station_reset_deg": 0.21,
+  "gt35": 37,
+  "gt5": 25,
+  "worst": {
+    "max_transport_error_mm": [
+      4.23,
+      "foundation-005"
+    ],
+    "max_one_end_deg": [
+      4.56,
+      "overhang1-007"
+    ],
+    "max_early_sink_mm": [
+      7.95,
+      "overhang2-008"
+    ],
+    "peak_N": [
+      0.8499,
+      "stack-007"
+    ],
+    "structure_shift_mm": [
+      0.24,
+      "overhang3-008"
+    ]
+  },
+  "radius_mm": {
+    "pick_": [
+      15.90740442638111,
+      "overhang2-005"
+    ],
+    "place_": [
+      15.861127369182878,
+      "foundation-004"
+    ]
+  },
+  "deepest_sampled_frames": [
+    {
+      "trace": "stack-000",
+      "frame": 250,
+      "angles_deg": [
+        7.209192927507631,
+        24.29375012584959
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "stack-001",
+      "frame": 281,
+      "angles_deg": [
+        11.267697392043964,
+        26.533064662639685
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "stack-002",
+      "frame": 267,
+      "angles_deg": [
+        9.519630183577469,
+        11.847390561504351
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "stack-003",
+      "frame": 260,
+      "angles_deg": [
+        10.585580537952671,
+        9.752931352450595
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "stack-004",
+      "frame": 322,
+      "angles_deg": [
+        9.146728070596039,
+        31.912174762395725
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "stack-005",
+      "frame": 257,
+      "angles_deg": [
+        15.624472086558049,
+        11.440085741689977
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "stack-006",
+      "frame": 279,
+      "angles_deg": [
+        10.262755881207802,
+        12.348891953889785
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "stack-008",
+      "frame": 258,
+      "angles_deg": [
+        8.524283922567909,
+        13.964217292782857
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "stack-009",
+      "frame": 258,
+      "angles_deg": [
+        8.954178956753454,
+        30.061313730490394
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-000",
+      "frame": 289,
+      "angles_deg": [
+        24.949227920430594,
+        9.345461228648448
+      ],
+      "prior_brick_mm3": 1.2123994709295081e-08,
+      "per_arm_mm3": [
+        0,
+        0,
+        1.2123994709295081e-08,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-001",
+      "frame": 263,
+      "angles_deg": [
+        11.04496100572116,
+        10.412604204868272
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-002",
+      "frame": 256,
+      "angles_deg": [
+        10.795545412177777,
+        14.144088847741651
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-003",
+      "frame": 271,
+      "angles_deg": [
+        10.331638098786776,
+        30.524962852618582
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-004",
+      "frame": 272,
+      "angles_deg": [
+        8.888579368076913,
+        27.92768192705168
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-005",
+      "frame": 255,
+      "angles_deg": [
+        7.444515982084973,
+        11.299095275424257
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-006",
+      "frame": 316,
+      "angles_deg": [
+        8.747001198322215,
+        16.634755562201157
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-007",
+      "frame": 266,
+      "angles_deg": [
+        6.5763198625153265,
+        12.716621982761087
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-008",
+      "frame": 257,
+      "angles_deg": [
+        10.181988965063214,
+        14.663544560587464
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang1-009",
+      "frame": 259,
+      "angles_deg": [
+        10.893022502673213,
+        31.379401288999606
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-000",
+      "frame": 261,
+      "angles_deg": [
+        9.03425725588272,
+        25.14782910722067
+      ],
+      "prior_brick_mm3": 3.239316697251398e-12,
+      "per_arm_mm3": [
+        3.239316697251398e-12,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-001",
+      "frame": 265,
+      "angles_deg": [
+        32.16059229072665,
+        8.958237915856682
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-002",
+      "frame": 262,
+      "angles_deg": [
+        17.066201434683727,
+        10.419756874372846
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-003",
+      "frame": 252,
+      "angles_deg": [
+        10.230470833414286,
+        9.85899606522888
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-004",
+      "frame": 265,
+      "angles_deg": [
+        6.112399592786022,
+        9.045286522581113
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-005",
+      "frame": 265,
+      "angles_deg": [
+        13.37506150475561,
+        5.987797322856889
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-006",
+      "frame": 291,
+      "angles_deg": [
+        9.483805421483419,
+        11.798309302218634
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-007",
+      "frame": 272,
+      "angles_deg": [
+        11.131529298303212,
+        13.10210168587257
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-008",
+      "frame": 257,
+      "angles_deg": [
+        24.14460783914322,
+        11.905195186172158
+      ],
+      "prior_brick_mm3": 3.091605321581774e-08,
+      "per_arm_mm3": [
+        0,
+        0,
+        3.091605321581774e-08,
+        0
+      ]
+    },
+    {
+      "trace": "overhang2-009",
+      "frame": 286,
+      "angles_deg": [
+        6.667360373179646,
+        29.584156044979075
+      ],
+      "prior_brick_mm3": 6.973066958366385e-08,
+      "per_arm_mm3": [
+        6.973066958366385e-08,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-000",
+      "frame": 276,
+      "angles_deg": [
+        11.59368916834032,
+        17.745603911184258
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-001",
+      "frame": 254,
+      "angles_deg": [
+        10.034711768253256,
+        14.760199547311089
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-002",
+      "frame": 255,
+      "angles_deg": [
+        28.963088983495275,
+        10.483497523318585
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-003",
+      "frame": 260,
+      "angles_deg": [
+        8.994728941992825,
+        9.589560951874946
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-004",
+      "frame": 260,
+      "angles_deg": [
+        10.219002380014475,
+        30.13287834991712
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-005",
+      "frame": 254,
+      "angles_deg": [
+        27.048507083077705,
+        5.979795932989701
+      ],
+      "prior_brick_mm3": 5.574631528816625e-09,
+      "per_arm_mm3": [
+        0,
+        0,
+        5.574631528816625e-09,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-006",
+      "frame": 272,
+      "angles_deg": [
+        10.99139568099924,
+        12.36677551608638
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-007",
+      "frame": 269,
+      "angles_deg": [
+        10.155961275487323,
+        14.162450405451462
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-008",
+      "frame": 254,
+      "angles_deg": [
+        28.3097226194135,
+        8.061335519287104
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "trace": "overhang3-009",
+      "frame": 284,
+      "angles_deg": [
+        8.743370542923646,
+        9.938111217221337
+      ],
+      "prior_brick_mm3": 0,
+      "per_arm_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
