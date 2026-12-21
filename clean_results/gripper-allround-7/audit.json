@@ -1,5 +1,5 @@
 {
- "sha256": "a0f568edc5f321ad40493a58f989d46639eed11b7fbdf1e3c4e945c6b077610a",
+ "sha256": "322fac1bd50cbefdee1303e202f7f41996c1215e54a81e4965fec2c3ab4c8921",
  "profile": {
   "printer_model": "Bambu Lab X2D",
   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
@@ -26,7 +26,7 @@
  "plates": [
   {
    "plate": 1,
-   "title": "01 G7 airborne PLA",
+   "title": "01 G7E airborne PLA",
    "parts": {
     "fork": 2,
     "spine": 1,
@@ -34,7 +34,7 @@
     "mount": 1,
     "heel": 2
    },
-   "min_gap_mm": 11.7,
+   "min_gap_mm": 1.4,
    "objects": [
     {
      "name": "fork",
@@ -89,13 +89,13 @@
      "label": 108,
      "material": "PLA",
      "depth_mm": 1.2,
-     "volume_mm3": 228.114,
+     "volume_mm3": 244.824,
      "watertight": true,
      "islands": 1,
      "loops": "3",
      "infill": "15%",
      "support": "0",
-     "g_by_extrusion": 0.2617,
+     "g_by_extrusion": 0.27963,
      "layers": 7,
      "first_z": 0.2,
      "last_z": 1.16
@@ -105,13 +105,13 @@
      "label": 110,
      "material": "PLA",
      "depth_mm": 1.2,
-     "volume_mm3": 228.114,
+     "volume_mm3": 244.824,
      "watertight": true,
      "islands": 1,
      "loops": "3",
      "infill": "15%",
      "support": "0",
-     "g_by_extrusion": 0.2617,
+     "g_by_extrusion": 0.27963,
      "layers": 7,
      "first_z": 0.2,
      "last_z": 1.16
@@ -137,13 +137,13 @@
      "label": 114,
      "material": "PLA",
      "depth_mm": 1.2,
-     "volume_mm3": 123.643,
+     "volume_mm3": 149.066,
      "watertight": true,
      "islands": 1,
      "loops": "3",
      "infill": "15%",
      "support": "0",
-     "g_by_extrusion": 0.14278,
+     "g_by_extrusion": 0.17178,
      "layers": 7,
      "first_z": 0.2,
      "last_z": 1.16
@@ -153,27 +153,27 @@
      "label": 116,
      "material": "PLA",
      "depth_mm": 1.2,
-     "volume_mm3": 123.643,
+     "volume_mm3": 149.066,
      "watertight": true,
      "islands": 1,
      "loops": "3",
      "infill": "15%",
      "support": "0",
-     "g_by_extrusion": 0.14278,
+     "g_by_extrusion": 0.17178,
      "layers": 7,
      "first_z": 0.2,
      "last_z": 1.16
     }
    ],
-   "g": 4.447754859924316,
-   "seconds": 1371.8193359375,
+   "g": 4.541599273681641,
+   "seconds": 1400.653076171875,
    "support_g": 0.0,
    "other_g": 0.0,
-   "toolpaths": 2296
+   "toolpaths": 2358
   },
   {
    "plate": 2,
-   "title": "02 G7 flat keel brick",
+   "title": "02 G7E flat keel brick",
    "parts": {
     "flat-key": 1
    },
@@ -184,32 +184,32 @@
      "label": 118,
      "material": "PLA",
      "depth_mm": 59.235,
-     "volume_mm3": 19062.992,
+     "volume_mm3": 18758.913,
      "watertight": true,
      "islands": 1,
      "loops": "3",
      "infill": "12%",
      "support": "1",
-     "g_by_extrusion": 23.19595,
+     "g_by_extrusion": 22.82844,
      "layers": 369,
      "first_z": 0.2,
      "last_z": 59.08
     }
    ],
-   "g": 24.024866104125977,
-   "seconds": 8463.291015625,
+   "g": 23.6573486328125,
+   "seconds": 8414.177734375,
    "support_g": 0.7089,
    "other_g": 0.12,
-   "toolpaths": 423
+   "toolpaths": 422
   }
  ],
- "seconds": 3.186739165976178,
- "source": "runs/gripper-7-build-20261218T041923561894Z/gripper7.3mf",
+ "seconds": 3.6818457080225926,
+ "source": "runs/gripper-7e-build-20261219T035936018463Z/gripper7e.3mf",
  "hardware_g": 0.2,
  "adhesive_g": 0.1,
- "assembled_g": 4.747754859924316,
- "brick_g": 23.19595,
+ "assembled_g": 4.8415992736816404,
+ "brick_g": 22.82844,
  "deck_g": 2.7,
- "payload_g": 30.643704859924316,
- "delta_solid_g": -1.0160208017822425
+ "payload_g": 30.37003927368164,
+ "delta_solid_g": -1.39307876178224
 }

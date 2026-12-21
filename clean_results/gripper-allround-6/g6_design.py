@@ -27,7 +27,7 @@ SCREWS_G = 0.2                 # two M2 nylon screws with nuts (a guess)
 PEAKS = (-8.0, 50.0)           # x of the brick's two peaks
 WING_EDGE = (28.0, 61.25)      # the wing tip's lower edge at a peak (y, z), probed on the STL
 HOLES_Y = 15.0                 # the Crazyflie's two 2.1 mm holes at (0, +-15) (datasheet drawing, frame mesh)
-REF = Path(__file__).resolve().parents[1] / "gripper-allround" / "ref"
+REF = Path(__file__).resolve().parents[1] / "gripper-support" / "gripper-allround" / "ref"
 
 
 @dataclass(frozen=True)

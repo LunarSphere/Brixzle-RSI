@@ -2,14 +2,16 @@
 
 **Revision for bench inspection only** · issue #249 · 2026-12-17. The recommended editable manufacturing file is [print/gripper6.3mf](print/gripper6.3mf). Never send unattended G-code. For unresolved limits see [REPORT](REPORT.md). Use the [shopping sheet](SHOPPING_LIST.md), [print card](print/PRINT_GUIDE.md), [assembly order](ASSEMBLY.md) and [bench gates](BENCH_PLAN.md).
 
+[Editable CAD archive](gripper6-step.zip) contains individual STEP files for the airborne parts and the station.
+
 ## Contents
 
 |Path|Purpose|
 |---|---|
-|[gripper](gripper/)|STEP and STL pairs for arm-x4, hub-x2, spine-x1, plate-x1 and optional pin-gauge-x1. Suffix gives quantity, each CAD file contains one part.|
-|[station](station/)|STEP and STL pairs for base-x1, nest-x1, rib-x8, see-saw-stand-x1 and see-saw-x2.|
+|[gripper](gripper/)|STL files for arm-x4, hub-x2, spine-x1, plate-x1 and optional pin-gauge-x1. Suffix gives quantity, each CAD file contains one part.|
+|[station](station/)|STL files for base-x1, nest-x1, rib-x8, see-saw-stand-x1 and see-saw-x2.|
 |[print/stls](print/stls/)|One laid-flat STL per shape. The 3MF embeds actual quantities and settings. No second top-level STL tree. [STEP reopening and volume checks](results/step-audit.json).|
-|[Original A](../22-allround/fable_allround-A.stl) and [guarded frame](../gripper-allround/ref/)|Read-only reference meshes. No brick modification, extra brick plate, duplicate local reference directory or alternate powered components.|
+|[Original A](../22-allround/fable_allround-A.stl) and [guarded frame](../gripper-support/gripper-allround/ref)|Read-only reference meshes. No brick modification, extra brick plate, duplicate local reference directory or alternate powered components.|
 |[Embedded settings](bambu-x2d-settings.json), [object settings](print/parts.json), [slicer summary](print/slice-summary.json)|X2D project settings, production part count, SHA-256, per-object checks, estimated time and mass. [Native response](print/slice/result.json), [CLI diagnostic log](print/slice/cli.log), [path plot](print/toolpaths.png), [hole metrics](print/toolpaths.json).|
 |[Iterations](results/ITERATIONS.md)|Superseded nominal logs, source deltas, variant slices and tuning trials, separate from production artifacts.|
 |[Simulation summary](results/holdout.json), [50 compressed traces](results/traces/)|All commands and labels, trial outcomes and compressed JSON arrays of phase and recorded state. Position in metres, scalar-first quaternions, angles in radians. [Failure map](results/capture.png), [contact diagnosis](results/diagnostics.json), [force replays](results/reactions.json), [sensitivity](results/sensitivity.json).|
@@ -30,7 +32,7 @@ g=clean_results/gripper-allround-6
 "$py" "$g/g6_run.py" --mode sensitivity --seed 660652 --n 4 --workers 2
 ```
 
-[Run driver](g6_run.py) imports [contact model](g6_sim.py) and [review API](g6_review.py), sharing [cases](../gripper-comparison-4-5-6/benchmark/cases.py). Compare returned `result.json` summaries and row labels to the archived evidence. Host time and gzip timestamps vary. Holdout selects the first n rows in each layout's 100-row block. The paired inputs and saved contact traces can be inspected independently of CAD regeneration. [Tests](test_gripper6.py) cover mass, opening, contact, labels, stroke clearance, project generation, trajectories, media and force signs.
+[Run driver](g6_run.py) imports [contact model](g6_sim.py) and [review API](g6_review.py), sharing [cases](../gripper-support/gripper-comparison-4-5-6/benchmark/cases.py). Compare returned `result.json` summaries and row labels to the archived evidence. Host time and gzip timestamps vary. Holdout selects the first n rows in each layout's 100-row block. The paired inputs and saved contact traces can be inspected independently of CAD regeneration. [Tests](test_gripper6.py) cover mass, opening, contact, labels, stroke clearance, project generation, trajectories, media and force signs.
 
 For a full rebuild, set `g` to the disposable export folder. Retain the original sibling project layout for [airborne CAD](g6_design.py), [station](g6_station.py), the existing X2D project writer, profile and shared benchmark. [Manufacturing source](g6_print.py) calls the prior writer for packing and then installs this project's exact settings. [Slicing](g6_slice.py) uses the shared lock around the installed Bambu Studio macOS CLI. Set `slice_folder` to the newly printed run path.
 

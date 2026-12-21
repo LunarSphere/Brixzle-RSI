@@ -137,3 +137,17 @@ None beat gradeheel_web, so it was revised three more times. The best revision, 
 | Round 3 | 112 min (6704 s) |
 
 Round 3 is longer because its 4 designers took 28 min against about 14 min in the other rounds, and its screens took 18 min against 8 and 11.
+
+## Passive grippers for 22-allround
+
+[Gripper 7](gripper-allround-7/REPORT.md) is the canonical rigid passive fork, developed as G7E. Its guides ride the brick crests, then its hooks slide under the lips of a keyed brick. Pickup starts from a flat surface. The [print project](gripper-allround-7/gripper7.3mf) includes the matching brick.
+
+[Gripper 6](gripper-allround-6/REPORT.md) is the docked option for the original brick. Station rockers close its two independent hook pairs. The brick's weight maintains grip, then the integrated gravity paddles open the arms when the brick is supported.
+
+| Earlier design | How the retained designs differ |
+|---|---|
+| [Gripper 1 · Weight-locked tongs](https://github.com/LunarSphere/Brixzle-RSI/blob/8b2ee42/clean_results/gripper-allround/REPORT.md) | Gripper 6 is a lighter design in the same family. It uses independently moving hook pairs, printed return paddles and station rockers. Gripper 7 uses a fixed fork and a keyed brick. |
+| [Gripper 2 · Heart-cam tongs](https://github.com/LunarSphere/Brixzle-RSI/blob/8b2ee42/clean_results/gripper-allround-2/REPORT.md) | The heart cam and springs retain and change the latch state. Gripper 6 relies on the station and load. Gripper 7 engages and releases by moving the whole fork. |
+| [Gripper 3 · Compliant pin fork](https://github.com/LunarSphere/Brixzle-RSI/blob/8b2ee42/clean_results/gripper-allround-3/REPORT.md) | Both Gripper 3 and Gripper 7 use forks and modified bricks. Gripper 3 inserts wire pins horizontally into bores using TPU compliance and a station. Gripper 7 lowers fixed hooks into wing openings and slides under the lips, with its guides carried on the fork. |
+
+The designs used different test setups. The comparison describes the mechanisms. See the individual reports for the trial conditions and results. [Gripper support](gripper-support/) contains the source and reference inputs needed by the two retained designs. Earlier prototypes and their full study files are in the branch history at `0aff1e6`.

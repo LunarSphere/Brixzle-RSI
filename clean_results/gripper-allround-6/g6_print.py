@@ -11,7 +11,7 @@ import g6_design as D
 import g6_station as S
 
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent/'gripper-allround'))
+sys.path.insert(0,str(HERE.parent/ "gripper-support" /'gripper-allround'))
 import make_3mf as M
 
 VARIANTS={'lightweight':(1.6,2,12),'balanced':(2.,3,18),'reinforced':(2.4,4,30)}

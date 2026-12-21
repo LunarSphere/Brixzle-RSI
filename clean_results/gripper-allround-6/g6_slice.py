@@ -10,7 +10,7 @@ from time import monotonic
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
-BENCH=HERE.parent/'gripper-comparison-4-5-6'/'benchmark'
+BENCH=HERE.parent/ "gripper-support" /'gripper-comparison-4-5-6'/'benchmark'
 sys.path.insert(0,str(BENCH))
 import project as audit
 

@@ -1,12 +1,12 @@
 {
  "plates": 2,
  "max_joint_overlap_mm3": 0.0,
- "nearest_row_mm3": 9.421383118436706,
+ "nearest_row_mm3": 9.42138467246393,
  "seated_mm3": {
   "stock on stock": 0,
-  "g7 on stock": 0,
-  "stock on g7": 0,
-  "g7 on g7": 0
+  "g7e on stock": 0,
+  "stock on g7e": 0,
+  "g7e on g7e": 0
  },
  "stroke_mm3": {
   "0.00,0.00": 0,
@@ -35,6 +35,6 @@
   "props": 46.0545711517334,
   "frame": 35.51696705818176
  },
- "table_to_fork_mm": 25.505668174071005,
- "seconds": 16.06095645800815
+ "table_to_fork_mm": 20.125668174071002,
+ "seconds": 10.485467458027415
 }

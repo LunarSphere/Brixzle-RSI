@@ -9,7 +9,7 @@ import g6_design as D
 import g6_station as S
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent/"gripper-comparison-4-5-6"/"benchmark"))
+sys.path.insert(0,str(HERE.parent/ "gripper-support" /"gripper-comparison-4-5-6"/"benchmark"))
 from cases import cases,interval
 
 @lru_cache(None)

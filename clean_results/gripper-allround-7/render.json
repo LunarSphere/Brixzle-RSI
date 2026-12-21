@@ -1,8 +1,9 @@
 {
- "seconds": 42.57227612499264,
+ "label": "simulated, uncalibrated contact",
+ "speed": 2,
+ "seconds": 38.5728769999987,
  "cases": [
-  52,
-  80,
-  27
+  1,
+  54
  ]
 }
