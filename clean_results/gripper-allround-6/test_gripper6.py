@@ -98,7 +98,9 @@ def test_release_mesh_and_stock():
     assert len(useful)>=10
     assert max(max(a[k] for k in ('lower_mm3','brick_mm3','own_mm3','end_mm3')) for a in useful)<1e-4
     assert all(a['side_mm3']>1 for a in useful if a['P']==a['M']==0)
-    assert all(trimesh.load(f).is_volume for f in (g.HERE/'print'/'stls').glob('*.stl'))
+    meshes = [* (g.HERE / 'gripper').glob('*.stl'), * (g.HERE / 'station').glob('*.stl')]
+    assert len(meshes) == 10
+    assert all(trimesh.load(f).is_volume for f in meshes)
     assert sum(m[0] for m in D.body_props(D.Params()).values()) == pytest.approx(7.37,abs=.01)
 
 

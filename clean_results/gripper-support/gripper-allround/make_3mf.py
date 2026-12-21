@@ -1,11 +1,5 @@
-"""Bambu Studio project and STL folder for the gripper and its pickup base (#249).
-
-    uv run python clean_results/gripper-allround/make_3mf.py
-
-Writes ``gripper-and-base.3mf`` (four 256 mm plates) and ``stls/``. Each part lies as it should be printed.
-"""
+"""Shared Bambu X2D plate layout and 3MF writer for Grippers 6 and 7."""
 from pathlib import Path
-import shutil
 import uuid
 from xml.sax.saxutils import escape
 import zipfile
@@ -15,24 +9,9 @@ from shapely import affinity
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
-import design as D
-import station as S
-
 HERE = Path(__file__).parent
 BED, STRIDE = 256.0, 256.0*1.2          # Bambu Studio lays plates out 1.2 beds apart, two to a row
-SOLID = {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag", "wall_loops": "3"}
-LIGHT = {"sparse_infill_density": "15%", "wall_loops": "3"}
-
-
-def parts(p=D.Params(), s=S.StationParams()):
-    """{name: (mesh resting on z = 0 and centred in x and y, count, settings)}."""
-    g, b = D.printed_parts(p), S.printed_parts(p, s)
-    rows = {f"gripper-{n}": (x, k, SOLID) for n, (x, k) in g.items()}
-    rows |= {f"base-{n}": (x, k, SOLID if n == "see-saw" else LIGHT) for n, (x, k) in b.items()}
-    rows["base-plate"] = (S.base_plate(p, s), 1, LIGHT); out = {}
-    for n, (x, k, c) in rows.items():
-        m = D.to_mesh(x); lo, hi = m.bounds; m.apply_translation([-(lo[0] + hi[0])/2, -(lo[1] + hi[1])/2, -lo[2]]); out[n] = (m, k, c)
-    return out
+PROFILE = HERE / "bambu-x2d-settings.json"
 
 
 def outline(m):
@@ -63,17 +42,7 @@ def pack(items, gap=4.0, margin=8.0):
     return [(n, x + dx, y + dy, a) for n, x, y, a in out]
 
 
-def layout(ps):
-    shape = {n: outline(m) for n, (m, _, _) in ps.items()}
-    copies = lambda names: [(n, shape[n]) for n in names for _ in range(ps[n][1])]
-    ribs = copies(["base-rib"])
-    return [("Gripper", pack(copies([n for n in ps if n.startswith("gripper-")]))),
-            ("Base: plate", pack(copies(["base-plate"]))),
-            ("Base: 4 ribs", pack(ribs[:4])),
-            ("Base: 4 ribs, nest, see-saws", pack(ribs[4:] + copies(["base-nest", "base-see-saw-stand", "base-see-saw"])))]
-
-
-def write(path, ps, plates):
+def write(path, ps, plates, *, title="Weight-locked tongs and pickup base", profile=None):
     """A Bambu Studio project, laid out as Bambu Studio 2.8 writes its own: a mesh file an object, the plates and the
     settings of each object in model_settings.config, and the printer's profile (bambu-x2d-settings.json, exported by
     Bambu Studio from its system presets)."""
@@ -83,7 +52,7 @@ def write(path, ps, plates):
     uid = lambda kind, k: str(uuid.uuid5(uuid.NAMESPACE_URL, f"brixzle-249-{kind}-{k}")); md = lambda k, v: f'<metadata key="{k}" value="{escape(str(v))}"/>'
     files, objs, items, conf, plate_x, links, n = {}, [], [], [], [], [], 0
     cols = int(np.ceil(np.sqrt(len(plates))))
-    for i, (title, rows) in enumerate(plates):
+    for i, (plate_title, rows) in enumerate(plates):
         ox, oy, ids = (i % cols)*STRIDE, -(i//cols)*STRIDE, []
         for name, x, y, deg in rows:
             n += 1; part, obj = 2*n - 1, 2*n; ids.append(obj); m, _, c = ps[name]; h = float(m.bounds[1, 2])/2; a = np.radians(deg); co, si = round(float(np.cos(a)), 9), round(float(np.sin(a)), 9)
@@ -95,26 +64,14 @@ def write(path, ps, plates):
             items.append(f'<item objectid="{obj}" p:UUID="{uid("item", n)}" transform="{co} {si} 0 {-si} {co} 0 0 0 1 {x+ox:.4f} {y+oy:.4f} {h:.5f}" printable="1"/>')
             conf.append(f'<object id="{obj}">' + md("name", name) + md("extruder", 1) + "".join(md(*q) for q in c.items()) + f'<part id="{part}" subtype="normal_part">' + md("name", name)
                         + md("matrix", "1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1") + f'<mesh_stat face_count="{len(m.faces)}" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/></part></object>')
-        plate_x.append("<plate>" + md("plater_id", i + 1) + md("plater_name", title) + md("locked", "false")
+        plate_x.append("<plate>" + md("plater_id", i + 1) + md("plater_name", plate_title) + md("locked", "false")
                        + "".join("<model_instance>" + md("object_id", k) + md("instance_id", 0) + md("identify_id", 100 + k) + "</model_instance>" for k in ids) + "</plate>")
     files |= {"[Content_Types].xml": xml + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
               "_rels/.rels": xml + f'<Relationships xmlns="{rels}"><Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="{mesh_t}"/></Relationships>',
               "3D/_rels/3dmodel.model.rels": xml + f'<Relationships xmlns="{rels}">' + "".join(links) + "</Relationships>",
-              "3D/3dmodel.model": xml + f'<model {ns}>{ver}<metadata name="Title">Weight-locked tongs and pickup base</metadata><resources>' + "".join(objs) + f'</resources><build p:UUID="{uid("build", 0)}">' + "".join(items) + "</build></model>",
+              "3D/3dmodel.model": xml + f'<model {ns}>{ver}<metadata name="Title">{escape(title)}</metadata><resources>' + "".join(objs) + f'</resources><build p:UUID="{uid("build", 0)}">' + "".join(items) + "</build></model>",
               "Metadata/model_settings.config": xml + "<config>" + "".join(conf + plate_x) + "</config>",
-              "Metadata/project_settings.config": (HERE/"bambu-x2d-settings.json").read_text()}
+              "Metadata/project_settings.config": PROFILE.read_text() if profile is None else profile}
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for k, t in files.items():
             z.writestr(k, t)
-
-
-def stls(ps):
-    out = HERE/"stls"; shutil.rmtree(out, ignore_errors=True)
-    for n, (m, k, _) in ps.items():
-        kind = n.split("-")[0]; (out/kind).mkdir(parents=True, exist_ok=True); m.export(out/kind/f"{n}-x{k}.stl")
-
-
-if __name__ == "__main__":
-    ps = parts(); pl = layout(ps); write(HERE/"gripper-and-base.3mf", ps, pl); stls(ps)
-    for t, r in pl:
-        print(t, len(r), "parts")

@@ -1,5 +1,4 @@
 """Seeded MuJoCo holdout and perturbations. Run directories are append-only."""
-from pathlib import Path
 import json
 import argparse
 import time
@@ -27,10 +26,10 @@ def totals(rows):
 
 
 def run(job):
-    row,folder,params=job
+    row,folder=job
     frames=[]
     t=time.monotonic()
-    result=G.cycle(row,frames,**params)
+    result=G.cycle(row,frames)
     elapsed=time.monotonic()-t
     name=f"{row['layout']}-{row['i']:03d}"
     with gzip.open(folder/f'{name}.json.gz','wt') as f:
@@ -43,24 +42,14 @@ if __name__=='__main__':
     ap.add_argument('--seed',type=int,default=249617)
     ap.add_argument('--n',type=int,default=8)
     ap.add_argument('--workers',type=int,choices=[1,2],default=2)
-    ap.add_argument('--mode',choices=['holdout','tune','sensitivity'],default='holdout')
+    ap.add_argument('--mode',choices=['holdout'],default='holdout')
     args=ap.parse_args()
     t=time.monotonic()
     out=HERE.parents[1]/'runs'/f'gripper6-{args.mode}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}'
     out.mkdir()
     print(out,flush=True)
-    if args.mode=='holdout':
-        sample=[r for r in cases(seed=args.seed) if r['i']<args.n]
-    else:
-        sample=list(cases(seed=args.seed,n=args.n))
-    jobs=[]
-    for row in sample:
-        options={}
-        if args.mode=='sensitivity':
-            opts=[dict(hinge=40e-6),dict(hinge=100e-6),dict(drone=G.Drone(att=(.2,.004),thrust_N=.94)),dict(dt=.001)]
-            options=opts[row['i']%len(opts)]
-            row['variant']=str(options)
-        jobs.append((row,out,options))
+    sample = [row for row in cases(seed=args.seed) if row['i'] < args.n]
+    jobs = [(row, out) for row in sample]
     rows=[]
     with ProcessPoolExecutor(args.workers) as ex:
         with (out/'rows.jsonl').open('w') as logfile:

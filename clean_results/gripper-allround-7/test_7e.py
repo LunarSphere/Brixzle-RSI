@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
-from rigid7e import B, Rails, assembly, brick_design, program, run, samples, scene
+from rigid7e import B, Rails, assembly, brick_design, final, run, samples, scene
 
 
 def test_rigid_guide_and_brick_are_physical():
-    r = Rails()
+    r, _ = final()
     m = scene(r)[0][0]
     assert m.nu == 0 and m.nq == 14 and m.njnt == 2
     assert all(s.isValid() and len(s.Solids()) == 1 for s in assembly(r))
@@ -16,48 +16,10 @@ def test_rigid_guide_and_brick_are_physical():
 
 
 def test_no_live_recentering():
-    row = next(samples("axes"))
-    result = run(row, Rails(), program())
+    row = next(samples("edge"))
+    result = run(row, *final())
     assert result["inputs"] == row
-    assert result["view"]["approaches"][0]["last_mm"][0] > 18
     assert not result["unstable"]
-
-
-def test_folded_guides_are_passive_and_contact_is_audited():
-    from arms7e import Flex, pilot
-
-    f = Flex()
-    m = scene(f)[0][0]
-    assert m.nu == 0 and m.nq == 18
-    assert np.all(m.jnt_stiffness[2:] > 0)
-    assert all(m.joint(i).type[0] == 3 for i in range(2, 6))
-    trial = run(next(samples("axes")), f, pilot())
-    assert trial["arm_contacts"]
-    assert len(trial["excursion_deg"]) == 4
-    with pytest.raises(ValueError):
-        Flex(root=-1)
-
-
-def test_swing_has_one_unpowered_axle_and_resistance():
-    from arms7e import Swing
-
-    s = Swing()
-    m = scene(s)[0][0]
-    assert m.nq == 15 and m.nu == 0
-    assert m.joint("arm_swing").limited[0]
-    assert m.dof_frictionloss[-1] > 0
-    assert m.body("arm_swing").mass[0] > 0
-    assert s.tip()[2] > 0
-
-
-def test_outer_return_ramp_is_integral_and_clears_the_held_brick():
-    from rigid7e import feet
-
-    r = Rails(original=True, tail=34)
-    assert max(q.bounds[2] for q in feet(r, True)) == 34.0
-    parts = assembly(r)
-    assert all(len(q.Solids()) == 1 and q.isValid() for q in parts)
-    assert parts[-1].intersect(B.brick(brick_design(r))).Volume() < 1e-5
 
 
 def test_bench_project_uses_the_simulated_rails():

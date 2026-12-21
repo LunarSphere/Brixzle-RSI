@@ -4,8 +4,6 @@ from datetime import datetime,timezone
 import json
 import sys
 import subprocess
-import shutil
-from collections import Counter
 from time import monotonic
 import numpy as np
 
@@ -54,12 +52,7 @@ def write(path,obj):
 if __name__=='__main__':
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     base=HERE.parents[1]/'runs'/('gripper6-x2d-'+stamp)
-    if len(sys.argv)>1:
-        d=Path(sys.argv[1])
-        result={n:inspect(d/f'{n}.3mf',base/n) for n in ('lightweight','balanced','reinforced')}
-        write(HERE/'results'/f'{d.name}.json',result)
-    else:
-        doc=inspect(HERE/'print'/'gripper6.3mf',base)
-        write(HERE/'print'/'slice-summary.json',doc)
-        shutil.copyfile(base/'result.json',HERE/'print'/'slice'/'result.json')
-        shutil.copyfile(base/'cli.log',HERE/'print'/'slice'/'cli.log')
+    if len(sys.argv) > 2:
+        raise SystemExit("usage: g6_slice.py [project.3mf]")
+    project = Path(sys.argv[1]) if len(sys.argv) == 2 else HERE / "print/gripper6.3mf"
+    write(base / "slice-summary.json", inspect(project, base))

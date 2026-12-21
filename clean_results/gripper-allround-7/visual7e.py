@@ -158,7 +158,7 @@ def main():
             for i, (phase, q) in enumerate(case["frames"][::2]):
                 yield d.replay(case, phase, q, 2 * i)
 
-    d.v.write_video("cycles.mp4", movie(), fps=25)
+    d.v.write_video(out / "cycles.mp4", movie(), fps=25)
     B.save(
         out / "render.json",
         {

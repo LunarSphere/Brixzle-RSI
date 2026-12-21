@@ -6,18 +6,16 @@ import math
 import json
 import time
 import zipfile
-import numpy as np
 import cadquery as cq
-import trimesh
+import trimesh as trimesh
 from shapely.geometry import box, Polygon, Point
 from shapely.ops import unary_union
 from shapely import affinity
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(HERE.parent/'gripper-allround-2'))
 sys.path.insert(0, str(HERE.parent/'gripper-allround'))
-import g2_make_3mf as M
+import make_3mf as M
 import design as D
 import station as S
 from brixzle.families import builders as B

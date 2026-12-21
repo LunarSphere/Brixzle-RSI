@@ -1,5 +1,5 @@
 """Stationless G7E. Integral guide webs with no internal moving parts.
-Lengths in CAD millimetres, dynamics in SI. Adapted from G7D's open-loop trial.
+Lengths in CAD millimetres, dynamics in SI. Uses the frozen rigid fork and its recorded open-loop trial.
 """
 
 import gzip
@@ -18,11 +18,14 @@ from unittest.mock import patch
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "gripper-support" / "gripper-allround-7d"))
-from pilot7d import B, C, F, G, M, S, prev, rings, stats, tuned
+sys.path.insert(0, str(HERE.parent / "gripper-support" / "gripper-allround-7b"))
+import design7b as B
+import run7b as M
+from design7b import C, G, S
+import feedback7b as F
 
 # isort: split
-from panel7b import samples as generate
+from panel7b import samples as generate, stats
 
 
 def directory(stage):
@@ -75,41 +78,53 @@ class Rails:
         brick_design(self)
 
 
+@dataclass(frozen=True)
+class Motion:
+    begin: float = 1.4
+    late: float = 0.0
+    wave: float = 0.0
+    wait: float = 0.0
+    ramp: float = 0.0
+    slope: float = 0.0
+    fraction: float = 0.0
+    glide: float = 0.0
+    relief: float = 0.038
+    dragback: float = 0.0
+    land: float = 0.067
+    approach: float = 4.4
+    pre: float = 0.056
+    push: float = 0.034
+    duration: float = 1.55
+    down: float = 0.0
+    reverse: float = 0.023
+    gain: float = 0.35
+    heading: float = 0.018
+    free: float = 1.2
+
+    def __post_init__(self):
+        if (
+            not np.isfinite(list(asdict(self).values())).all()
+            or self.fraction > 1
+            or self.glide > self.approach
+            or self.reverse > 0.03
+            or min(asdict(self).values()) < 0
+            or self.approach < 1
+        ):
+            raise ValueError("invalid stroke")
+
+
 def brick_design(r):
-    if r.stock:
-        return B.SADDLE
     slots = tuple(B.Slot(21.4, x, r.ledge, 0.55) for x in (14, r.rear))
     return replace(B.SADDLE, name="7E", slots=slots)
 
 
 def feet(r, rear):
-    if r.original:
-        guides = B.feet(B.SADDLE, rear)
-        if rear and r.tail:
-            z = guides[0].bounds[1]
-            end = z - r.taper * (r.tail - 7)
-            guides.append(
-                C.Polygon([(7, z), (7, z + 2.5), (r.tail, end + 2.5), (r.tail, end)])
-            )
-        return guides
-    z = 46.02 + (G.Y + G.WEB / 2 - 10) / C.SLOPE + G.DEPTH + r.rise
-
-    def rail(a, b):
-        h = z - r.slope * abs(b - a)
-        return C.Polygon([(a, z), (a, z + 2.6), (b, h + 2.6), (b, h)])
-
-    first = G.skids(rear)
-    return [
-        rail(-0.65, -r.heel if rear else -r.reach),
-        C.box(-0.65, z, 7.0, z + 2.6),
-        *([] if rear else [rail(7.0, min(33.0, r.reach + 7))]),
-        *first[1 if rear else 3 :],
-    ]
+    return B.feet(B.SADDLE, rear)
 
 
 @cache
 def assembly(r):
-    fixed = B.assembled(B.SADDLE)[:4] if r.reinforced else prev.assembly(prev.FLAT)[:4]
+    fixed = B.assembled(B.SADDLE)[:4]
     for x, rear in zip(C.PEAKS, (False, True)):
         outline = C.unary_union(feet(r, rear)).simplify(1e-7)
         shape = C.extr(outline, G.WEB).rotate((0, 0, 0), (1, 0, 0), 90)
@@ -119,30 +134,17 @@ def assembly(r):
 
 @cache
 def estimate(r):
-    audit = json.loads((prev.HERE / "audit.json").read_text())
-    base = sum(
-        q["g_by_extrusion"]
-        for q in audit["plates"][0]["objects"]
-        if not q["name"].startswith(("blade", "bracket"))
-    )
-    ref = prev.assembly(prev.FLAT)[:8]
-    if r.reinforced:
-        base = json.loads((B.HERE / "results/control/audit.json").read_text())[
-            "plates"
-        ][0]["g"]
-        ref = B.assembled(B.SADDLE)
+    audit = json.loads((B.HERE / "results/control/audit.json").read_text())
+    base = audit["plates"][0]["g"]
+    ref = B.assembled(B.SADDLE)
     delta = sum(p.Volume() for p in assembly(r)) - sum(p.Volume() for p in ref)
     return base + delta * 0.00126
 
 
 @cache
-def brick(d, sliced_g=0.0):
+def brick(d, sliced_g):
     mesh = C.D.to_mesh(B.brick(d))
-    audit = json.loads((prev.HERE / "audit.json").read_text())
-    mass = audit["brick_g"] + 0.00126 * (
-        B.brick(d).Volume() - B.brick(B.SADDLE).Volume()
-    )
-    mesh.density = (sliced_g or mass) / mesh.volume
+    mesh.density = sliced_g / mesh.volume
     return S.SimBodies(
         B.collision(d, S.P, "A"),
         "exact",
@@ -157,26 +159,19 @@ def brick(d, sliced_g=0.0):
 @cache
 def scene(r):
     d = brick_design(r)
-    obj = brick(d, r.sliced_g)
+    obj = brick(d, r.sliced_g or json.loads((HERE / "audit.json").read_text())["brick_g"])
     table = np.array(
         list(product((-150.0, 150.0), (-110.0, 110.0), (d.floor - 12, d.floor)))
     )
     skids = [feet(r, side) for side in (False, True)]
     shapes = assembly(r)
-    base = M.labeled_carrier
-
-    def carrier(asset, world):
-        base(asset, world)
-        if hasattr(r, "install"):
-            r.install(world.find("./body[@name='drone']"))
-
     S.air_inertia.cache_clear()
     try:
         with (
             patch.object(S, "ZERO", G.ZERO),
             patch.object(S, "DT", M.R.DT),
             patch.object(S, "receiver", lambda: [table]),
-            patch.object(S, "carrier", carrier),
+            patch.object(S, "carrier", M.labeled_carrier),
             patch.object(S, "wings", lambda: obj.collision),
             patch.object(S, "bundle", lambda: obj),
             patch.object(S, "AIR", estimate(r)),
@@ -193,28 +188,7 @@ def scene(r):
     return (m, info, start, ids, m.geom_pos[ids].copy()), end, obj.mass_g
 
 
-def program():
-    return replace(
-        tuned(), dragback=0.006, push=0.031, pre=0.027, down=0.008, reverse=0.019
-    )
-
-
 def samples(stage):
-    if stage == "recovery":
-        for name, ids in [
-            ("confirm", (3, 29)),
-            ("edge", (0, 4, 5, 19, 21, 45, 53, 58)),
-        ]:
-            yield from (r for r in samples(name) if r["i"] in ids)
-        return
-    if stage == "tune":
-        yield from samples("probe")
-        yield from (p for p in samples("check") if p["i"] in (4, 21, 22))
-        yield from (p for p in samples("pilot") if p["i"] == 11)
-        return
-    if stage == "axes":
-        yield from rings("pickup", (20,), 12)
-        return
     seed, n = {
         "pilot": (757020, 16),
         "confirm": (757120, 100),
@@ -271,11 +245,6 @@ def run(row, rails, motion, frames=None):
     proof_extra_ms = 0
     sightings = []
     unstable = []
-    model = rig[0][0]
-    moving = [i for i in range(model.nbody) if model.body(i).name.startswith("arm_")]
-    weight = sum(model.body_mass[i] for i in moving) * 9.81
-    arm_contacts = set()
-    excursion = np.zeros(model.nq - 14)
     settle_end = round(row["duration"] * 1.8 / M.A.R.DT) - 1
 
     def state(d):
@@ -291,23 +260,7 @@ def run(row, rails, motion, frames=None):
 
     class Driver(F.Feedback):
         def step_and_audit(self, m, d):
-
-            d.xfrc_applied[self.drone, 2] += weight
             super().step_and_audit(m, d)
-            if moving:
-                np.maximum(excursion, np.abs(d.qpos[14:]), out=excursion)
-                for a, b in d.contact.geom:
-                    if m.geom_bodyid[b] in moving:
-                        a, b = b, a
-                    if m.geom_bodyid[a] in moving:
-                        if m.geom_bodyid[b] != self.brick or not self.names[
-                            a
-                        ].startswith("pad_"):
-                            self.forbidden[
-                                f"{self.phase}/{self.names[a]}/{self.names[b]}"
-                            ] += 1
-                        else:
-                            arm_contacts.add(self.names[a])
             if d.warning.number.any():
                 unstable.append(d.time)
 
@@ -443,8 +396,8 @@ def run(row, rails, motion, frames=None):
         name=type(rails).__name__,
         sweep=sightings,
         proof_extra_ms=proof_extra_ms,
-        arm_contacts=sorted(arm_contacts),
-        excursion_deg=np.round(np.degrees(excursion), 2).tolist(),
+        arm_contacts=[],
+        excursion_deg=[],
     )
     r["unstable"] = bool(unstable)
     if unstable:
@@ -491,91 +444,8 @@ def batch(stage, variants, workers=6):
     return out
 
 
-def initial():
-    r = Rails()
-    return {
-        key: (g, program())
-        for key, g in [
-            ("control", replace(r, stock=True, original=True)),
-            ("wide", replace(r, original=True)),
-            ("long", r),
-            ("slope", replace(r, slope=0.89, heel=19, reach=24)),
-        ]
-    }
-
-
-def tail_screen():
-    r = Rails(original=True, tail=34.0, aim=3.2)
-    m = replace(program(), glide=7.0, late=6.38, dragback=0.078, pre=0.035, push=0.033)
-    return {
-        "tail": (r, m),
-        "long": (r, replace(m, late=6.21)),
-        "smooth": (replace(r, taper=0.89), replace(m, late=6.3, dragback=0.068)),
-        "control": (replace(r, tail=0), m),
-    }
-
-
-def reinforced():
-    r = Rails(original=True, reinforced=True, aim=3.0)
-    m = replace(
-        program(),
-        late=5.78,
-        glide=6.4,
-        dragback=0.083,
-        pre=0.032,
-        push=0.03,
-        heading=0.05,
-        free=5.8,
-        down=0.012,
-    )
-    return {
-        "ramp": (r, m),
-        "level": (replace(r, aim=5.0), replace(m, late=5.81, free=1.2, heading=0.018)),
-        "firm": (r, replace(m, late=6.5, glide=7.0, dragback=0.098, free=6.45)),
-    }
-
-
-def seating():
-    r, m = reinforced()["ramp"]
-    r = replace(r, sliced_g=22.82844)
-    return {
-        "control": (r, m),
-        "rock": (replace(r, sway=0.066), m),
-        "light": (
-            replace(r, sway=0.049),
-            replace(m, glide=6.9, late=6.28, dragback=0.077),
-        ),
-        "wide": (
-            replace(r, sway=0.084),
-            replace(m, glide=7.3, late=6.64, dragback=0.08, free=6.5, heading=0.03),
-        ),
-    }
-
-
-def unloading():
-    r, m = seating()["light"]
-    r = replace(r, aim=1.5)
-    m = replace(
-        m,
-        glide=7.45,
-        late=7.03,
-        dragback=0.070,
-        free=6.9,
-        heading=0.043,
-        approach=10.0,
-        fraction=0.52,
-    )
-    return {
-        "coast": (replace(r, relief_ratio=1.0), m),
-        "reduced": (replace(r, relief_ratio=0.7), replace(m, late=6.98)),
-        "ease": (replace(r, relief_ratio=1.15), replace(m, late=7.10, dragback=0.065)),
-        "hold": (
-            replace(r, relief_ratio=0.5, aim=3.0),
-            replace(m, late=6.97, dragback=0.083),
-        ),
-    }
-
 
 def final():
-    rails, motion = unloading()["ease"]
-    return replace(rails, check_sweep=True, wait_frames=True, abort_pull=0.023), motion
+    groups = json.loads((HERE / "results/confirm/summary.json").read_text())["groups"]
+    frozen = groups["rigid"]
+    return Rails(**frozen["rails"]), Motion(**frozen["motion"])

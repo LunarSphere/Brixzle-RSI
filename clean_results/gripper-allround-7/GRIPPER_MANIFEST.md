@@ -19,11 +19,11 @@ Gripper 7 is the G7E rigid fork and brick. The source filenames and trial record
 |Heel|2|[STL](gripper/heel-x2.stl)|
 |G7E brick|1 per position|[STL](brick/flat-key-x1.stl)|
 
-The [generator](build7e.py) lays out the print solids. [Geometry verification](verify7e.py) compares exported parts, checks the project and both plate checksums, and samples clearances throughout the dry stroke. The earlier [G7B locked slicer wrapper](../gripper-support/gripper-allround-7b/build7b.py) writes a fresh slice directory. The plate settings and estimates in the audit apply to this machine profile only.
+The [generator](build7e.py) lays out the print solids. [Geometry verification](verify7e.py) compares exported parts, checks the project and both plate checksums, and samples clearances throughout the dry stroke. The [locked slicer wrapper](../gripper-support/gripper-comparison-4-5-6/benchmark/slice_locked.py) writes a fresh slice directory. The plate settings and estimates in the audit apply to this machine profile only.
 
 ## Reproduce
 
-Run from the repository root in the project environment. The simulator uses Python 3.12, CadQuery and MuJoCo. Mesh audits require manifold3d on the Python path. The video also uses clang and the G4 renderer. Bambu Studio is needed only for slicing. Runs get fresh UTC-stamped directories under `runs/`. The scripts leave published evidence in place.
+Run from the repository root in the project environment. The simulator uses Python 3.12, CadQuery and MuJoCo. Mesh audits require manifold3d on the Python path. The video also uses clang and the shared renderer. Bambu Studio is needed only for slicing. Runs get fresh UTC-stamped directories under `runs/`. The scripts leave published evidence in place.
 
 ```sh
 d=clean_results/gripper-allround-7
@@ -36,11 +36,11 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 .venv/bin/python "$d/visual7e.py"
 ```
 
-Use a [results directory](results/) name as an argument to [panel7e.py](panel7e.py) to repeat a development comparison. Earlier stages load their saved parameters, including their original controller settings. For example, `panel7e.py flex pivot` runs the reduced-order alternatives. [arms7e.py](arms7e.py) contains their collision and inertia models. They were rejected in simulation and have no fabrication files. [rigid7e.py](rigid7e.py) defines the brick geometry, controller, trial selection and auditing. [visual7e.py](visual7e.py) reruns selected trials and checks their trajectories against the archive before encoding.
+The panel runner accepts `confirm`, `edge`, and `fresh`. Reproduce the development panels from commit `d60e511` using the manifest at that revision. The renderer reruns two recorded boundary cases and compares their traces before encoding.
 
 ## Evidence index
 
-Each stage stores its settings, per-stage elapsed seconds and results in `summary.json`. Compressed JSON lines contain the exact trial inputs, outcomes, sampled poses, contacts, synthetic observations and withdrawal checks. Timings for concurrent stages overlap. See [render metadata](render.json) for video cases and elapsed time.
+Each stage stores its settings, timing and results in `summary.json`. The final panels and the two backout regression panels retain compressed JSON lines with the exact trial inputs, outcomes, sampled poses, contacts, synthetic observations and withdrawal checks. Timings for concurrent stages overlap. See [render metadata](render.json) for video cases and elapsed time.
 
 |Question|Evidence|
 |---|---|

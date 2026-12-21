@@ -1,11 +1,9 @@
 """X2D production geometry. Prints use the repository's original Bambu Studio project writer."""
 import sys
 import json
-import time
+from datetime import UTC, datetime
 from pathlib import Path
 import argparse
-import zipfile
-import cadquery as cq
 from shapely.geometry import box,Point
 import g6_design as D
 import g6_station as S
@@ -29,7 +27,6 @@ def build(style, ground=True, export=None):
               'enable_support':'0','brim_type':'no_brim'}
         group[name]=(m,k,conf)
         if export:
-            m.export(export/'print'/'stls'/f'{name}-x{k}.stl')
             m.export(export/folder/f'{name}-x{k}.stl')
     put('arm',D.sheet(D.arm_profile(p),p.arm_t),4,walls,fill,'gripper')
     put('hub',D.sheet(D.hub_profile(p),p.arm_t),2,walls,fill,'gripper')
@@ -64,29 +61,19 @@ def build(style, ground=True, export=None):
     return group,plates
 
 
-def project(style,path,final=False):
-    ps,plates=build(style,ground=final,export=HERE if final else None)
-    M.write(path,ps,plates)
-    with zipfile.ZipFile(path) as reader:
-        parts={f:reader.read(f) for f in reader.namelist()}
-    parts['3D/3dmodel.model']=parts['3D/3dmodel.model'].replace(b'Weight-locked tongs and pickup base',b'G6 gravity tongs and PLA gravity rockers')
-    parts['Metadata/project_settings.config']=(HERE/'bambu-x2d-settings.json').read_bytes()
-    with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as output:
-        for k,v in parts.items():
-            output.writestr(k,v)
-    return {n:dict(count=k,CAD_g_each=m.volume*D.PLA,settings=c) for n,(m,k,c) in ps.items()}
+def project(out):
+    for folder in ("gripper", "station"):
+        (out / folder).mkdir(parents=True)
+    parts, plates = build("lightweight", export=out)
+    M.write(out / "gripper6.3mf", parts, plates, title="G6 gravity tongs and PLA gravity rockers")
+    rows = {name: dict(count=count, CAD_g_each=mesh.volume * D.PLA, settings=settings)
+            for name, (mesh, count, settings) in parts.items()}
+    (out / "parts.json").write_text(json.dumps(rows, indent=2, allow_nan=False))
+    return out / "gripper6.3mf"
 
 
-if __name__=='__main__':
-    t=time.monotonic()
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--sweep',type=Path)
-    arg=parser.parse_args()
-    if arg.sweep:
-        arg.sweep.mkdir(parents=True,exist_ok=False)
-        rows={s:project(s,arg.sweep/f'{s}.3mf') for s in VARIANTS}
-        (arg.sweep/'variants.json').write_text(json.dumps(rows,indent=2,allow_nan=False))
-    else:
-        rows=project('lightweight',HERE/'print'/'gripper6.3mf',True)
-        (HERE/'print'/'parts.json').write_text(json.dumps(rows,indent=2,allow_nan=False))
-    print('Elapsed',time.monotonic()-t)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()
+    out = HERE.parents[1] / "runs" / f"gripper6-build-{datetime.now(UTC):%Y%m%dT%H%M%S%fZ}"
+    print(project(out), flush=True)

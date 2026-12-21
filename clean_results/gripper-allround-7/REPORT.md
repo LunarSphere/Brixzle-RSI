@@ -10,7 +10,7 @@
 
 ## What changed
 
-The [G7B control C fork](../gripper-support/gripper-allround-7b/results/control/build.json) already had the stronger spine and fixed guides needed here. G7E reuses it with a revised brick and a different approach motion. It removes G7D's telescoping arm, the long follower crossbeam, both sliding joints and their spring requirements. The [spine is 2.4 mm thick](test_7e.py) compared with the [lighter 1.12 mm part](../gripper-support/gripper-allround-7c/guides7c.py). Each bridge fits its matching spine. The 1.2 mm guide webs and the hook roots still need a bending and impact check.
+The [G7B control C fork](../gripper-support/gripper-allround-7b/results/control/build.json) already had the stronger spine and fixed guides needed here. G7E reuses it with a revised brick and a different approach motion. It removes G7D's telescoping arm, the long follower crossbeam, both sliding joints and their spring requirements. The [spine is 2.4 mm thick](test_7e.py) compared with the earlier 1.12 mm G7C part. Each bridge fits its matching spine. The 1.2 mm guide webs and the hook roots still need a bending and impact check.
 
 The [brick openings](rigid7e.py) flare toward both outer edges. The rear cut reaches 13 mm back from the crest instead of the [previous 10.5 mm](../gripper-support/gripper-allround-7b/design7b.py). The inner lip allowance drops from 2.65 to 2.4 mm. This gives the tips more room and leaves less material at the grip. The 58 mm pitch, flat feet and stacking faces remain. The new and existing openings each gave 21/24 in the [matched G7E](results/check/summary.json) and [control C](results/control/summary.json) tests with the same earlier motion. The control brick is worth keeping if already printed. No advantage from widening alone has been established.
 
@@ -40,11 +40,11 @@ Small development comparisons reused the [same 12 error pairs](rigid7e.py) on th
 
 |Mechanism|Best complete cycles|Evidence and failure|
 |---|---:|---|
-|Rigid fork|[9/12](results/pulse/summary.json)|A tip could settle on the far side of a lip. A short backward sweep helped. The revised [pressure relief](results/unload/rows.jsonl.gz) subsequently cleared all 12 in the ease variant.|
+|Rigid fork|[9/12](results/pulse/summary.json)|A tip could settle on the far side of a lip. A short backward sweep helped. The revised [pressure relief](results/unload/summary.json) subsequently cleared all 12 in the ease variant.|
 |Flexible arms|[3/12](results/flex/summary.json)|The pads could bend away from their valleys. The [higher](results/higher/summary.json) and [softer](results/softer/summary.json) configurations also allowed arm contact.|
 |Single pivot|[7/12](results/pivot/summary.json)|The link could strike the brick. Other pivot settings caught the load again on release, including the [revised stop trials](results/stops/summary.json).|
 
-[Flexible and pivot models](arms7e.py) use capsule links, estimated inertias and passive rotational joints. The flexible version approximates two bending regions per arm. The pivot includes axle friction. These are early mechanism checks without measured material behavior, attachment stress or detailed hinge hardware. Only the rigid design advanced to a print project.
+The archived flexible and pivot models use capsule links, estimated inertias and passive rotational joints. The flexible version approximates two bending regions per arm. The pivot includes axle friction. These are early mechanism checks without measured material behavior, attachment stress or detailed hinge hardware. Only the rigid design advanced to a print project.
 
 ## Motion, sensing and limits
 
